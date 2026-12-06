@@ -109,3 +109,15 @@ html:not([data-theme=dark]):not([data-theme=warm]){--bg:#f7f8fa;--paper:#fff;--i
 .reading-page .prose{font-size:18px;line-height:32px}
 .reading-page .prose p{margin:0 0 28px}
 }
+/* V20: reference layout, one reserved desktop sidebar, no overlapping content. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body .top,body.reading-page .top{max-width:none;width:100%;margin:0;padding-inline:16px;min-height:64px}
+.reading-page .reading,.reading-page .reading:has(#toc[hidden]){display:block;width:100%;max-width:none;padding:0 16px;margin:24px auto 80px;position:relative}
+.reading-page .reading article,.reading-page .reading:has(#toc:not([hidden])) article{width:800px;max-width:100%;margin:0 auto;padding:32px 34px 44px;border-radius:8px;min-width:0}
+.reading-page #toc{position:fixed;left:16px;top:88px;width:270px;max-width:calc(100vw - 32px);padding:18px;opacity:1;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:none;z-index:30;max-height:calc(100vh - 104px);overflow:auto;scrollbar-gutter:auto}
+.reading-page .toc-title{font:700 18px/1.5 var(--reading-font);margin:0 0 14px;color:var(--ink)}
+.reading-page #toc a{display:block;font:400 14px/1.6 var(--reading-font);padding:3px 0 3px calc(32px + var(--indent,0px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);border:0;background:none}
+.reading-page #toc a.active{font-weight:600;color:var(--accent);background:none}
+@media(min-width:1050px){.reading-page .reading,.reading-page .reading:has(#toc[hidden]){padding-left:calc(clamp(190px,20vw,280px) + 40px);padding-right:24px}.reading-page #toc{width:clamp(190px,20vw,280px);left:16px}.reading-page .reading article,.reading-page .reading:has(#toc:not([hidden])) article{margin:0 auto}}
+@media(max-width:600px){body .top,body.reading-page .top{min-height:56px;padding-inline:12px}.reading-page .reading,.reading-page .reading:has(#toc[hidden]){padding:0 12px;margin:16px auto 40px}.reading-page .reading article,.reading-page .reading:has(#toc:not([hidden])) article{width:100%;padding:24px 16px 36px}.reading-page #toc{top:66px;left:12px;width:min(280px,85vw);max-height:calc(100vh - 82px)}}
+.reading-page #toc[hidden],.tools button[hidden]{display:none!important}
