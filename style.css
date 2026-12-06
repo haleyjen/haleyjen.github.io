@@ -84,3 +84,28 @@ html:not([data-theme=dark]) .reading-page .prose{color:#374151}
 html:not([data-theme=dark]) .reading-page .reading article h1{color:#111827}
 html:not([data-theme=dark]) .reading-page .prose h2{color:#a77e50}
 }
+/* V19: fixed desktop reading measure, reconstructed from reference screenshots. */
+html:not([data-theme=dark]):not([data-theme=warm]){--bg:#f7f8fa;--paper:#fff;--ink:#374151;--line:#e5e7eb;--accent:#2563eb}
+.reading-page{--reading-font:Arial,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg)}
+.reading-page .prose{font-family:var(--reading-font);font-weight:400;letter-spacing:normal;word-spacing:normal;font-stretch:normal;text-align:justify;text-justify:inter-character}
+.reading-page .prose h2,.reading-page .prose h3{font-family:var(--reading-font);font-weight:700}
+.reading-page #toc a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;background:none;padding:4px 8px 4px calc(12px + var(--indent,0px))}
+.reading-page #toc a.active{color:var(--accent);font-weight:600;background:none}
+.reading-page .toc-title{font:700 20px/1.5 var(--reading-font);letter-spacing:normal;margin:0 0 12px 8px;color:var(--ink)}
+.reading-page #toc{box-shadow:none;border:1px solid var(--line);border-radius:9px;opacity:.95}
+@media(min-width:601px){
+.reading-page .reading,.reading-page .reading:has(#toc[hidden]){width:100%;max-width:none;padding:0 16px;margin:32px auto 80px}
+.reading-page .reading article,.reading-page .reading:has(#toc:not([hidden])) article{width:850px;max-width:100%;margin:0 auto;padding:32px 36px 44px;box-shadow:none;border:0;border-radius:10px}
+.reading-page .prose{font-size:20px;line-height:36px}
+.reading-page .prose p{margin:0 0 30px}
+.reading-page .reading article h1{font:700 38px/1.4 var(--reading-font);letter-spacing:normal;margin:0 0 36px;padding-bottom:24px}
+.reading-page .prose h2{font-size:26px;line-height:1.5;margin:48px 0 20px}
+.reading-page #toc{width:280px;left:max(2px,calc((100vw - 850px)/2 - 304px));padding:16px;top:94px}
+.reading-page #toc a{font-size:16px;line-height:1.65}
+}
+@media(max-width:600px){
+.reading-page .reading{padding:0 12px}
+.reading-page .reading article{padding:24px 16px 36px}
+.reading-page .prose{font-size:18px;line-height:32px}
+.reading-page .prose p{margin:0 0 28px}
+}
