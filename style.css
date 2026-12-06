@@ -134,3 +134,19 @@ body .top,body.reading-page .top{max-width:none;width:100%;margin:0;padding-inli
 .reading-page .reading article,.reading-page .reading:has(#toc:not([hidden])) article{width:760px;max-width:100%;margin-inline:auto}
 .reading-page #toc{left:16px;width:clamp(190px,20vw,280px)}
 }
+/* V22: reference comparison, compact sidebar and natural mobile text. */
+@media(min-width:1050px){
+.reading-page .reading,.reading-page .reading:has(#toc[hidden]){padding-left:0;padding-right:0}
+.reading-page .reading article,.reading-page .reading:has(#toc:not([hidden])) article{width:720px;max-width:calc(100% - 270px);margin-left:max(250px,calc((100% - 720px)/2));margin-right:0;padding-inline:28px}
+.reading-page #toc{left:max(36px,calc((100vw - 720px)/2 - 224px));width:200px;padding:12px 14px;border-radius:6px}
+}
+.reading-page .toc-title{font-size:15px;margin-bottom:10px}
+.reading-page #toc a{font-size:12px;line-height:1.55;padding:2px 0 2px calc(22px + var(--indent,0px))}
+@media(max-width:600px){
+.reading-page{--reading-font:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',Arial,sans-serif}
+.reading-page .prose{font:400 17px/1.85 var(--reading-font);letter-spacing:0;word-spacing:0;text-align:start;text-justify:auto;overflow-wrap:break-word}
+.reading-page .prose p{margin:0 0 1.65em;text-align:inherit;letter-spacing:0}
+.reading-page .reading article{padding-inline:16px}
+.reading-page .reading article h1{font-size:25px;letter-spacing:0}
+.reading-page .prose h2{font-size:21px;letter-spacing:0}
+}
