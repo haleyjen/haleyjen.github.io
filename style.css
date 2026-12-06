@@ -54,3 +54,33 @@ body:not(.reading-page){background:var(--bg)}
 }
 @media(min-width:601px) and (max-width:950px){.reading-page{--measure:clamp(480px,75vw,650px)}}
 @media(min-width:1250px){.reading-page .reading:has(#toc:not([hidden])) article{margin-left:max(calc((100% - var(--measure))/2),calc(var(--toc-width) + 20px));margin-right:0}.reading-page #toc{left:max(20px,calc((100vw - var(--measure))/2 - var(--toc-width) - 40px))}}
+/* V17: reference screenshot proportions, fixed desktop typography. */
+@media(min-width:601px){
+.reading-page{--measure:850px;--gutter:24px;--reading-font:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg)}
+.reading-page .reading,.reading-page .reading:has(#toc[hidden]){margin:32px auto 80px;padding:0 24px}
+.reading-page .reading article{width:min(100%,850px);max-width:850px;padding:32px 36px 44px;background:var(--paper);border-radius:10px;margin:0 auto}
+.reading-page .reading article h1{font:700 38px/1.4 var(--reading-font);letter-spacing:normal;margin:0 0 36px;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.reading-page .prose{font:400 20px/1.8 var(--reading-font);letter-spacing:normal;word-spacing:normal;font-stretch:normal;text-align:start}
+.reading-page .prose p{margin:0 0 1.45em}
+.reading-page .prose h2{font-size:26px;line-height:1.5;margin:1.8em 0 .8em;border:0;padding:0}
+.reading-page .prose h3{font-size:23px;line-height:1.5}
+html:not([data-theme=dark]) .reading-page .prose{color:#374151}
+html:not([data-theme=dark]) .reading-page .reading article h1{color:#111827}
+html:not([data-theme=dark]) .reading-page .prose h2{color:#a77e50}
+}
+@media(min-width:1250px){.reading-page .reading:has(#toc:not([hidden])) article{margin-left:max(calc((100% - 850px)/2),calc(var(--toc-width) + 20px));margin-right:0}.reading-page #toc{left:max(12px,calc((100vw - 850px)/2 - var(--toc-width) - 24px))}}
+@media(min-width:601px) and (max-width:900px){.reading-page .reading article{padding-inline:24px}}
+/* V18: mobile reference typography; keep navigation and TOC unchanged. */
+@media(max-width:600px){
+.reading-page{--reading-font:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg)}
+.reading-page .reading{width:100%;max-width:100%;padding:0 12px;margin:16px auto 40px}
+.reading-page .reading article{width:100%;padding:24px 16px 36px;background:var(--paper);border:0;border-radius:6px;box-shadow:none}
+.reading-page .reading article h1{font:700 27px/1.4 var(--reading-font);letter-spacing:normal;margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.reading-page .prose{font:400 18px/1.8 var(--reading-font);letter-spacing:normal;word-spacing:normal;font-stretch:normal;text-align:justify;text-justify:inter-character;overflow-wrap:break-word}
+.reading-page .prose p{margin:0 0 1.5em}
+.reading-page .prose h2{font-size:23px;line-height:1.5;margin:1.8em 0 .8em;border:0;padding:0}
+.reading-page .prose h3{font-size:20px;line-height:1.5}
+html:not([data-theme=dark]) .reading-page .prose{color:#374151}
+html:not([data-theme=dark]) .reading-page .reading article h1{color:#111827}
+html:not([data-theme=dark]) .reading-page .prose h2{color:#a77e50}
+}
