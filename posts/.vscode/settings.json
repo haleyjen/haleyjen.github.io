@@ -1,0 +1,18 @@
+{
+    "editor.fontSize": 13,
+    "editor.lineHeight": 28,
+    "editor.wordWrap": "on",
+    "editor.minimap.enabled": false,
+    "editor.lineNumbers": "off",
+    "editor.cursorSmoothCaretAnimation": "off",
+    "editor.cursorBlinking": "solid",
+    "editor.smoothScrolling": false,
+    "editor.renderLineHighlight": "none",
+    "editor.stickyScroll.enabled": false,
+    "editor.suggestOnTriggerCharacters": false,
+    "editor.quickSuggestions": false,
+    "editor.scrollBeyondLastLine": false,
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+    "workbench.reduceMotion": "on"
+}
