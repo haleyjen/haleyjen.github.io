@@ -10,9 +10,20 @@
     "editor.renderLineHighlight": "none",
     "editor.stickyScroll.enabled": false,
     "editor.suggestOnTriggerCharacters": false,
-    "editor.quickSuggestions": false,
+    "editor.quickSuggestions": {
+        "comments": "off",
+        "strings": "off",
+        "other": "off"
+    },
     "editor.scrollBeyondLastLine": false,
     "files.autoSave": "afterDelay",
     "files.autoSaveDelay": 1000,
-    "workbench.reduceMotion": "on"
+    "files.hotExit": "onExitAndWindowClose",
+    "window.restoreWindows": "preserve",
+    "window.restoreFullscreen": true,
+    "workbench.startupEditor": "none",
+    "workbench.reduceMotion": "on",
+    "terminal.integrated.suggest.enabled": false,
+    "terminal.integrated.shellIntegration.enabled": true,
+    "terminal.integrated.smoothScrolling": false
 }
