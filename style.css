@@ -121,3 +121,16 @@ body .top,body.reading-page .top{max-width:none;width:100%;margin:0;padding-inli
 @media(min-width:1050px){.reading-page .reading,.reading-page .reading:has(#toc[hidden]){padding-left:calc(clamp(190px,20vw,280px) + 40px);padding-right:24px}.reading-page #toc{width:clamp(190px,20vw,280px);left:16px}.reading-page .reading article,.reading-page .reading:has(#toc:not([hidden])) article{margin:0 auto}}
 @media(max-width:600px){body .top,body.reading-page .top{min-height:56px;padding-inline:12px}.reading-page .reading,.reading-page .reading:has(#toc[hidden]){padding:0 12px;margin:16px auto 40px}.reading-page .reading article,.reading-page .reading:has(#toc:not([hidden])) article{width:100%;padding:24px 16px 36px}.reading-page #toc{top:66px;left:12px;width:min(280px,85vw);max-height:calc(100vh - 82px)}}
 .reading-page #toc[hidden],.tools button[hidden]{display:none!important}
+/* V21: desktop reference spacing; mobile unchanged. */
+@media(min-width:601px){
+.reading-page .prose{font-size:18px;line-height:32px}
+.reading-page .prose p{margin-bottom:28px}
+.reading-page .reading article h1{font-size:34px}
+.reading-page .prose h2{font-size:24px}
+.reading-page .prose h3{font-size:21px}
+}
+@media(min-width:1050px){
+.reading-page .reading,.reading-page .reading:has(#toc[hidden]){padding-left:calc(clamp(190px,20vw,280px) + 64px);padding-right:24px}
+.reading-page .reading article,.reading-page .reading:has(#toc:not([hidden])) article{width:760px;max-width:100%;margin-inline:auto}
+.reading-page #toc{left:16px;width:clamp(190px,20vw,280px)}
+}
