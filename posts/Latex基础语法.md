@@ -101,3 +101,80 @@ $AB=3$，$AC=4$，求$BC$的长。
 如图，在 \(\triangle ABC\) 中，\(\angle A=90^\circ\)，\(AB=3\)，\(AC=4\)，求 \(BC\) 的长。
 
 其中 `\example` 是自定义的例题样式命令，并不是 LaTeX 自带的语法，需要模板中预先定义。
+
+
+
+## 七、vscode设置
+
+* 安装：LaTeX Workshop。
+* 快捷键
+  * 编译： ⌘ + Option + B
+  * 定位：⌘ + Option + J
+  * 双击pdf，定位代码。（设置如下）
+
+```json
+{
+    "workbench.colorTheme": "Solarized Light",
+    "editor.fontSize": 14,
+    "editor.lineHeight": 28,
+    "editor.wordWrap": "on",
+    "editor.wrappingIndent": "none",
+    "editor.minimap.enabled": false,
+    "editor.lineNumbers": "off",
+    "editor.cursorSmoothCaretAnimation": "off",
+    "editor.cursorBlinking": "solid",
+    "editor.smoothScrolling": false,
+    "editor.renderLineHighlight": "none",
+    "editor.stickyScroll.enabled": false,
+    "editor.suggestOnTriggerCharacters": false,
+    "editor.quickSuggestions": {
+        "comments": "off",
+        "strings": "off",
+        "other": "off"
+    },
+    "editor.scrollBeyondLastLine": false,
+    "editor.guides.indentation": false,
+    "editor.scrollbar.horizontal": "hidden",
+    "window.restoreWindows": "one",
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+    "workbench.reduceMotion": true,
+    "outline.followCursor": true,
+    "outline.collapseItems": "alwaysExpand",
+    "breadcrumbs.enabled": true,
+
+    "latex-workshop.latex.tools": [
+        {
+            "name": "xelatex",
+            "command": "/Library/TeX/texbin/xelatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-halt-on-error",
+                "%DOC%"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "XeLaTeX",
+            "tools": ["xelatex"]
+        }
+    ],
+    "latex-workshop.latex.recipe.default": "first",
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.synctex.afterBuild.enabled": true,
+    "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
+
+    "[latex]": {
+        "editor.wordWrap": "on",
+        "editor.wrappingIndent": "none"
+    }
+}
+
+```
+
+
+
