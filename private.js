@@ -224,7 +224,76 @@
         throw e;
       }
     }
+    // Both ends are restricted to the logged-in owner's Markdown repositories.
+    async function moveEndpoint(side) {
+      if (!repo || !isPost(side.path)) throw message('请先连接个人文章私库。');
+      if (side.public) {
+        if (!/^posts\/[^/]+\.md$/.test(side.path)) throw message('公开文件必须放在 posts 下。');
+        const info = await api(blog);
+        if (
+          info.id !== BLOG_ID ||
+          info.private !== false ||
+          info.owner?.id !== OWNER ||
+          info.default_branch !== 'main'
+        )
+          throw message('博客仓库信息已变化，操作已停止。');
+      } else await verify();
+      return {
+        url:
+          (side.public ? blog : base) + '/contents/' + side.path.split('/').map(encodeURIComponent).join('/'),
+        ref: side.public ? 'main' : branch,
+      };
+    }
+    async function inspect(side) {
+      const { url, ref } = await moveEndpoint(side);
+      let file;
+      try {
+        file = await api(url + '?ref=' + encodeURIComponent(ref));
+      } catch (err) {
+        if (err.code === 404) return null;
+        throw err;
+      }
+      if (
+        file.type !== 'file' ||
+        file.submodule_git_url ||
+        file.target ||
+        file.path !== side.path ||
+        file.encoding !== 'base64' ||
+        file.size > maxFile ||
+        typeof file.content !== 'string' ||
+        !/^[a-f0-9]{40,64}$/.test(file.sha)
+      )
+        throw message('只支持不超过 1 MiB 的 Markdown 文件。');
+      const data = bytesOf(file.content);
+      if (data.length !== file.size) throw message('原稿读取不完整，未执行移除。');
+      return { sha: file.sha, raw: new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(data) };
+    }
+    async function putTarget(side, raw, sha) {
+      if (!raw.trim() || utf8.encode(raw).length > maxFile) throw message('正文为空或超过 1 MiB。');
+      const { url, ref } = await moveEndpoint(side);
+      const result = await api(url, 'PUT', {
+        branch: ref,
+        message: side.public ? '发布文章' : '存入私密文章',
+        content: bytes64(utf8.encode(raw)),
+        ...(sha ? { sha } : {}),
+      });
+      if (!/^[0-9a-f]{40,64}$/.test(result.content?.sha)) throw message('未收到完整的提交回执。');
+      return result.content.sha;
+    }
+    async function removeSource(side, sha) {
+      if (!/^[a-f0-9]{40,64}$/.test(sha)) throw message('缺少原始版本，已停止。');
+      const { url, ref } = await moveEndpoint(side);
+      const result = await api(url, 'DELETE', {
+        branch: ref,
+        message: side.public ? '撤下公开文章' : '移除已发布的私库原稿',
+        sha,
+      });
+      if (!result.commit?.sha) throw message('未收到移除回执，请先核对仓库。');
+    }
     return {
+      inspect,
+      putTarget,
+      removeSource,
       publicSource,
       savePublic,
       url: 'https://github.com/' + handle + '/' + encodeURIComponent(repo),
@@ -378,27 +447,42 @@
    <div class="vrow"><button id="forget" type="button" hidden>忘记本机凭证</button><button class="vprimary" id="enter">登录</button></div>
   </form>
  </dialog>
- <dialog class="vault-dialog" id="manage" aria-labelledby="mtitle">
-   <div class="vrow"><h2 id="mtitle">我的私库</h2><button id="mclose" aria-label="关闭私库菜单">×</button></div>
+ <dialog class="vault-dialog" id="manage" aria-label="作者菜单">
    <button id="editHere" class="mitem" hidden>编辑当前文章</button>
-   <a id="repoLink" class="mitem" target="_blank" rel="noopener noreferrer">打开 GitHub 私库 ↗</a>
-   <button id="add" class="mitem">新建文章</button><button id="upload" class="mitem">上传 Markdown</button>
+   <button id="moveHere" class="mitem" hidden><span>更改可见性</span></button>
+   <button id="add" class="mitem">新建文章</button>
+   <button id="upload" class="mitem">上传文章</button>
    <input type="file" id="pick" accept=".md,text/markdown" hidden>
-   <button id="importPost" class="mitem">转存公开文章</button>
+   <button id="importPost" class="mitem">复制公开文章到私库</button>
    <button id="sync" class="mitem">同步文章</button>
+   <a id="repoLink" class="mitem" target="_blank" rel="noopener noreferrer"><span>打开私库</span></a>
    <button id="logout" class="mitem">退出登录</button>
  </dialog>
+ <dialog id="visibility" class="vault-dialog" aria-labelledby="moveTitle" aria-describedby="moveExplain">
+   <div class="vrow"><h2 id="moveTitle"></h2><button id="moveClose" aria-label="关闭可见性设置">×</button></div>
+   <strong id="moveArticle"></strong>
+   <p id="moveRoute"></p>
+   <p id="moveExplain"></p>
+   <details id="moveReview" hidden><summary>查看将要移动的原稿</summary><pre id="moveText"></pre></details>
+   <div id="clash" hidden>
+     <p>目标仓库已有同名文章，内容不同。请核对原稿，确认后才会覆盖。</p>
+     <details><summary>查看将被覆盖的内容</summary><pre id="oldText"></pre></details>
+     <label class="remember"><input type="checkbox" id="replaceTarget">我确认覆盖目标仓库的同名文章</label>
+   </div>
+   <p id="moveStatus" role="status"></p>
+   <div class="vrow move-footer"><button id="moveCancel" autofocus>取消</button><button id="moveGo" class="vprimary" disabled>确认</button></div>
+ </dialog>
  <dialog class="vault-dialog" id="copyPublic" aria-labelledby="copyTitle">
-   <h2 id="copyTitle">转存公开文章</h2>
-   <p>只在私库中保存副本。原文仍然公开，确认副本后需另行撤下原文。</p>
+   <h2 id="copyTitle">复制到私库</h2>
+   <p>复制后原文仍然公开。要撤下原文，请打开文章并选择「转为私密」。</p>
    <select aria-label="选择公开文章" id="publicTitles"></select>
    <p id="copyStatus" role="alert"></p>
    <div class="vrow"><button id="copyClose">取消</button><button id="copyGo" class="vprimary">读取原稿</button></div>
  </dialog>
  <dialog class="vault-dialog" id="compose" aria-labelledby="composeTitle">
-   <div class="vrow"><h2 id="composeTitle">新建隐藏文章</h2><div class="vrow edit-head"><span id="editState" role="status"></span><button type="button" id="backup" class="save-md" aria-label="下载当前草稿" title="下载当前草稿（明文 Markdown）"></button><button id="cancel" aria-label="关闭编辑器">×</button></div></div>
-   <label>文件名<input id="filename" autocomplete="off" placeholder="可留空，自动使用正文的一级标题" spellcheck="false"></label>
-   <label id="sourceLabel">Markdown 正文<textarea id="source" placeholder="写下正文，或粘贴 Markdown 内容…" spellcheck="false" autocomplete="off"></textarea></label>
+   <div class="vrow"><h2 id="composeTitle">新建文章</h2><div class="vrow edit-head"><span id="editState" role="status"></span><button type="button" id="backup" class="save-md" aria-label="下载当前草稿" title="下载当前草稿（明文 Markdown）"></button><button id="cancel" aria-label="关闭编辑器">×</button></div></div>
+   <label class="file-field">文件名<input id="filename" autocomplete="off" placeholder="文件名，可自动取自 # 标题" spellcheck="false"></label>
+   <label id="sourceLabel">Markdown 正文<textarea id="source" placeholder="写下正文，或粘贴 Markdown…" spellcheck="false" autocomplete="off"></textarea></label>
    <div id="previewBody" hidden></div>
    <p id="writeStatus" role="alert"></p>
    <div class="vrow"><span id="dest"></span><button id="previewToggle" hidden>预览</button><button class="vprimary" id="send">保存到私库</button></div>
@@ -426,10 +510,36 @@
   };
   const bar = node('div', 'vault-bar');
   bar.innerHTML = `<div id="ownerTools" hidden>
-  <div class="vrow"><div class="views"><button id="allPosts" aria-pressed="true">全部文章</button><button id="onlyHidden" aria-pressed="false">只看隐藏 <span id="count"></span></button></div><div class="shortcuts"><button id="quickNew">＋ 新建</button><button id="quickUpload">上传</button><a id="quickRepo" target="_blank" rel="noopener noreferrer">我的私库 ↗</a></div></div>
+  <div class="vrow"><div class="views"><button id="allPosts" aria-pressed="true">全部</button><button id="onlyHidden" aria-pressed="false">私密 <span id="count"></span></button></div><div class="shortcuts"><button id="quickNew">新建</button><button id="quickUpload">上传</button><a id="quickRepo" target="_blank" rel="noopener noreferrer">私库</a></div></div>
  </div><p id="notice" role="status"></p>`;
   bar.hidden = true;
   feed.before(bar);
+  const outlines = {
+    editHere: 'M4 20l4.5-1 11-11a2.5 2.5 0 0 0-3.5-3.5l-11 11L4 20Zm10-13 3.5 3.5',
+    add: 'M14 3H5a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9l-6-6Zm0 0v6h6m-8 2v6m-3-3h6',
+    upload: 'M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+    importPost: 'M9 8h10q1 0 1 1v11q0 1-1 1H9q-1 0-1-1V9q0-1 1-1Zm6-3V4q0-1-1-1H5q-1 0-1 1v11q0 1 1 1h.5',
+    repoLink: 'M3 7v12q0 1 1 1h16q1 0 1-1V8q0-1-1-1h-8L9 4H4q-1 0-1 1v2Zm0 3h18',
+    sync: 'M20 6v5h-5M4 18v-5h5m11-2A8 8 0 0 0 5 8m-1 5a8 8 0 0 0 15 3',
+    logout: 'M9 4H5q-1 0-1 1v14q0 1 1 1h4m-1-8h13m-5-5 5 5-5 5',
+    moveHere: 'M6 10h12q1 0 1 1v9q0 1-1 1H6q-1 0-1-1v-9q0-1 1-1Zm2 0V7a4 4 0 0 1 8 0v3m-4 4v3',
+    arrow: 'M6 18 18 6M7 6h11v11',
+  };
+  function lineIcon(key) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = '<path d="' + outlines[key] + '"/>';
+    return svg;
+  }
+  for (const el of $('manage').querySelectorAll('.mitem')) el.prepend(lineIcon(el.id));
+  $('repoLink').append(lineIcon('arrow'));
+  for (const [id, key] of [
+    ['quickNew', 'editHere'],
+    ['quickUpload', 'upload'],
+    ['quickRepo', 'repoLink'],
+  ])
+    $(id).prepend(lineIcon(key));
   const reader = node('main', 'reading');
   reader.hidden = true;
   feed.after(reader);
@@ -488,6 +598,7 @@
   const channel =
     typeof BroadcastChannel === 'function' ? new BroadcastChannel('haley-private-tabs-v1') : null;
   function accountName(active) {
+    account.hidden = !active;
     account.setAttribute('aria-label', active ? '作者菜单' : '作者登录');
     account.classList.toggle('connected', active);
   }
@@ -512,6 +623,7 @@
     scrollTo(0, scrollPos);
   }
   function disconnect(msg = '', broadcast = false) {
+    resetMove();
     epoch++;
     requestNo++;
     revised.clear();
@@ -529,6 +641,7 @@
     only = false;
     cache.clear();
     ownerSearch = openPrivate = openPublic = null;
+    if (detached.size) ownerSearch = (items) => items.filter((item) => documentFor(item.url));
     accountName(false);
     $('ownerTools').hidden = true;
     $('count').textContent = '';
@@ -537,9 +650,9 @@
     $('removePath').textContent = $('deleteStatus').textContent = '';
     $('repoLink').removeAttribute('href');
     $('quickRepo').removeAttribute('href');
-    $('repoLink').textContent = '打开 GitHub 私库 ↗';
+    $('repoLink').querySelector('span').textContent = '打开私库';
     for (const a of posts) a.removeEventListener('click', intercept);
-    feed.replaceChildren(...publicNodes);
+    feed.replaceChildren(...publicNodes.filter((n) => !n.matches?.('a.post') || posts.includes(n)));
     tell(msg);
   }
   if (channel)
@@ -586,12 +699,19 @@
     e.preventDefault();
     if (client && desk) {
       $('editHere').hidden = !current;
+      $('moveHere').hidden = !current || !client.name;
+      if (current) $('moveHere').querySelector('span').textContent = moveLabel(current);
       $('manage').showModal();
     } else if (!busy) {
       openLogin();
     }
   };
-  $('mclose').onclick = () => $('manage').close();
+  $('manage').addEventListener('click', (e) => {
+    if (e.target !== $('manage')) return;
+    const r = e.target.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+      $('manage').close();
+  });
   $('logout').onclick = () => disconnect('已退出，隐藏文章已从本页移除。', true);
   $('signin').onsubmit = (e) => {
     e.preventDefault();
@@ -654,26 +774,15 @@
         'sync',
       ])
         $(id).hidden = !c.name;
-      $('mtitle').textContent = c.name ? '我的私库' : '作者菜单';
+      $('manage').classList.toggle('no-repo', !c.name);
       for (const id of ['repoLink', 'quickRepo']) {
         $(id).href = c.url;
       }
-      $('repoLink').textContent = handle + '/' + c.name + ' ↗';
+      $('repoLink').querySelector('span').textContent = c.name || '打开私库';
       $('ownerTools').hidden = !c.name;
       $('ownerTools').querySelector('.shortcuts').hidden = false;
       openPrivate = read;
-      ownerSearch = (pub) => [
-        ...cache.values(),
-        ...(only
-          ? []
-          : pub.map((x) => {
-              const a = documentFor(x.url);
-              const latest = a && revised.get(publicFile(a));
-              return latest
-                ? { title: latest.title, url: x.url, plain: latest.plain, summary: latest.summary }
-                : x;
-            })),
-      ];
+      ownerSearch = (pub) => [...cache.values(), ...(only ? [] : publicResults(pub))];
       draw();
       if (requested) {
         const href = requested;
@@ -706,7 +815,7 @@
       a.onclick = () => read(p);
       a.type = 'button';
       meta.append(icon());
-      if (published.has(p.title)) meta.firstElementChild.append(' · 同名原文仍公开');
+      if (published.has(p.title)) meta.firstElementChild.append('（同名文章仍公开）');
       if (p.time) meta.append(node('time', '', dateText(dayOf(p.time))));
       a.append(node('h2', '', p.title), node('p', '', p.summary), meta);
       rows.push({ time: p.time, el: a });
@@ -751,7 +860,7 @@
   }
   // Only unchanged blobs can be reused. Replace the in-memory list after a complete sync.
   async function sync(files, note = '') {
-    if (busy || !client || writing) return;
+    if (busy || !client || writing || move) return;
     busy = true;
     last = Date.now();
     const c = client;
@@ -874,6 +983,7 @@
     else scrollTo(0, 0);
   });
   addEventListener('popstate', () => {
+    if (move && !writing) cancelMove();
     if (current) {
       if (writing || (editing && dirty && !confirm('放弃未保存的修改？'))) {
         history.pushState(
@@ -982,7 +1092,11 @@
       sourceFor((file) => {
         downloadText(file.path.split('/').pop(), file.raw);
       });
-    tools.append(back, p.public ? node('span', 'public-kind', '公开文章') : icon(), download, edit);
+    const visibility = node('button', 'visibility-switch', moveLabel(p));
+    visibility.id = 'changeVisibility';
+    visibility.onclick = reviewMove;
+    if (client?.name) tools.append(back, visibility, download, edit);
+    else tools.append(back, node('span', 'public-kind', '公开文章'), download, edit);
     if (!p.public) {
       del.id = 'delete';
       del.onclick = () => {
@@ -1099,8 +1213,7 @@
       else revised.delete(old.name);
       post.a.querySelector('h2').textContent = post.title;
       post.a.querySelector('p').textContent = post.summary;
-      published.clear();
-      for (const a of posts) published.add(a.querySelector('h2').textContent);
+      refreshTitles();
       if (cache.size) draw();
       dirty = false;
       editor.close();
@@ -1118,12 +1231,281 @@
   }
 
   const published = new Set(posts.map((a) => a.querySelector('h2').textContent));
-  for (const [index, a] of posts.entries()) {
-    const o = node('option', '', a.querySelector('h2').textContent);
-    o.value = String(index);
-    $('publicTitles').append(o);
+  // Each move has an explicit review step. No source is removed until we have
+  // independently fetched the destination, checked its revision and compared text.
+  const moveBox = $('visibility');
+  let move = null;
+  const detached = new Map();
+  const moveLabel = (p) => (p.public ? '转为私密' : '转为公开');
+  const baseName = (path) => path.split('/').pop().replace(/\.md$/i, '.md');
+  const postUrl = (name) => encodeURIComponent(name.slice(0, -3)) + '.html';
+  const moveDone = '已在 GitHub 更新，访客页会在发布成功后同步。';
+  function resetMove() {
+    move = null;
+    for (const id of ['moveArticle', 'moveStatus', 'moveText', 'oldText', 'moveRoute', 'moveExplain'])
+      $(id).textContent = '';
+    $('replaceTarget').checked = false;
+    $('clash').hidden = $('moveReview').hidden = true;
+    $('moveGo').disabled = true;
   }
-  $('importPost').disabled = !posts.length;
+  function lockMove(v) {
+    for (const id of ['moveGo', 'moveCancel', 'moveClose', 'replaceTarget']) $(id).disabled = v;
+  }
+  function cancelMove() {
+    if (writing) return;
+    moveBox.close();
+    resetMove();
+  }
+  $('moveClose').onclick = $('moveCancel').onclick = cancelMove;
+  moveBox.oncancel = (e) => {
+    e.preventDefault();
+    cancelMove();
+  };
+  $('replaceTarget').onchange = () => {
+    $('moveGo').disabled = !$('replaceTarget').checked;
+  };
+  $('moveHere').onclick = () => {
+    $('manage').close();
+    reviewMove();
+  };
+  function refreshTitles() {
+    published.clear();
+    $('publicTitles').replaceChildren();
+    posts.forEach((a, index) => {
+      const title = a.querySelector('h2').textContent;
+      published.add(title);
+      const option = node('option', '', title);
+      option.value = String(index);
+      $('publicTitles').append(option);
+    });
+    $('importPost').disabled = !posts.length;
+  }
+  function publicResults(index) {
+    const original = new Map(index.map((item) => [new URL(item.url, location.href).href, item]));
+    return posts
+      .map((a) => {
+        const post = revised.get(publicFile(a));
+        if (!post) return original.get(a.href);
+        return { url: a.getAttribute('href'), title: post.title, plain: post.plain, summary: post.summary };
+      })
+      .filter(Boolean);
+  }
+  let yamlReady;
+  async function validatePublish(raw) {
+    const text = raw.replace(/^\uFEFF/, '').trimStart();
+    if (!text.startsWith('---')) return;
+    const header = text.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
+    if (!header) throw message('请先在编辑器中检查文章开头的 YAML 格式。');
+    if (!window.jsyaml) {
+      if (!yamlReady)
+        yamlReady = new Promise((resolve, reject) => {
+          const tag = document.createElement('script');
+          tag.src = 'yaml.js';
+          tag.onload = resolve;
+          tag.onerror = () => {
+            yamlReady = null;
+            reject(message('未能加载格式检查工具，请重新打开。'));
+          };
+          document.head.append(tag);
+        });
+      await yamlReady;
+    }
+    let meta;
+    try {
+      meta = window.jsyaml.safeLoad(header[1]) || {};
+    } catch {
+      throw message('文章开头的 YAML 有误，请先编辑再公开。');
+    }
+    if (typeof meta !== 'object' || Array.isArray(meta)) throw message('请检查文章开头的属性格式。');
+    if (
+      ['hidden', 'private', 'draft'].some((k) => Object.hasOwn(meta, k) && meta[k] !== false) ||
+      (Object.hasOwn(meta, 'visibility') && meta.visibility !== 'public')
+    )
+      throw message('原稿中还有隐藏或草稿标记。请先编辑并移除相应标记，再转为公开。');
+  }
+  async function reviewMove() {
+    if (!current || !client?.name || writing || editor.open || move) return;
+    if (busy) {
+      floating.message('文章还在同步，请稍后再试');
+      return;
+    }
+    resetMove();
+    lockMove(false);
+    const p = current,
+      c = client;
+    const name = baseName(p.path);
+    const from = { public: !!p.public, path: p.path };
+    const to = { public: !p.public, path: 'posts/' + name };
+    if (p.public) {
+      const earlier = detached.get(name);
+      const other = cache.get(name);
+      if (earlier?.privatePath) to.path = earlier.privatePath;
+      else if (other && !cache.has(to.path)) to.path = other.path;
+    }
+    const plan = { p, c, from, to, name };
+    move = plan;
+    $('moveTitle').textContent = moveLabel(p);
+    $('moveArticle').textContent = p.title;
+    $('moveRoute').textContent =
+      (from.public ? 'haleyjen.github.io' : c.name) +
+      '/' +
+      from.path +
+      ' → ' +
+      (to.public ? 'haleyjen.github.io' : c.name) +
+      '/' +
+      to.path;
+    $('moveExplain').textContent = to.public
+      ? '原稿全文、文件名和文首属性都会公开。核对无误后将移除私库原稿。图片和附件不会一起移动。'
+      : '保存并核对私库副本后，会从公开仓库撤下原文。旧提交、缓存和单独上传的图片仍可能被访问。';
+    $('moveGo').textContent = to.public ? '确认公开' : '确认转为私密';
+    $('moveGo').disabled = true;
+    $('moveStatus').textContent = '正在核对两个仓库…';
+    moveBox.showModal();
+    try {
+      if (!isPost(from.path) || !isPost(name) || !isPost(to.path) || /^(index|guide|404)\.md$/i.test(name))
+        throw message('此文件名是站点保留名称，请更换文件名后再试。');
+      const src = await c.inspect(from);
+      if (move !== plan || client !== c) return;
+      if (!src || !src.raw.trim()) throw message('找不到有效的原稿，请重新同步。');
+      if (p.sha && src.sha !== p.sha) throw message('原稿已在别处修改，请重新同步后再试。');
+      if (to.public) await validatePublish(src.raw);
+      if (move !== plan || client !== c) return;
+      const dest = await c.inspect(to);
+      if (move !== plan || client !== c || p !== current) return;
+      Object.assign(plan, { src, dest });
+      $('moveReview').hidden = false;
+      $('moveText').textContent = src.raw;
+      plan.clash = !!dest && dest.raw !== src.raw;
+      if (plan.clash) {
+        $('oldText').textContent = dest.raw;
+        $('clash').hidden = false;
+      }
+      $('moveStatus').textContent = dest && !plan.clash ? '已找到内容相同的副本，确认后只移除原文件。' : '';
+      $('moveGo').disabled = plan.clash;
+    } catch (err) {
+      if (move === plan && client === c) $('moveStatus').textContent = err.message;
+    }
+  }
+  function updateFeedAfterMove(plan, copy) {
+    const { name, p, to, from, src } = plan;
+    const item = parts(src.raw, to.path);
+    item.time = item.time || p.time || Date.now();
+    Object.assign(item, { sha: copy.sha, path: to.path });
+    if (to.public) {
+      cache.delete(from.path);
+      let a = posts.find((a) => publicFile(a) === name);
+      if (!a) {
+        feed.querySelector(':scope > p')?.remove();
+        a = detached.get(name)?.a || node('a', 'post');
+        if (!a.hasAttribute('href')) a.setAttribute('href', postUrl(name));
+        posts.push(a);
+        a.addEventListener('click', intercept);
+      }
+      const meta = node('div', 'meta'),
+        date = node('time', '', dateText(dayOf(item.time)));
+      date.dateTime = dayOf(item.time);
+      meta.append(date);
+      a.dataset.sort = String(Math.floor(item.time / 1000));
+      a.replaceChildren(node('h2', '', item.title), node('p', '', item.summary), meta);
+      Object.assign(item, { a, public: true, name });
+      revised.set(name, item);
+      detached.set(name, { a, privatePath: from.path });
+      only = false;
+    } else {
+      const i = posts.indexOf(p.a);
+      if (i >= 0) posts.splice(i, 1);
+      detached.set(name, { a: p.a, privatePath: to.path });
+      revised.delete(name);
+      cache.set(to.path, item);
+    }
+    refreshTitles();
+    resetSearch();
+    draw();
+    return item;
+  }
+  $('moveGo').onclick = async () => {
+    const plan = move;
+    if (
+      !plan ||
+      writing ||
+      busy ||
+      !plan.src ||
+      plan.c !== client ||
+      plan.p !== current ||
+      $('moveGo').disabled
+    )
+      return;
+    if (plan.clash && !$('replaceTarget').checked) return;
+    const { c, src, dest, from, to } = plan;
+    const valid = () => move === plan && client === c && current === plan.p;
+    const status = $('moveStatus');
+    writing = true;
+    lockMove(true);
+    let step = 0,
+      copy;
+    try {
+      status.textContent = '正在检查原稿版本…';
+      const live = await c.inspect(from);
+      if (!valid()) return;
+      if (!live || live.sha !== src.sha || live.raw !== src.raw)
+        throw message('原稿发生变化，未执行移动。请重新同步。');
+      const target = await c.inspect(to);
+      if (!valid()) return;
+      if (target?.sha !== dest?.sha || target?.raw !== dest?.raw)
+        throw message('目标文件已变化。请关闭后重新核对。');
+      let version = target?.sha;
+      step = 1;
+      if (!target || target.raw !== src.raw) {
+        status.textContent = to.public ? '正在写入公开仓库…' : '正在写入私库…';
+        version = await c.putTarget(to, src.raw, version);
+      }
+      if (!valid()) return;
+      status.textContent = '正在回读并核对目标文件…';
+      copy = await c.inspect(to);
+      if (!valid()) return;
+      if (!copy || copy.sha !== version || copy.raw !== src.raw) throw message('目标正文或版本不符。');
+      step = 2;
+      status.textContent = '已核对全文，正在移除原文件…';
+      await c.removeSource(from, src.sha);
+      if (!valid()) return;
+      step = 3;
+      if (await c.inspect(from)) throw message('原路径仍有文件，请重新同步。');
+      if (!valid()) return;
+    } catch (err) {
+      if (!valid()) return;
+      let detail = err.message;
+      if ([403, 404].includes(err.code)) detail = '请核对两个仓库的 Contents 读写权限和分支规则。';
+      if (step === 1) detail = '原文件已保留，目标可能已写入。' + detail;
+      if (step >= 2)
+        detail =
+          (to.public ? '公开副本已核对，私库原件可能仍在。' : '私库副本已核对，原文可能仍然公开。') + detail;
+      status.textContent = detail + ' 关闭后可重新核对。';
+      $('moveGo').disabled = true;
+      plan.src = null;
+      return;
+    } finally {
+      if (c === client) writing = false;
+      if (move === plan) {
+        lockMove(false);
+        $('moveGo').disabled = true;
+        $('replaceTarget').disabled = true;
+      }
+    }
+    if (!valid()) return;
+    const mark = takeMark();
+    moveBox.close();
+    resetMove();
+    const item = updateFeedAfterMove(plan, copy);
+    const msg = (item.public ? '已转为公开。' : '已转为私密。') + moveDone;
+    if (await read(item, true)) {
+      restoreMark(mark);
+      floating.message(msg);
+    } else if (c === client) {
+      home(true);
+      tell(msg);
+    }
+  };
+  refreshTitles();
   $('importPost').onclick = () => {
     $('manage').close();
     $('copyStatus').textContent = '';
@@ -1153,12 +1535,12 @@
   };
   $('previewToggle').onclick = viewPreview;
   async function compose(post = null, file = null) {
-    if (!client || editor.open) return;
+    if (!client || editor.open || writing || move) return;
     $('manage').close();
     clearEdit();
     editing = post;
     $('send').hidden = false;
-    $('composeTitle').textContent = post ? '编辑隐藏文章' : file ? '上传 Markdown' : '新建隐藏文章';
+    $('composeTitle').textContent = post ? '编辑私密文章' : file ? '上传文章' : '新建文章';
     $('filename').readOnly = !!post;
     $('filename').value = post ? post.path.split('/').pop() : file?.name || '';
     $('source').value = post ? post.raw : file?.raw || '';
@@ -1175,12 +1557,12 @@
           if (editor.open && editing === post && !$('send').hidden) $('previewToggle').hidden = false;
         })
         .catch(() => {});
-    $('dest').textContent = post ? '保存到原文件' : '仅保存到 ' + client.name + '/posts/';
+    $('dest').textContent = post ? '保存到原文件' : '仅自己可见';
     $('send').textContent = post ? '保存修改' : '保存到私库';
     if (post) {
       priorScroll = scrollY;
       readingMark = takeMark();
-      $('composeTitle').textContent = post.public ? '编辑公开文章' : '编辑隐藏文章';
+      $('composeTitle').textContent = post.public ? '编辑公开文章' : '编辑私密文章';
       if (post.public) {
         $('send').textContent = '保存并发布';
         $('dest').textContent = '公开文章 · 所有人可见';
@@ -1388,6 +1770,12 @@
     if (e.persisted) disconnect();
   });
   if (location.hash === '#reading') history.replaceState(null, '', location.pathname);
+  addEventListener('hashchange', () => {
+    if (location.hash === '#login' && !editor.open && !writing) {
+      history.replaceState(null, '', homePath);
+      account.click();
+    }
+  });
   if (location.hash === '#login' || requested) {
     history.replaceState(null, '', location.pathname);
     account.click();

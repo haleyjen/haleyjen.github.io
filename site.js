@@ -565,3 +565,13 @@ if (document.body.classList.contains('reading-page')) {
     });
   }
 }
+
+// The site name remains a normal home link. Only an intentional modifier
+// click opens the owner entry, which is also available through /#login.
+brandLink.addEventListener('click', (e) => {
+  if (!e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  const account = $('account');
+  if (!account) return;
+  e.preventDefault();
+  account.click();
+});

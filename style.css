@@ -719,23 +719,6 @@ dialog::backdrop {
 .vault-dialog #forget {
   margin-top: 16px;
 }
-#manage {
-  width: min(348px, 93vw);
-}
-.mitem {
-  width: 100%;
-  display: block;
-  text-align: left;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-#logout {
-  border-bottom: 0;
-  padding-bottom: 0;
-  color: var(--muted);
-}
 .vault-dialog [role='alert']:not(:empty),
 .vault-dialog button:hover,
 .vault-bar button:hover,
@@ -761,11 +744,6 @@ dialog::backdrop {
   flex-wrap: wrap;
   row-gap: 0;
   border-bottom: 1px solid var(--line);
-}
-#ownerTools .views button[aria-pressed='true'] {
-  color: var(--accent);
-  border-bottom: 2px solid var(--gold);
-  font-weight: 600;
 }
 .views button,
 .shortcuts button,
@@ -883,17 +861,6 @@ dialog::backdrop {
   position: relative;
   flex-shrink: 0;
 }
-#account.connected:after {
-  content: '';
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  bottom: 6px;
-  right: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 2px var(--paper);
-}
 .hint-pill,
 .selection-actions {
   position: fixed;
@@ -1010,7 +977,7 @@ dialog::backdrop {
 #compose.inline-edit #source:focus {
   border-bottom-color: var(--gold);
 }
-#compose.inline-edit .vrow:last-child {
+#compose.inline-edit > .vrow:last-child {
   position: sticky;
   bottom: 0;
   background: var(--paper);
@@ -1039,7 +1006,7 @@ dialog::backdrop {
     font-size: 17px;
     height: calc(100dvh - 253px);
   }
-  #compose.inline-edit .vrow:last-child {
+  #compose.inline-edit > .vrow:last-child {
     gap: 10px;
     font-size: 14px;
   }
@@ -1205,11 +1172,11 @@ article > h1[tabindex='-1']:focus {
   min-width: 32px;
   color: var(--muted);
 }
-#compose .vrow:first-child {
+#compose > .vrow:first-child {
   flex-wrap: wrap;
   row-gap: 0;
 }
-#compose .vrow:last-child {
+#compose > .vrow:last-child {
   position: sticky;
   bottom: -1px;
   padding: 8px 0;
@@ -1254,7 +1221,7 @@ article > h1[tabindex='-1']:focus {
   #compose.inline-edit #previewBody {
     height: calc(100dvh - 253px);
   }
-  #compose .vrow:last-child {
+  #compose > .vrow:last-child {
     gap: 9px;
   }
   #compose #send {
@@ -1271,7 +1238,7 @@ article > h1[tabindex='-1']:focus {
   }
 }
 @media (max-width: 385px) {
-  #compose .vrow:last-child {
+  #compose > .vrow:last-child {
     flex-wrap: wrap;
     row-gap: 0;
   }
@@ -1325,5 +1292,416 @@ article > h1[tabindex='-1']:focus {
 @media (max-width: 410px) {
   .searchbar {
     gap: 7px;
+  }
+}
+
+/* Compact author tools use the same paper, type and accent as the reader. */
+#account.connected {
+  color: var(--accent);
+}
+#manage {
+  position: fixed;
+  inset: calc(var(--bar) + 9px) var(--pad) auto auto;
+  margin: 0;
+  padding: 7px;
+  width: min(244px, calc(100vw - 28px));
+  max-height: calc(100dvh - var(--bar) - 30px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow:
+    0 12px 42px #1b243017,
+    0 2px 9px #17202e0a;
+  overscroll-behavior: contain;
+}
+#manage::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+#manage .mitem {
+  display: flex;
+  width: 100%;
+  min-height: 42px;
+  align-items: center;
+  gap: 13px;
+  border: 0;
+  padding: 8px 13px;
+  text-align: left;
+  text-decoration: none;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: 0.015em;
+  line-height: 1.55;
+}
+#manage .mitem span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#manage .mitem svg,
+.shortcuts svg {
+  height: 17px;
+  width: 17px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  color: var(--muted);
+}
+#manage #repoLink svg:last-child {
+  margin-left: auto;
+  width: 14px;
+  height: 14px;
+}
+#manage #logout,
+#manage:not(.no-repo) #moveHere:not([hidden]) + #add,
+#manage #sync {
+  position: relative;
+  margin-top: 11px;
+}
+#manage #logout:before,
+#manage #sync:before,
+#manage:not(.no-repo) #moveHere:not([hidden]) + #add:before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -6px;
+  height: 1px;
+  background: var(--line);
+}
+#manage.no-repo #editHere[hidden] ~ #logout {
+  margin-top: 0;
+}
+#manage.no-repo #editHere[hidden] ~ #logout:before {
+  display: none;
+}
+#manage .mitem:is(:hover, :focus-visible) {
+  color: var(--accent);
+  background: var(--soft);
+  outline-offset: -2px;
+}
+#manage .mitem:is(:hover, :focus-visible) svg {
+  color: inherit;
+}
+#manage #logout {
+  color: var(--muted);
+}
+#manage #logout:hover {
+  color: var(--title);
+}
+#ownerTools > .vrow {
+  padding: 0 0 11px;
+  gap: 8px;
+}
+#ownerTools .views {
+  gap: 5px;
+}
+#ownerTools .views button,
+#ownerTools .shortcuts :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 10px;
+  min-height: 35px;
+  line-height: 1.45;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+#ownerTools .views button[aria-pressed='true'] {
+  color: var(--title);
+  background: var(--paper);
+  font-weight: 550;
+  box-shadow: 0 1px 3px #17202e0b;
+  border: 0;
+}
+#ownerTools .shortcuts {
+  gap: 2px;
+}
+#ownerTools .shortcuts svg {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+}
+#ownerTools .shortcuts :is(button, a):hover,
+#ownerTools .views button:hover {
+  background: var(--paper);
+  color: var(--accent);
+}
+#ownerTools #count {
+  color: var(--meta);
+  font-weight: 400;
+}
+#sign,
+#compose:not(.inline-edit),
+#visibility,
+#copyPublic,
+#confirmDelete {
+  border-radius: 17px;
+  padding: 25px 27px;
+}
+.vault-dialog :is(h2, #composeTitle) {
+  font: 600 19px/1.45 var(--sans);
+  letter-spacing: 0.015em;
+}
+.vault-dialog .vrow > button[aria-label^='关闭'] {
+  font: 300 22px/1 var(--sans);
+  border-radius: 8px;
+  min-width: 32px;
+  min-height: 32px;
+}
+.vault-dialog .vrow > button[aria-label^='关闭']:hover {
+  background: var(--soft);
+}
+.vault-dialog button.vprimary {
+  font-weight: 550;
+  border-radius: 8px;
+  padding: 9px 17px;
+  min-height: 40px;
+}
+.vault-dialog input:not([type='checkbox']),
+.vault-dialog textarea {
+  border-radius: 9px;
+  outline-offset: 1px;
+}
+.vault-dialog :is(input, textarea):focus-visible {
+  outline: 1px solid var(--gold);
+}
+.vault-dialog button:disabled {
+  cursor: default;
+}
+#compose:not(.inline-edit) {
+  width: min(736px, 94vw);
+}
+#compose:not(.inline-edit) .file-field,
+#compose:not(.inline-edit) #sourceLabel {
+  font-size: 0;
+  margin-top: 12px;
+}
+#compose:not(.inline-edit) #filename {
+  margin: 0;
+  padding: 11px 0 15px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 550;
+  font-size: 17px;
+  outline: 0;
+}
+#compose #filename::placeholder {
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--meta);
+}
+#compose:not(.inline-edit) #filename:focus {
+  border-color: var(--gold);
+}
+#compose:not(.inline-edit) #source {
+  margin: 0;
+  padding: 6px 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font: 17px/1.85 var(--reading-font);
+  height: min(43dvh, 440px);
+  min-height: 156px;
+  outline: none;
+}
+#compose:not(.inline-edit) #source:focus {
+  border-color: var(--gold);
+}
+#compose:not(.inline-edit) > .vrow:last-child {
+  padding: 15px 0 0;
+  gap: 18px;
+}
+#compose #send {
+  margin-left: 0;
+}
+#compose #previewToggle {
+  font-size: 14px;
+  color: var(--muted);
+}
+#compose #previewToggle:hover {
+  color: var(--accent);
+}
+#compose #dest,
+#editState {
+  font-size: 13px;
+}
+#compose #dest {
+  max-width: 60%;
+}
+#compose #dest:empty {
+  display: none;
+}
+#compose #backup {
+  border-radius: 7px;
+}
+#compose #backup:not(:disabled):hover {
+  background: var(--soft);
+}
+#visibility {
+  width: min(480px, 94vw);
+}
+#visibility #moveArticle {
+  display: block;
+  margin: 19px 0 3px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  color: var(--title);
+  font-weight: 550;
+  font-size: 16px;
+}
+#visibility #moveRoute {
+  font-size: 13px;
+  margin: 3px 0 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#visibility #moveExplain {
+  font-size: 14px;
+  color: var(--ink);
+}
+#visibility summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 14px;
+  padding: 5px 0;
+}
+#visibility pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 26dvh;
+  overflow: auto;
+  font: 14px/1.7 var(--reading-font);
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+#visibility #clash {
+  padding: 12px 14px;
+  background: var(--soft);
+  border-radius: 9px;
+  margin-top: 8px;
+}
+#visibility #clash p {
+  margin: 0;
+  color: var(--title);
+}
+#visibility #clash label {
+  margin-top: 6px;
+}
+#visibility #moveStatus {
+  margin: 12px 0;
+  color: var(--accent);
+}
+#visibility .move-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 20px;
+}
+#visibility .move-footer #moveCancel {
+  color: var(--muted);
+}
+.readtools .visibility-switch {
+  color: var(--accent);
+  margin-right: auto;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.readtools .visibility-switch:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 600px) {
+  #manage {
+    width: min(255px, 93vw);
+    right: 12px;
+  }
+  #manage .mitem {
+    min-height: 45px;
+    font-size: 15px;
+  }
+  #ownerTools > .vrow {
+    padding: 0 0 8px;
+  }
+  #ownerTools .views {
+    gap: 2px;
+  }
+  #ownerTools .views button,
+  #ownerTools .shortcuts :is(button, a) {
+    padding-inline: 8px;
+    min-height: 38px;
+  }
+  #ownerTools #quickNew,
+  #ownerTools #quickUpload {
+    display: inline-flex;
+  }
+  #ownerTools #quickRepo {
+    display: none;
+  }
+  #sign,
+  #compose:not(.inline-edit),
+  #visibility,
+  #copyPublic,
+  #confirmDelete {
+    padding: 18px 17px;
+  }
+  .readtools {
+    gap: 12px;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .readtools button {
+    min-height: 38px;
+  }
+  #compose:not(.inline-edit) > .vrow:last-child {
+    gap: 9px;
+  }
+  #compose #dest {
+    font-size: 12px;
+  }
+}
+@media (max-width: 379px) {
+  #ownerTools .shortcuts svg {
+    display: none;
+  }
+  #ownerTools .views button,
+  #ownerTools .shortcuts :is(button, a) {
+    padding-inline: 5px;
+  }
+  .readtools {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .readtools .save-md {
+    width: 25px;
+  }
+  #compose #dest {
+    max-width: 100%;
+  }
+  #compose #send {
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #manage[open] {
+    animation: authorIn 0.14s ease-out;
+    transform-origin: right top;
+  }
+  @keyframes authorIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }

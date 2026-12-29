@@ -27,6 +27,8 @@ const authorScript = fs.readFileSync('private.js', 'utf8');
 const idDeclaration = 'const BLOG_ID = 1485437846;';
 if (!authorScript.includes(idDeclaration)) throw Error('请同时更新 private.js 和 build.mjs');
 fs.writeFileSync(out + '/private.js', authorScript.replace(idDeclaration, 'const BLOG_ID = ' + blogId + ';'));
+fs.copyFileSync('node_modules/js-yaml/dist/js-yaml.min.js', out + '/yaml.js');
+fs.copyFileSync('node_modules/js-yaml/LICENSE', out + '/yaml-license.txt');
 fs.copyFileSync('node_modules/markdown-it/dist/markdown-it.min.js', out + '/markdown.js');
 fs.copyFileSync('node_modules/markdown-it-texmath/texmath.js', out + '/texmath.js');
 fs.appendFileSync(out + '/texmath.js', '\nwindow.texmath = texmath;\n');
@@ -154,8 +156,7 @@ function excerpt(tokens, plain) {
   const cut = endings.filter((end) => end >= 65 && end <= 127).at(-1);
   return cut ? intro.slice(0, cut) : intro;
 }
-const posts = fs
-  .readdirSync('posts')
+const posts = (fs.existsSync('posts') ? fs.readdirSync('posts') : [])
   .filter((x) => x.endsWith('.md'))
   .map((file) => {
     const source = fs
@@ -224,7 +225,9 @@ const icons = {
 const icon = (name) =>
   `<svg class="i-${name}" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 const authorButton =
-  '<a class="author" id="account" href="index.html#login" aria-label="作者登录">' + icon('author') + '</a>';
+  '<a class="author" id="account" hidden href="index.html#login" aria-label="作者登录">' +
+  icon('author') +
+  '</a>';
 const readerTools = (hasToc) =>
   `<button id="toggle" title="文章目录" aria-label="文章目录" aria-controls="toc" aria-expanded="false"${hasToc ? '' : ' hidden'}>${icon('toc')}</button>`;
 const shell = (
@@ -238,9 +241,9 @@ const shell = (
 <title>${esc(title)}</title><link rel="icon" type="image/png" href="favicon.png">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' https: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<script src="theme.js?v=52"></script>
-<link rel="stylesheet" href="style.css?v=52"><link rel="stylesheet" href="katex/katex.min.css">
-<script defer src="site.js?v=52"></script>${home ? '<script defer src="private.js?v=52"></script>' : ''}</head><body class="${reading ? 'reading-page' : ''}">
+<script src="theme.js?v=71"></script>
+<link rel="stylesheet" href="style.css?v=71"><link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="site.js?v=71"></script>${home ? '<script defer src="private.js?v=71"></script>' : ''}</head><body class="${reading ? 'reading-page' : ''}">
 <header><div class="top">
 <a class="brand" href="index.html">Haley’s <em>Thinking<svg viewBox="0 0 102 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 8.3C23 3 58 -1 94 2.6Q102 3.4 99 4.6C61 2.7 31 5.3 2 9Q-1 9 1 8.3Z"/></svg></em></a>
 <nav class="tools" aria-label="阅读工具">
