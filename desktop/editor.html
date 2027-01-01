@@ -875,7 +875,12 @@ body.reading16 #stage,body.reading16 #outlineView{top:calc(var(--head) + 45px)!i
 #dialog #macTarget,#dialog #macSecret{width:100%;border-radius:9px;padding:9px 11px;font-size:14px}
 #dialog .authorCard{display:flex;align-items:flex-start;gap:16px;padding:20px 2px 14px}
 #dialog .authorMark{display:grid;place-items:center;background:#fff1f0;color:#ce4849;border-radius:14px;width:44px;height:44px;flex:none}
-#dialog .authorMark svg{width:23px;height:23px}
+#dialog .authorMark{background:#edf1f7;color:#53677c;font-size:16px;font-weight:650;letter-spacing:-.6px}
+#dialog .authorBio{flex:1;min-width:0}
+#dialog .authorName{display:flex;align-items:center;justify-content:space-between}
+#dialog #moreAuthor{color:#768196;background:transparent;height:28px;min-width:30px;font-size:21px;font-weight:550;line-height:1;padding:0 5px 4px;border-radius:7px}
+#dialog #moreAuthor:hover,#dialog #moreAuthor[aria-expanded=true]{background:#eff2f7;color:#42526c}
+#dialog #authorActions[hidden]{display:none!important}
 #dialog .authorCard b{font-size:16px;letter-spacing:.1px}
 #dialog .authorCard p{margin:6px 0;color:#566175;line-height:1.7;font-size:14px}
 #dialog #tipAuthor{display:flex;align-items:center;gap:9px;width:100%;background:#f6f7fa;color:#243149;padding:10px 14px;height:44px;font-weight:550;border:0;border-radius:11px}

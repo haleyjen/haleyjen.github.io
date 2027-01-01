@@ -32,7 +32,7 @@ const ztInstaller=(()=>{
  return {store,readDigest:digest}
 })();
 const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icons={more:'M5 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2m7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2m7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2',backPage:'m15 6-6 6 6 6',
+const icons={profile:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',more:'M5 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2m7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2m7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2',backPage:'m15 6-6 6 6 6',
  pointer:'M4 3.5 20 12l-7.3 1.5-3.3 7.2Z',hand:'M6 12V6.5a1.5 1.5 0 0 1 3 0V11M9 7V4a1.5 1.5 0 0 1 3 0v7M12 7V5a1.5 1.5 0 0 1 3 0v6M15 9V7a1.5 1.5 0 0 1 3 0v7c0 4.5-2 7.5-6.5 7.5-3 0-4.7-1.1-6.3-3.5l-3.1-5.4c-.9-1.9 1.4-3.2 2.5-1.8L6 12.5',refresh:'M3 11a9 9 0 0 1 15.3-5L21 9M21 4v5h-5M21 13a9 9 0 0 1-15.3 5L3 15M3 20v-5h5',
  
  plus:'M5 12h14M12 5v14',minus:'M5 12h14',x:'M6 6l12 12M18 6 6 18',check:'M5 12l4 4L19 6',down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',up:'m6 15 6-6 6 6',checkCircle:'M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9ZM8 12l3 3 5-6',
@@ -2408,7 +2408,7 @@ async function history16(){
 
 function docMenu(at=$('manage10')){
  finish();
- const html=row('source14','查看原文件','folder11')+row('history16','本机历史版本','clock')+row('rename','重命名导图','file')+row('dup','创建副本','copy')+row('saveAs','另存为…','save',mod+shift+'S')+'<hr>'+row('grades','初中数学模板','filePlus11','新建 3 页')+'<hr>'+row('manage',home?'管理保存位置':'连接本地文件夹','folder11')+row('data','存储说明','file')+row('help','快捷键','help','?')+'<hr>'+row('version','版本与更新','update11',macState.version)+(at===$('manage10')?row('aboutAuthor','关于作者','heart'):'');
+ const html=row('source14','查看原文件','folder11')+row('history16','本机历史版本','clock')+row('rename','重命名导图','file')+row('dup','创建副本','copy')+row('saveAs','另存为…','save',mod+shift+'S')+'<hr>'+row('grades','初中数学模板','filePlus11','新建 3 页')+'<hr>'+row('manage',home?'管理保存位置':'连接本地文件夹','folder11')+row('data','存储说明','file')+row('help','快捷键','help','?')+'<hr>'+row('version','版本与更新','update11',macState.version)+(at===$('manage10')?row('aboutAuthor','关于作者','profile'):'');
  menu(at,html,cmd=>({history16,source14:()=>source14(),rename:renameCurrent11,dup:duplicateDoc,saveAs:()=>saveFile(true),manage:folderSettings11,data:storageInfo,help,grades:gradeBook,version:showUpgrade,aboutAuthor})[cmd]?.())
 }
 function folderSettings11(){return home?libraryPrefs(home):chooseFolder(false)}
@@ -4889,9 +4889,21 @@ async function linkDesk(el,field){
 }
 function aboutAuthor(){
  finish();hidePop();
- modal('关于作者','<div class="authorCard"><div class="authorMark" aria-hidden="true">'+icon('heart')+'</div><div><b>Haley Jen</b><p>我做了枝图，平时用它整理思路。<br>如果你也用得顺手，我会很高兴。</p></div></div>'+
- '<button type="button" id="tipAuthor">'+icon('heart','sm')+'打赏<span>前往 B 站 ↗</span></button>',null,()=>{
-  $('tipAuthor').onclick=()=>bridge('author').catch(deskError)
+ modal('关于作者','<div class="authorCard"><div class="authorMark" aria-hidden="true">HJ</div><div class="authorBio"><div class="authorName"><b>Haley Jen</b>'+
+  '<button id="moreAuthor" type="button" aria-label="更多" title="更多" aria-expanded="false" aria-controls="authorActions">⋯</button></div>'+
+  '<p>我做了枝图，平时用它整理思路。<br>如果你也用得顺手，我会很高兴。</p></div></div><div id="authorActions" hidden></div>',null,()=>{
+   const more=$('moreAuthor'),actions=$('authorActions');
+   more.onclick=()=>{
+    const reveal=actions.hidden;
+    actions.hidden=!reveal;more.setAttribute('aria-expanded',String(reveal));
+    actions.replaceChildren();
+    if(!reveal)return;
+    const button=document.createElement('button');
+    button.id='tipAuthor';button.type='button';
+    button.innerHTML=icon('heart','sm')+'自愿打赏<span>前往 B 站 ↗</span>';
+    button.onclick=()=>bridge('author').catch(deskError);
+    actions.append(button)
+   }
  })
 }
 function disconnectDesk(){modal('断开私库同步','<p>移除本机授权，已保存的导图和私库历史均会保留。</p>',[['取消'],['断开',async()=>{try{macState=await bridge('disconnect');deskPaint()}catch(e){deskError(e)}},'primary']])}

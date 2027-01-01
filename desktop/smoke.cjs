@@ -35,14 +35,22 @@ module.exports=(w,vault,app,links)=>{
    await js('document.querySelector("[data-cmd=aboutAuthor]").click()');
    assert(await js('document.querySelector("dialog[open]").textContent.includes("Haley Jen")'));
    assert.equal(links.length,0);
-   await js("document.getElementById('tipAuthor').click()");
+   assert.equal(await js("document.querySelector('dialog[open]').textContent.includes('打赏')"),false);
+   assert.equal(await js("!!document.getElementById('tipAuthor')"),false);
+   await js("document.getElementById('moreAuthor').click()");
+   assert(await js("document.getElementById('tipAuthor').getBoundingClientRect().height>0"));
+   assert.equal(links.length,0);
+   await js("document.getElementById('moreAuthor').click()");
+   assert.equal(await js("!!document.getElementById('tipAuthor')"),false);
+   await js("document.getElementById('moreAuthor').click();document.getElementById('tipAuthor').click()");
+
    await until(()=>links.length>0);
    assert.deepEqual(links,['https://space.bilibili.com/3546900949108817']);
    await js("document.querySelector('dialog[open]').close();document.getElementById('manage10').click()");
    await js('document.querySelector("[data-cmd=version]").click()');
    assert(await js("document.querySelector('dialog[open]').textContent.includes('Mac')"));
    await js("document.querySelector('dialog[open]').close()");
-   console.log('PASS: settings only, about author, single explicit click to the specified Bilibili profile, desktop version action.');
+   console.log('PASS: hidden until About > More, collapse and reopen, single explicit click to the specified Bilibili profile, desktop version action.');
    await js("document.getElementById('macSync').click()");
    assert(await js('!!document.getElementById("macSecret")'));
    assert.equal(await js('document.getElementById("macTarget").value'),'');
