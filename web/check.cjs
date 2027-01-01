@@ -101,7 +101,7 @@ async function run(){
    const p=await ctx.newPage();p.setDefaultTimeout(12500);
    p.on('pageerror',e=>{errors.push(e.message);console.error('pageerror',e.stack?.slice(0,390))});
    p.on('console',m=>{if(m.type()==='error')console.warn('browser',m.text().slice(0,180))});
-   p.on('dialog',d=>d.type()==='confirm'&&d.message().startsWith('连接到 example/')?d.accept():d.dismiss());
+   p.on('dialog',d=>d.type()==='confirm'&&d.message().includes('连接到 example/testdata 的 zhitu-sync-v1 分支？')?d.accept():d.dismiss());
    const nav=await p.goto(url);
    assert.equal(nav.status(),200);assert.equal(p.url(),url);
    await p.waitForFunction(()=>document.title.includes('初中函数')&&window.zhituWeb);
@@ -150,6 +150,7 @@ async function run(){
   const synced=async p=>until(async()=>{
    const status=await state(p);
    if(status.problem)throw Error(status.status+' '+JSON.stringify(unexpected));
+   if(await p.locator('dialog[open] h3').count()&&await p.locator('dialog[open] h3').innerText()==='GitHub 登录')throw Error(await p.locator('dialog[open] p').first().innerText());
    return status.status.startsWith('私库已同步')
   },'sync');
   await synced(page);
