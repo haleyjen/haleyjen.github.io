@@ -10,7 +10,8 @@ const server=createServer((req,res)=>{
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8',...headers}).end(site)
 })
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
-const origin='http://127.0.0.1:'+server.address().port
+const live=process.env.CHECK_PUBLIC==='1'
+const origin=live?'https://haleyjen-jingye.netlify.app':'http://127.0.0.1:'+server.address().port
 const browser=await chromium.launch({channel:'chrome',headless:true})
 const page=await browser.newPage({acceptDownloads:true})
 page.setDefaultTimeout(18000)
@@ -27,7 +28,7 @@ await page.addInitScript(()=>{
   // Exercise the normal browser download path. Native OS save dialogs require an interactive desktop.
   Object.defineProperty(window,'showSaveFilePicker',{value:undefined})
   window.violations=[]
-  document.addEventListener('securitypolicyviolation',e=>window.violations.push(e.effectiveDirective))
+  document.addEventListener('securitypolicyviolation',e=>window.violations.push([e.effectiveDirective,e.blockedURI]))
 })
 async function download(sel,n) {
   const [file]=await Promise.all([page.waitForEvent('download'),page.click(sel)])
@@ -107,7 +108,9 @@ async function checkFrame() {
 }
 
 try {
-  await page.goto(origin)
+  const entry=await page.goto(origin)
+  assert.equal(entry.status(),200)
+  console.log('Chrome opened',live?'public release anonymously':'local build',entry.status())
   await page.click('#help')
   await page.click('#testEngine')
   await page.waitForFunction(()=>/^(通过|未通过)/.test(document.querySelector('#statusTest').textContent),null,{timeout:45000})
@@ -134,7 +137,13 @@ try {
   await download('#xExport',2)
   assert.deepEqual(errors,[])
   assert.deepEqual(outbound,[])
-  assert.deepEqual(await page.evaluate(()=>window.violations),[])
+  const violations=await page.evaluate(()=>window.violations)
+  if(live){
+    const badge=await page.evaluate(()=>document.querySelector('script[data-nf-variant="public"]')?.src)
+    const blockedBadge=violations.filter(([directive,url])=>badge && directive==='script-src-elem' && (url===badge||url===new URL(badge).origin))
+    console.log('Chrome blocked public badge script',blockedBadge.length,'other CSP violations',violations.length-blockedBadge.length)
+    assert.equal(violations.length,blockedBadge.length)
+  }else assert.deepEqual(violations,[])
   console.log('Browser checks passed with zero HTTP requests after the initial document.')
 } finally {
   console.log('Last UI status',await page.evaluate(()=>['mStat','mTitle','mResult','mRunText','xCount'].map(i=>document.getElementById(i)?.textContent?.slice(0,50))))

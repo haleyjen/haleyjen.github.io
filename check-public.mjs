@@ -7,17 +7,16 @@ for (const path of ['/','/index.html']) {
   const url='https://haleyjen-jingye.netlify.app'+path
   let ok=false
   for(let attempt=0;attempt<3&&!ok;attempt++) {
-    if(attempt)await pause(2000)
+    if(attempt)await pause(4000)
     const response=await fetch(url,{headers:{'cache-control':'no-cache'},redirect:'manual',signal:AbortSignal.timeout(25000)})
     const body=Buffer.from(await response.arrayBuffer())
-    ok=response.status===200 && body.equals(local)
-    if(!ok && response.status===200 && attempt===0){
-      let start=0,end=0
-      while(start<local.length && local[start]===body[start])start++
-      while(end<local.length-start && local.at(-1-end)===body.at(-1-end))end++
-      const extra=body.subarray(start,body.length-end).toString()
-      console.log('Anonymous GET response shape',start,end,extra.length,'only addition:',start+end===local.length,extra.slice(0,260).replace(/[A-Za-z0-9_./:+-]{20,}/g,'[url or id]').replace(/[0-9]{4,}/g,'#'))
-    }
+    // Netlify can append a single public project badge after the entire HTML.
+    const suffix=body.subarray(local.length).toString().trim()
+    const badge=/^<script async src="[^"<>]+\?variant=public" data-nf-variant="public" [^<>]*><\/script>$/.test(suffix)
+    const matches=body.subarray(0,local.length).equals(local)
+    const csp=response.headers.get('content-security-policy')||''
+    console.log('Anonymous GET payload equals app',matches,'public badge',badge,'tail bytes',suffix.length)
+    ok=response.status===200 && matches && (!suffix||badge) && csp.includes("connect-src blob: data:") && csp.includes("script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:")
     console.log('Anonymous GET',path,response.status,'bytes',body.length,'matches local build',ok)
   }
   assert.ok(ok,'Expected the standalone app at '+path)
