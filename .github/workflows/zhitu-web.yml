@@ -1,0 +1,20 @@
+name: Zhitu web checks
+on:
+  push:
+    branches: [zhitu-public]
+    paths: ['web/**', '.github/workflows/zhitu-web.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix web/.browser --no-audit --no-fund --ignore-scripts playwright-core@1.55.0
+      - run: node web/check.cjs
