@@ -1,0 +1,82 @@
+name: Zhitu Desktop for Mac
+on:
+  push:
+    branches: [zhitu-public]
+    paths: ['desktop/**', '.github/workflows/zhitu-mac.yml', 'README.md']
+permissions:
+  contents: read
+concurrency:
+  group: zhitu-desktop
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.event.repository.private == false && github.repository == 'haleyjen/haleyjen.github.io' && github.ref == 'refs/heads/zhitu-public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - id: version
+        shell: bash
+        run: |
+          set -eu
+          if test -f desktop/version; then
+            node desktop/test.cjs
+            bash desktop/smoke.sh
+            if test -f desktop/PUBLISH; then
+              v=$(cat desktop/version)
+              [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+              echo "release=$v" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+  package:
+    needs: verify
+    if: needs.verify.outputs.release != ''
+    runs-on: macos-15
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: bash desktop/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zhitu-installers
+          path: builds/*
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
+  publish:
+    needs: [verify, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: zhitu-installers
+          path: builds
+      - name: Publish the tested Mac application only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.verify.outputs.release }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == "haleyjen/haleyjen.github.io" && "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$(gh api repos/haleyjen/haleyjen.github.io -q .private)" == false ]]
+          [[ "$(gh api repos/haleyjen/haleyjen.github.io/commits/zhitu-public -q .sha)" == "$GITHUB_SHA" ]]
+          cd builds
+          sha256sum -c SHA256SUMS
+          gh release create "zhitu-v$V" Zhitu-Mac.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "枝图桌面版 $V" --notes-file NOTES.md --latest=false
