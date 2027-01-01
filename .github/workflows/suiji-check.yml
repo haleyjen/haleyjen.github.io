@@ -1,0 +1,26 @@
+name: Check Suiji on Pages
+on:
+  push:
+    branches: [main]
+    paths: ["suiji/**", ".github/workflows/suiji-check.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: check-suiji
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: suiji
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser driver
+        run: npm install --prefix suiji --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.55.0
+      - name: Check anonymous access, local save and encrypted backup in Chrome
+        run: node suiji/check.cjs

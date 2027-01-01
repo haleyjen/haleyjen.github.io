@@ -291,3 +291,7 @@ fs.writeFileSync(
     `<main class="reading"><article><div class="prose">${md.render('# 阅读说明\n\n欢迎来到 Haley’s Thinking。\n\n## 浏览文章\n\n首页按文章首次提交时间从新到旧排列，修改旧文章不会改变原发布日期或排序。点击标题即可阅读全文。从首页点进文章后，点击网站名称回到原来的列表位置。\n\n## 搜索\n\n点击顶部放大镜，输入关键词搜索全站文章标题和正文。Mac 可按 Command + K，Windows 可按 Ctrl + K 打开搜索，用方向键选择、回车打开，按 Esc 关闭。搜索优先显示标题匹配的文章。只在正文中匹配时，会尽量定位到相关段落。\n\n## 文章目录\n\n阅读时点击顶部目录按钮，可展开或隐藏章节目录。点击章节即可跳转，窄屏设备上目录会自动关闭。电脑上会记住目录的开合状态。\n\n## 选取文字\n\n选中文字后，可直接复制，也可以点「引用」一并复制文章标题。\n\n## 阅读颜色\n\n点击顶部颜色按钮，在自然白、柔和灰白和夜间模式之间切换。浏览器会记住你的选择。')}</div></article></main>`,
   ),
 );
+
+// Only the self-contained editor belongs on the public site.
+fs.mkdirSync(out + '/suiji', { recursive: true });
+fs.copyFileSync('suiji/index.html', out + '/suiji/index.html');
