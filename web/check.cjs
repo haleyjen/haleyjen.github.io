@@ -72,6 +72,7 @@ async function until(fn,label){
 }
 async function run(){
  await new Promise(resolve=>site.listen(0,'127.0.0.1',resolve));
+ let exchangeCount=0; const loginOrigin='https://login.example.invalid';
  const url=process.env.LIVE_URL||'http://127.0.0.1:'+site.address().port+'/zhitu/';
  const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--disable-gpu']});
  try{
@@ -81,6 +82,20 @@ async function run(){
     const u=route.request().url();
     if(u.startsWith(url)&&route.request().method()==='GET')return route.continue();
     if(u.startsWith('https://api.github.com/'))return mock(route);
+    if(u.startsWith(loginOrigin+'/zhitu-auth/')&&!process.env.LIVE_URL){
+     const req=route.request(),uri=new URL(u);
+     const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'GET, POST, OPTIONS'};
+     if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+     if(uri.pathname.endsWith('/start')){
+       const proof=uri.searchParams.get('challenge');
+       assert.equal(proof.length,43);
+       return route.fulfill({status:303,headers:{Location:url+'#zhitu_code='+('d'.repeat(25))+'&challenge='+proof}})
+     }
+     if(uri.pathname.endsWith('/exchange')){
+      assert.equal(req.postDataJSON().verifier.length,43);exchangeCount++;
+      return route.fulfill({status:200,headers,json:{access:'ghu_'+'x'.repeat(45),expiresIn:28800,refresh:'ghr_'+'x'.repeat(45),ownerId:owner.id,slug:repo.full_name,id:repo.id}})
+     }
+    }
     unexpected.push(u.slice(0,80));return route.abort()
    });
    const p=await ctx.newPage();p.setDefaultTimeout(12500);
@@ -102,7 +117,7 @@ async function run(){
   assert.equal(await page.locator('#tipAuthor').count(),0);
   await page.click('#moreAuthor');assert(await page.locator('#tipAuthor').isVisible());
   await page.keyboard.press('Escape');
-  await page.click('#macSync');assert.equal(await page.inputValue('#macTarget'),'');
+  await page.click('#macSync');assert(await page.locator('#startGithub').isVisible());assert.equal(await page.locator('#macSecret').count(),0);await page.click('#manualGithub');assert.equal(await page.inputValue('#macTarget'),'');
   await page.keyboard.press('Escape');
   await page.click('#upgrade');assert.match(await page.innerText('dialog[open]'),/网页版/);
   await page.keyboard.press('Escape');
@@ -129,7 +144,7 @@ async function run(){
   assert.equal((await call(page,'link',{...link,target:'other/testdata'})).ok,false);
   assert.equal((await call(page,'link',link)).ok,false);assert.equal(writes,0);
   repo.private=true;repo.visibility='private';
-  await side(page);await page.click('#macSync');
+  await side(page);await page.click('#macSync');await page.click('#manualGithub');
   await page.fill('#macTarget',link.target);await page.fill('#macSecret',token);
   await page.fill('#webPassword',password);await page.click('dialog[open] .primary');
   const synced=async p=>until(async()=>{
@@ -152,6 +167,14 @@ async function run(){
   assert.deepEqual(await disk(second),[]);const countBefore=writes;
   assert((await call(second,'link',{target:link.target,token})).ok);await synced(second);
   assert.deepEqual(await disk(second),await disk(page));assert.equal(writes,countBefore);
+  const third=await open();await side(third);await third.click('#macSync');await third.click('#startGithub');
+  await until(()=>exchangeCount===1,'oauth exchange');await synced(third);
+  assert.equal(new URL(third.url()).hash,'');assert.deepEqual(await disk(third),await disk(page));
+  assert.equal(writes,countBefore);await third.reload();await third.waitForFunction(()=>!!window.zhituWeb);
+  await synced(third);assert.equal(exchangeCount,1);assert.equal(writes,countBefore);
+  assert.equal((await state(third)).github,true);await call(third,'disconnect');await third.reload();
+  await third.waitForFunction(()=>!!window.zhituWeb);await third.waitForTimeout(380);assert(!(await state(third)).connected);
+  console.log('PASS: simulated GitHub sign-in returns to editor, private maps restored, reload session, sign out');
   repo.private=false;repo.visibility='public';
   assert(!(await call(second,'sync')).ok);assert.equal(writes,countBefore);
   assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);

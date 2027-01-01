@@ -17,4 +17,6 @@ jobs:
         with:
           node-version: 22
       - run: npm install --prefix web/.browser --no-audit --no-fund --ignore-scripts playwright-core@1.55.0
+      - run: node web/auth/check.mjs
+      - run: node web/auth/build.cjs
       - run: node web/check.cjs
