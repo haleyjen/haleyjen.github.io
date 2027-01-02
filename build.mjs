@@ -301,3 +301,7 @@ fs.mkdirSync(out + '/yingyi', { recursive: true });
 for (const file of ['index.html', 'YingYi.zip']) {
   fs.copyFileSync('yingyi/' + file, out + '/yingyi/' + file);
 }
+
+// Standalone, session-only file renamer. Publish only the public HTML.
+fs.mkdirSync(out + '/yiming', { recursive: true });
+fs.copyFileSync('yiming/index.html', out + '/yiming/index.html');

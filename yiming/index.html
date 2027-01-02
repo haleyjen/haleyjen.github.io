@@ -1,0 +1,2159 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OcrAfj9KeJcnSMaFcAqC5Y9gkd1X/RtqUJQWwU25Y5A='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; frame-src blob:; worker-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="google" content="notranslate"><meta name="description" content="在浏览器本地批量重命名，支持正则替换、编号、预览和撤销。无需登录或安装。"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>易名 · 批量重命名</title><meta name="theme-color" content="#405dee"><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFC0lEQVRYw52XT2xUVRTGf/e+O1O1jBSoUP7ZCgRSDUXFBqMLJW6AndiNO4Ni4lYXoiTGhRK2RuPSRI2Ji1olkT9xB4lRoQEFESH8S1FacUpbS2k7M+9+LubNzHszbwbCTTtv7nlv7nfud757znmGaLz6fhHJYAzLJQ0gdgo2SlokYZGQQBICEvPoWjYn7CHSpMTvQt9IDGIYNR6GPlkIgKmAG7DCbJO0F9EvyFQWqweXBHcGL/+uZi9KGpb4QF5HjDH+wKcdmAjcCLNL0n5EZ+xHdwVexk9hRCDq5tK4xNve6zNjjSwySGZ7FVwi+Z+y6D2Ax65LJO3HsB0JBywX2lsFj+3e+xbAKTqgbK0925zJTknvSpxyQgMST1UfQMiDtbC005JbANZES0f3o7/qhwB5MT0jxm6UmJtv1ERiA2Vm+hEDTmInUrYe/PFHA9avsVhLtLvWw0TXq3+VOPbTHDOzvupECjgR5otO0sY4ZV7ioUWG9Wssf495zl8OCUMld5/4XvOue5WjrzfDteuO03/MYwypQo7N+xyiQ3X0P7jAYC2cvxQycj3ERF6Hvny/XlxIeA/5myHt9xvkwXswRhhodYo6nKRAdYq1keehFyYSVlsWNvQELF1iyovWaaEyDyjR0wWLcxnOXixxIx9GoUiyFmEFTimKrZIa0d2WhZd3ZHjhaUc2Y7ibIYlLIyEffTHDxZFS5HTjybEN1FRQI1sYig09lq1bWoPPF8SN8ZB/8iFj+ZCJ/8S6bseO59qqjKalb9dIjaoMVEW52HBftvXODx6b5etDswQWvKAjZ3nvjRyrlgU4B/NNjqZrVGYtn1RsJsIuhWL49wJjeV+1lfVhWLjA8kRvhmPD8yxbErClL0uu3XJzKkyclvrE5RpvVG7WaKsYZmbFV9/f5vzVEjbmQMYZ3tmdY/dAO6fOFdm0IcOune3RGmFKyq4VKpe2+0oQqicjAso9YHjrlRyT0z5Bf8YZ1q52TN1K2kmsnQxBBcel1vWYCOJzaw09K11THUxNp+DHPxvKNLh68AR+POs10cDa1Y7H1jmMaS7Shh4hlndcesmNe1zzqF4D3sPWLW30rskRBLRwoHmZdmnexVhLiDJNA12dAUHQ4oiKJHhd0nNpJbNYEsZCJlPeZcWbVhqYmvb8eaVEsSTyk54LV4use9g1xj5ZEWsMxNWfHw8pFET/pjaI5YFW4+DROT4/MEOxJH7+rcDlayX2v7kQY2lKfzURxakB8e/NkF9OzrO5r43e9VkoFu/owLNPZsm1G3wlXO2Grs6AiSmf2qQS00BISkU8c26eKyMFrIXeRwJKJeFccyq6Vzi6VzSGZ3wipFhUfYdcCUdoVe7b07pXpqY94xMhpy8UGT5bTDQfdzPyEyGHjt6mWFL6UZQmHeKMpOfTGkgkjCkL7OMvZ/h1c5aVy2yt04lCFver8v3WjOfHk3OcvVCImpKUhgROO0lDgmcU9YVp7wEmonLoh9sxoJYvIdWO2ppacqvrhgqgb63EoKQTzep1vJLVToPSr7EkYkwMPC3bljEHrfd+VNI+SfkmDzaLX8sEk2SyklGrtjywDxi1AgzmMGJPwgnSwcSdnWz9RqU8sEfyhyvhZcfr4xiDlWebpL0S/UIZ0hahCSOkgSU2U5Q4AXwo6Qjgj3/XU32fYPtrebyEMaYLaUDiJUkbVW7bg3sEDwWTSGckhgSD1ppRX/IcP9ADwP8PdnoWg3SWygAAAABJRU5ErkJggg=="><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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"><meta name="apple-mobile-web-app-title" content="易名"><style>*{box-sizing:border-box}
+:root{--bg:#f5f7fb;--paper:#fff;--light:#f7f9fc;--soft:#edf2ff;--fg:#1b253c;--grey:#57647b;--muted:#708097;--line:#e1e6ef;--p:#405dee;--p2:#304ed8;--good:#087957;--bad:#c93742;--warn:#ad6005;--shadow:0 2px 6px #14326304,0 6px 26px #16345c04;--bar:68px;--gap:22px;--row:58px;color-scheme:light}
+html.dark{--bg:#131720;--paper:#1c222f;--light:#232b3a;--soft:#28365a;--fg:#eef2f9;--grey:#bbc5d9;--muted:#9ba9bf;--line:#333d51;--p:#92acff;--p2:#aabfff;--good:#60dcb6;--bad:#ff8991;--warn:#ffc078;color-scheme:dark}
+body{margin:0;color:var(--fg);background:var(--bg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit;color:inherit}button,select,label,input[type=checkbox]{cursor:pointer}button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;line-height:1.3;transition:background .15s,border-color .15s,color .15s;min-height:32px;padding:5px 9px;border-radius:8px;font-weight:500}button:hover:not(:disabled){background:var(--light);color:var(--p)}button:disabled{opacity:.48;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #89a3ff;outline-offset:2px}a{color:var(--p);text-decoration:none}button svg,.i{flex:none}svg.i{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}h2{font-size:17px;letter-spacing:.2px}h3{font-size:15px}b,strong{font-weight:600}.muted,small{color:var(--muted)}small,.meta{font-size:13px}.sub{font-size:13px;color:var(--grey)}.bad{color:var(--bad)!important}.good{color:var(--good)}.blue,.link{color:var(--p)}.row,.between,.bar,header,footer,.brand,.grow{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.grow{flex:1;min-width:0}.wrap{flex-wrap:wrap}.sep{width:1px;background:var(--line);height:20px;margin:0 6px}.ghost{color:var(--grey)}.icon{padding:5px;width:32px;color:var(--grey)}.btn,.primary{font-weight:500;border:1px solid var(--line);padding:8px 14px;height:38px;background:var(--paper);border-radius:9px;box-shadow:0 1px 2px #16284606}.btn:hover:not(:disabled){border-color:var(--p);background:var(--soft)}button.primary{background:#405dee;color:#fff;border-color:transparent;box-shadow:0 1px 3px #284bd524}button.primary:hover:not(:disabled){background:#304fd7;color:#fff}.btn .i,.primary .i{width:17px;height:17px}.mini{font-size:13px;padding:4px 7px;min-height:28px}
+header{height:var(--bar);padding:0 clamp(22px,2.5vw,50px);background:var(--paper);border-bottom:1px solid var(--line);justify-content:space-between}.brand{gap:11px}.brand h1{font-weight:700;font-size:22px;letter-spacing:.5px}.brand>span:last-child{font-size:15px;color:var(--grey)}.brand>svg{width:36px;height:36px}.headTools{gap:5px}.headTools .i{width:17px;height:17px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(342px,27vw,412px);gap:var(--gap);padding:var(--gap) clamp(18px,2.25vw,50px);height:calc(100dvh - var(--bar));max-width:2200px;margin:auto}.panel{min-height:0;min-width:0;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:15px;background:var(--paper);display:flex;flex-direction:column;overflow:hidden}.bar{justify-content:space-between;padding:17px 20px;flex-wrap:wrap;flex-shrink:0;gap:8px}.bar h2{display:flex;align-items:center;gap:9px}.count{display:inline-block;border-radius:6px;font-size:13px;line-height:22px;font-weight:600;min-width:25px;text-align:center;padding:0 6px;background:var(--light);color:var(--grey);font-variant-numeric:tabular-nums}.demo{background:var(--soft);color:var(--p);font-size:12px;line-height:24px;border-radius:5px;padding:0 7px}
+input:not([type=checkbox]),select,textarea{border:1px solid var(--line);border-radius:8px;min-width:0;outline:0;background-color:var(--paper);padding:8px 11px;width:100%;height:38px;transition:box-shadow .16s,border-color .16s}input:not([type=checkbox]):focus,select:focus,textarea:focus,.edit:focus-within{border-color:var(--p);box-shadow:0 0 0 3px #4568fd17}input::placeholder,textarea::placeholder{color:var(--muted);opacity:.9}input[type=checkbox]{appearance:none;border-radius:4px;width:16px;height:16px;margin:0;border:1.3px solid #b7c1d3;background:var(--paper);display:grid;place-content:center;flex-shrink:0}input[type=checkbox]:checked,input[type=checkbox]:indeterminate{background:#4263ef;border-color:#4263ef}input[type=checkbox]:checked:before{content:'';width:8px;height:4px;transform:translateY(-1px) rotate(-45deg);border:2px solid #fff;border-top:none;border-right:none}input[type=checkbox]:indeterminate:before{content:'';width:8px;height:2px;background:white}input[type=checkbox]:disabled{opacity:.6;cursor:default}select{appearance:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' width='16' height='16' fill='none' stroke='%23708096' stroke-width='1.8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat center right 9px;padding-right:29px}textarea{height:220px;resize:vertical;line-height:1.7}
+#tools{padding:0 20px 13px;gap:8px;flex-wrap:wrap}.search{position:relative;display:flex;align-items:center;min-width:130px;max-width:280px;flex:1}.search svg{position:absolute;left:10px;color:var(--muted);width:16px}.search input#q{padding-left:34px;height:34px;background:var(--light);border-color:transparent}.search input#q:focus{background:var(--paper);border-color:var(--p)}#tools select{font-size:13px;width:auto;height:34px;padding-left:10px;max-width:120px}#tools button{padding:4px 7px}.toolsEnd{margin-left:auto;gap:4px}
+.cols{display:grid;grid-template-columns:36px minmax(0,1fr) 36px minmax(0,1.1fr) 77px;padding:0 20px;align-items:center}.colhead{color:var(--grey);border-block:1px solid var(--line);background:var(--light);height:46px;flex-shrink:0;font-weight:500;font-size:14px}.colhead button{padding:0;justify-self:start;color:inherit}.colhead .i{height:15px;width:15px;color:var(--muted)}.center{justify-self:center}.colhead .right,.right{justify-self:end}.colhead .right{padding-right:5px}.colhead .newlabel{padding-left:10px}.colhead .newlabel .i{color:var(--grey)}
+#list{flex:1;min-height:0;overflow:auto;position:relative;scrollbar-width:thin;overscroll-behavior:contain}#space{position:relative;min-width:0}#rows{position:absolute;inset:0 0 auto 0}.file{height:var(--row);border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;cursor:default}.file:hover{background:var(--light)}.file.active{background:color-mix(in srgb,var(--soft) 58%,var(--paper))}.file .origin{gap:10px;position:relative;min-width:0;cursor:pointer}.file .origin:hover .cut{color:var(--p);text-decoration:underline}.type{width:30px;flex:none;height:36px}.cut{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}.origin .cut+small{display:block;font-size:12px}.originalText{min-width:0}.file>.mid{justify-self:center;color:#a3afc3;display:flex}.mid .i{height:16px}.edit{display:flex;align-items:center;min-width:0;gap:0;border-radius:7px;background:var(--paper);border:1px solid var(--line);height:36px;padding-right:8px}.edit input.name{border:0;box-shadow:none;background:none;padding:6px 0 6px 9px;height:33px;flex:1;width:0;color:inherit;font-weight:inherit}.ext{font-size:13px;max-width:36%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:4px;color:var(--muted)}.file.changed .edit{color:var(--p);border-color:color-mix(in srgb,var(--p) 27%,var(--line));font-weight:500}.file.error .edit{border-color:var(--bad);color:var(--bad)}.status{font-size:12px;display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0;color:var(--muted)}.status button{min-height:24px;padding:3px}.status svg.i{width:15px;height:15px}.status .resetOne{color:var(--p)}.file:not(:hover) .status .removeOne,.file:hover .status .stattext:not(.bad){display:none}.file .status .stattext{white-space:nowrap}.file:hover .status .stattext.bad+.removeOne{display:none}
+#empty,#none{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;min-height:100%;padding:20px 12px 32px;color:var(--grey)}#empty>svg{width:218px;height:166px;max-width:65%;margin:0 0 12px}#empty h3{font-size:20px;font-weight:600;color:var(--fg);margin-bottom:8px}#empty .link,#none .link{margin-top:17px;background:var(--soft);padding:9px 16px;border-radius:8px}#empty .link:hover,#none .link:hover{box-shadow:inset 0 0 0 1px var(--p)}#empty .link .i{width:16px;height:16px}.panel.drag{outline:2px dashed var(--p);outline-offset:-6px;background:var(--soft)}#dropMask{position:fixed;inset:0;z-index:8;pointer-events:none;background:#2947c42b;display:grid;place-content:center}#dropMask b{padding:22px 35px;border-radius:14px;background:var(--paper);font-size:18px;color:var(--p)}
+footer{padding:13px 20px;border-top:1px solid var(--line);justify-content:space-between;color:var(--grey);font-size:13px;min-height:53px;gap:6px;flex-wrap:wrap}footer .i{width:16px;height:16px}footer .row{gap:6px}footer .row .i{color:var(--good)}#seltools{gap:3px}#seltools .i{color:currentColor}#seltools button{min-height:26px}.kbd,kbd{background:var(--light);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font:12px/1.5 inherit;color:var(--grey);white-space:nowrap}
+aside .bar{padding:16px 19px 14px}aside .bar h2 .i{color:var(--p);width:19px;height:19px}aside .bar button{font-size:14px}#ruleScroll{padding:0 19px 16px;flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-gutter:auto}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick button{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:12px 0 10px;border:1px solid var(--line);border-radius:10px;gap:6px;height:76px;min-width:0;color:var(--grey);font-size:14px}.quick button:hover{background:var(--soft);border-color:color-mix(in srgb,var(--p) 45%,transparent);color:var(--p)}.quick svg.i{color:var(--p);height:23px;width:23px;stroke-width:1.65}.quick .qtext{display:inline-flex;align-items:center;height:23px;color:var(--p);font:600 19px ui-sans-serif,system-ui}.quick .qtext.cn{font-size:17px;text-decoration:line-through}.ruleHeading{margin:20px 0 10px;gap:3px}.ruleHeading h3{display:flex;align-items:center;gap:7px}.ruleHeading .count{color:var(--p);background:var(--soft)}.ruleHeading button .i{width:15px;height:15px}
+.rule{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--paper)}.ruleOff{opacity:.58}.rTop{padding:7px 8px 7px 12px;gap:3px;min-height:43px;border-radius:10px 10px 0 0;background:var(--light)}.rTop .typeChoose{padding:3px 0;font-weight:600;gap:7px;justify-content:start;min-width:0}.rTop .typeChoose .i{width:17px;color:var(--p)}.rTop .typeChoose .i:last-child{width:14px;color:var(--grey)}.rTop .icon{width:25px;min-height:26px;padding:0}.rTop .icon .i{width:16px;height:16px}.rBody{padding:12px 14px 14px;display:grid;gap:11px}.rBody label:not(.check),.field{display:grid;gap:5px;min-width:0;cursor:default}.label{font-size:13px;color:var(--grey)}.rBody .row{gap:9px}.rBody .row>*{min-width:0}.halves,.thirds{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}.thirds{grid-template-columns:repeat(3,1fr)}.rBody .options,.options{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.check{font-size:13px;display:flex;align-items:center;gap:6px;color:var(--grey);white-space:nowrap}.check input[type=checkbox]{height:15px;width:15px}.check input:checked:before{width:7px;height:4px}.rBody .examples{padding:3px;font-size:13px;min-height:24px}.rBody .examples .i{height:15px;width:15px}.rBody > *{min-width:0}.rBody input,.rBody select{height:36px}.rBody input.code,.code,code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:14px}.rBody .tip{font-size:13px;color:var(--muted)}.tip{line-height:1.6}.token{border:1px solid var(--line);font-size:13px;padding:3px 6px;min-height:26px;border-radius:6px;background:var(--light)}.dangerNote{color:var(--warn);font-size:13px}#addRule{width:100%;border:1px dashed #bfcbe3;min-height:39px;color:var(--p);background:color-mix(in srgb,var(--soft) 30%,var(--paper))}#addRule:hover{border-color:var(--p);background:var(--soft)}.infoLine{font-size:13px;color:var(--grey);margin:10px 0 0;line-height:1.6}.infoLine button{padding:1px;min-height:20px}
+.action{padding:16px 20px 19px;border-top:1px solid var(--line)}.action .between{margin-bottom:12px;color:var(--grey)}.action strong{color:var(--fg);font-size:16px;font-variant-numeric:tabular-nums}.action .primary{width:100%;height:45px;font-size:16px;font-weight:600}.action button.primary:disabled{opacity:1;background:#93a5f6;box-shadow:none}.action .mini{min-height:23px;padding:0}.action .i{width:17px;height:17px}
+#pop{position:fixed;z-index:12;border:1px solid var(--line);padding:6px;border-radius:11px;background:var(--paper);box-shadow:0 10px 36px #13264424;min-width:175px;max-width:calc(100vw - 16px);max-height:min(460px,85dvh);overflow:auto}#pop button{width:100%;justify-content:flex-start;gap:10px;padding:8px 12px;min-height:38px}#pop hr,hr{border:0;border-top:1px solid var(--line);margin:5px 0}#pop .i{width:17px;height:17px;color:var(--grey)}dialog{border:1px solid var(--line);border-radius:17px;box-shadow:0 16px 85px #14254e29;padding:0;background:var(--paper);color:var(--fg);width:min(490px,94vw);max-height:90dvh;overflow:auto}dialog::backdrop{background:#0c173c59;backdrop-filter:blur(2px)}dialog .bar{border-bottom:1px solid var(--line);padding:15px 21px}#dbody{padding:18px 22px;line-height:1.7;overflow-wrap:anywhere}#dbody p+p,#dbody h3:not(:first-child),#dbody p+div,#dbody .field{margin-top:13px}#dbody h3{margin-bottom:3px}#dbody footer{padding:15px 0 0;margin-top:18px;justify-content:end}.sample,.listrow{width:100%;text-align:left;white-space:normal;justify-content:space-between;padding:10px;gap:10px;border-bottom:1px solid var(--line);border-radius:0}.sample code{color:var(--p);background:var(--light);border-radius:5px;padding:4px 6px;max-width:60%;overflow-wrap:anywhere}.listrow{padding-inline:0}.preview{width:100%;max-height:62dvh;object-fit:contain;display:block;border:0;background:var(--light);border-radius:8px}.preview:is(pre,iframe){height:58dvh}pre.preview{white-space:pre-wrap;padding:14px;overflow:auto}.box{background:var(--light);border-radius:9px;padding:11px 13px;overflow-wrap:anywhere}.txlist{max-height:40vh;overflow:auto}.txlist>div{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;padding:7px 0;border-bottom:1px solid var(--line);align-items:center;overflow-wrap:anywhere}.txlist>div span:last-child{color:var(--p)}.dialogBtns{flex-wrap:wrap}#busy{position:fixed;inset:0;display:grid;place-items:center;background:#192a4938;z-index:28}#busy div{background:var(--paper);border-radius:12px;padding:18px 24px;display:flex;align-items:center;gap:12px}#busy div:before{content:'';width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--p);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}#notice{padding:9px 19px;font-size:13px;background:var(--soft);color:var(--grey);gap:5px;line-height:1.5}#notice button{min-height:20px;padding:0 3px}
+@media (max-height:810px){:root{--bar:60px;--gap:16px;--row:53px}.quick button{height:60px;gap:3px;padding:6px 0}.quick svg.i{height:20px}.ruleHeading{margin:12px 0 7px}.rBody{gap:8px;padding:9px 12px 11px}.rBody input,.rBody select{height:34px}.action{padding:12px 18px 14px}.action .between{margin-bottom:8px}.action .primary{height:42px}aside .bar{padding-block:11px}.bar{padding-block:13px}footer{min-height:46px;padding-block:10px}}
+@media (max-width:1150px){:root{--gap:14px}main{padding:var(--gap);grid-template-columns:minmax(0,1fr) 332px}.cols{grid-template-columns:28px minmax(0,1fr) 24px minmax(0,1.1fr) 62px;padding:0 12px}.bar,#tools,footer{padding-inline:13px}.bar .btn,.bar .primary{padding-inline:10px}#ruleScroll{padding-inline:15px}.file .origin{gap:6px}.type{width:26px}.bar .row{gap:6px}.headTools{gap:1px}.file .status{gap:0}.bar h2{font-size:16px}.quick button{font-size:13px}}
+@media (min-width:881px) and (max-width:1010px){.bar .btn .i{display:none}.type{display:none}.bar .btn,.bar .primary{padding-inline:8px}.colhead{font-size:13px}.bar .row{gap:4px}#tools .search{min-width:125px}}
+@media(max-width:880px){:root{--bar:56px;--gap:12px;--row:53px}header{padding:0 14px}.headTools .caption,.brand .sep,.brand span:last-child{display:none}.brand h1{font-size:20px}.brand>svg{width:31px;height:31px}main{height:auto;display:flex;flex-direction:column;padding:12px}.panel:first-child{min-height:400px;height:55dvh}.panel:first-child.has{height:63dvh}aside.panel{overflow:visible}#ruleScroll{overflow:visible}.quick{grid-template-columns:repeat(6,1fr)}.quick button{height:60px;font-size:13px}.action{position:sticky;bottom:0;z-index:4;background:var(--paper);display:flex;align-items:center;gap:14px;border-radius:0 0 15px 15px;box-shadow:0 -4px 10px #14204206;padding:10px 14px}.action .between{margin:0;flex:1;font-size:13px}.action .primary{max-width:46%;height:42px}#empty>svg{width:146px;height:106px;margin:0 0 4px}#empty h3{font-size:17px}#empty .link{margin-top:10px}#empty,#none{padding:12px 4px}#tools{gap:5px}.bar{padding-block:12px}#seltools{gap:1px}.panel>footer{padding-block:8px;min-height:42px}.headTools button{padding:5px 7px}}
+@media(max-width:610px){main{padding:8px}.panel{border-radius:12px}.bar{padding:10px;gap:4px}.bar .row{gap:5px}.bar .btn,.bar .primary{padding-inline:8px;font-size:13px;height:33px}.bar h2{font-size:15px;gap:4px}.bar .count{font-size:12px;padding-inline:3px;min-width:21px}.bar .btn .i,.file .mid,.type,.colhead .center,#footmsg .kbd,.bar .primary .i,.hideSmall{display:none}.cols{padding:0 8px;grid-template-columns:23px minmax(0,1fr) minmax(0,1.26fr) 28px;font-size:13px}.origin{padding-right:6px}.newlabel,.colhead .newlabel{padding-left:3px}.colhead .right{font-size:0;padding-right:0}.colhead .right:after{content:'状态';font-size:12px}.status .stattext{font-size:0}.stattext:before{content:'·';font-size:18px}.stattext.good:before{content:'✓';font-size:14px}.stattext.bad:before{content:'!';font-size:16px}.stattext.bad{min-width:18px}.status .removeOne{display:none}.edit input.name{font-size:14px;padding-left:6px}.ext{font-size:12px}.edit{padding-right:4px}footer{font-size:12px;padding-inline:9px}.quick{gap:6px;grid-template-columns:repeat(3,1fr)}.quick button{height:52px;gap:2px}.quick svg.i{width:19px;height:19px}.quick .qtext{font-size:16px;height:19px}.action{gap:8px;padding-inline:10px}.action .between{flex-wrap:wrap;gap:3px}.action .primary{font-size:14px}.action strong{font-size:14px}#tools{padding:0 9px 8px}#tools .search{min-width:110px}#tools select{max-width:94px}.panel:first-child.has{height:66dvh}.toolsEnd{margin-left:0}#seltools button{font-size:12px;padding:3px 5px}#footmsg{font-size:12px}.demo{padding:0 4px}.headerTag{display:none}}
+.exploreGrid{height:min(56dvh,570px);border:1px solid var(--line);border-radius:11px;overflow:hidden;display:grid;grid-template-columns:minmax(156px,21%) minmax(250px,38%) minmax(0,1fr);margin:16px 0}.exploreGrid section{min-width:0;min-height:0;overflow:auto;padding:13px}.exploreGrid section+section{border-left:1px solid var(--line)}#rootList{background:var(--light)}#rootList h3{padding:3px 6px}#rootList .row{gap:2px}#rootList .grow,.entry,.entry button{justify-content:flex-start;min-width:0;text-align:left;display:flex;align-items:center;gap:7px}.entry{padding:2px 5px;border-bottom:1px solid var(--line);width:100%;min-height:36px}.entry button{flex:1}.entry button.active,#rootList .blue{background:var(--soft);color:var(--p)}.entry .i{color:var(--p)}#reader{background:var(--light)}#reader .preview{margin-top:12px;max-height:42dvh}#reader .intro{white-space:pre-wrap;line-height:1.85}.browseList{display:flex;gap:10px;flex-direction:column}.browseList>*{flex-shrink:0}#explist{flex:1;overflow:auto;min-height:0}.browseList #crumb{display:block}#rootList button.grow{padding:6px}#rootList .icon{width:25px}#allLabel{margin-left:5px}.rBody .tip{overflow-wrap:anywhere}#browseMain+.link{background:none;margin-top:1px;color:var(--grey);font-size:13px}#browseMain{margin-top:14px}#browse{color:var(--p)}@media(max-width:780px){.exploreGrid{height:58dvh;display:flex;flex-direction:column}.exploreGrid section{padding:7px}.exploreGrid #rootList{max-height:98px;min-height:44px}.exploreGrid .browseList{flex:1;min-height:170px}.exploreGrid section+section{border-left:0;border-top:1px solid var(--line)}#reader{max-height:30%;min-height:50px}.headTools .sep{display:none}.headTools #browse{font-size:13px;padding-inline:4px}.brand{gap:5px}}
+
+/* The list is the workspace. Only the advanced switch brings in the column of rules. */
+:root{--gap:20px}
+body{overflow:hidden}main{grid-template-columns:minmax(0,1fr);max-width:1900px;min-height:0;gap:16px;padding:var(--gap) clamp(16px,2.25vw,52px)}
+main.advanced{grid-template-columns:clamp(322px,26vw,405px) minmax(0,1fr)}
+#files{grid-column:-2/-1;grid-row:1}
+#pro{grid-column:1;grid-row:1;animation:showPro .18s ease-out}
+@keyframes showPro{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+#proOpen{border:1px solid var(--line);height:38px;padding-inline:13px;color:var(--grey)}
+#proOpen.chosen,#proOpen:hover{border-color:color-mix(in srgb,var(--p) 45%,var(--line));background:var(--soft);color:var(--p)}
+#proActive:not(:empty){display:inline-grid;place-items:center;color:#fff;background:#405dee;min-width:18px;height:18px;font-size:12px;border-radius:6px;padding:0 4px}
+#proActive:empty{display:none}
+#pro .bar{border-bottom:1px solid var(--line);padding-block:12px}
+#pro #ruleScroll{padding-top:16px}
+#pro #saved,#pro #proClose{padding:4px}
+#pro .tip{overflow-wrap:anywhere}
+#pro textarea{height:112px}
+#headActions{gap:10px}
+#files>.bar{padding:18px 23px;min-height:74px}
+#tools{padding-inline:23px}#tools .search{max-width:320px}
+#empty>svg{width:245px;height:181px;margin-bottom:15px}
+#empty h3{font-size:21px}
+#empty p{font-size:15px;line-height:1.8;margin-top:1px}
+#empty .link{margin-top:18px;font-size:14px}
+#empty .startButtons{gap:12px;justify-content:center;margin-top:21px}
+.startButtons button{height:40px;padding-inline:19px}
+
+#files:not(.has) #folder,#files:not(.has) #add,#files:not(.has) #actionSep{display:none}
+#files .cols{grid-template-columns:38px minmax(0,1fr) 46px minmax(0,1.09fr) 113px;padding-inline:23px}
+#files .status{gap:4px}
+.file .origin .type{margin-right:3px}
+.file .origin .cut{font-size:15px}
+.file .origin small.cut{font-size:12px}
+#files .edit{height:38px}
+#files .edit input.name{font-size:15px;padding-inline:12px 3px}
+#files .stattext{display:inline-flex!important;align-items:center;justify-content:center;min-width:61px;padding:4px 7px;border-radius:6px;font-size:13px;line-height:1.4}
+#files .status .removeOne{display:none}
+#files .stattext.waiting{color:#3456d9;background:#eaf0ff}
+#files .stattext.done{color:#0c7a55;background:#e2f6ee}
+#files .stattext.exporting{color:#7450bf;background:#f1ebff}
+#files .stattext.bad{background:#fff0f1;cursor:pointer}
+#files .stattext.muted{padding-inline:4px}
+#files .stattext.bad{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+html.dark #files .stattext.waiting,html.dark #files .stattext.exporting{background:var(--soft);color:var(--p)}
+html.dark #files .stattext.done{background:#153f38;color:#77eccb}
+#files .colhead .right{padding-right:18px}
+#files .file.changed .edit{background:color-mix(in srgb,var(--soft) 24%,var(--paper));border-color:color-mix(in srgb,var(--p) 34%,var(--line))}
+#files .file.error .edit{border-color:var(--bad)}
+#files .file .edit:focus-within{border-color:var(--p);background:var(--paper)}
+#files>.summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;padding:15px 23px;border-top:1px solid var(--line);min-height:79px}
+#files #outcome{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+#outcome .tipLine{display:flex;align-items:center;gap:7px;color:var(--grey);font-size:14px}
+#outcome .tipLine .i{width:17px;height:17px;color:var(--muted)}
+#outcome.canwrite .tipLine .i,#outcome.canwrite .tipLine{color:var(--good)}
+#footmsg{font-size:13px;color:var(--grey);line-height:1.55}
+#files #apply{padding:0 20px;height:45px;min-width:172px;font-size:16px;font-weight:600}
+#files #apply:disabled{opacity:1;background:#91a4f4;box-shadow:none}
+#seltools{gap:8px;color:var(--grey);font-size:14px}
+#seltools .mini{font-size:14px}
+#seltools~.search{margin-left:10px}
+#files .run{gap:10px}
+#files .run .btn{height:42px}
+#pro .ruleHeading{margin-top:15px}
+.morePro{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0 8px}
+.morePro button{border:1px solid var(--line);color:var(--grey);border-radius:8px;background:var(--light);font-size:14px;padding:7px;gap:6px}
+.morePro .i{width:16px;height:16px;color:var(--p)}
+#busyText{max-width:88vw;overflow-wrap:anywhere}
+
+#history{color:var(--p)}
+@media(max-width:1300px){.advanced #files #tools{gap:5px}.advanced #tools .search{order:1;max-width:none}.advanced #filter,.advanced #extFilter{order:2}.advanced #seltools{margin-right:auto}.advanced #seltools~.search{margin:0}.advanced #tools .toolsEnd{margin:0}.advanced #files .cols{grid-template-columns:30px minmax(0,1fr) 24px minmax(0,1.1fr) 94px;padding-inline:15px}.advanced #files>.summary{padding-inline:15px}.advanced #files #apply{min-width:146px}.advanced .run{flex-wrap:wrap;justify-content:end}}
+@media(max-width:1080px){#files>.bar{padding:12px 15px;min-height:60px}#files .cols{padding-inline:15px;grid-template-columns:28px minmax(0,1fr) 24px minmax(0,1.09fr) 96px}#tools{padding-inline:15px}#tools .search{min-width:110px}#headActions{gap:6px}#files>.summary{padding:12px 15px}#files #apply{min-width:140px}.advanced #headActions>button{font-size:13px;padding-inline:8px}.advanced #files .bar h2{font-size:15px}#seltools~.search{margin-left:0}#tools .toolsEnd{flex-wrap:wrap}.advanced #tools .toolsEnd{margin-left:auto}#files .origin .cut,#files .edit input.name{font-size:14px}}
+@media(max-width:960px){:root{--gap:12px}main,main.advanced{height:calc(100dvh - var(--bar));display:flex;flex-direction:column;padding:12px}#files.panel{height:auto;flex:1;min-height:0;overflow:hidden}#pro{position:fixed;z-index:6;left:8px;bottom:8px;top:calc(var(--bar) + 8px);width:min(378px,calc(100vw - 16px));box-shadow:0 0 0 120vw #10213a55;overflow:hidden}#pro #ruleScroll{overflow:auto}#pro .quick{grid-template-columns:repeat(3,1fr)}.advanced #files .cols{grid-template-columns:28px minmax(0,1fr) 24px minmax(0,1.09fr) 96px}#empty>svg{width:184px;height:144px}#tools{gap:6px}#outcome .tipLine{font-size:13px}#files .summary .run{flex-wrap:wrap;justify-content:flex-end}#files .summary .run .btn{height:35px}#tools .search{flex:1;min-width:116px}#files .summary{flex-wrap:wrap}#outcome{flex:1;min-width:200px!important}#files .summary .run{margin-left:auto}#files #apply{min-width:136px;height:42px;font-size:15px}}
+@media(max-width:745px){#files>.bar{padding:10px 12px;min-height:auto}.advanced #files .bar h2,#files .bar h2{font-size:14px}#files .bar .btn,#proOpen,#files .bar .primary{padding-inline:8px;height:34px;font-size:13px}#files .bar .i:not(#more .i),#actionSep{display:none}.bar .btn .i{display:none}#tools{padding-inline:12px}#tools .search{order:1;max-width:none}#tools select{order:2}#seltools{margin-right:auto;gap:0}#seltools .mini,#seltools{font-size:13px}#files #footmsg{font-size:12px}#files .summary{gap:7px;padding:10px 12px;align-items:flex-start}#files .summary .run{gap:7px;width:100%;flex-wrap:nowrap}#files .summary .run #apply{flex:1;min-width:0;max-width:none;padding-inline:9px}#files #outcome{width:100%;flex:auto}.run .btn{font-size:13px;padding-inline:9px}#tools .toolsEnd{margin-left:0;gap:0}#empty h3{font-size:18px}#empty p{font-size:14px;padding:0 8px}#files .file .origin .type{display:none}}
+@media(max-width:610px){main,main.advanced{padding:7px}#files .cols,.advanced #files .cols{padding-inline:8px;grid-template-columns:24px minmax(0,1fr) minmax(0,1.2fr) 58px}#files .stattext{min-width:0;font-size:12px;padding:3px 4px}#files .stattext:before{display:none}#files .stattext.muted{font-size:11px}#files .status{gap:0}#files .status .resetOne{display:none}#files .colhead .right{padding-right:10px}#files .colhead .newlabel{padding-left:5px}#files .bar{padding-inline:9px}#files #headActions{gap:4px}#files.has .bar h2{font-size:0;gap:0}#files.has #headActions button{padding-inline:6px}#files .bar #more{width:24px}#files.has .bar h2 .count{font-size:13px}#empty>svg{width:142px;height:104px}#empty .startButtons{margin-top:12px;gap:9px}#empty h3{font-size:17px}#empty p{font-size:13px}#empty>svg{margin-bottom:5px}#files .origin .cut{font-size:13px}#files .edit input.name{padding-left:6px}#history{font-size:12px}#history .i{display:none}#proOpen{gap:4px}#files #tools{padding-inline:8px}#files #tools .mini{padding-inline:5px}}
+@media(max-height:620px){#empty>svg{height:74px}#files .summary{min-height:50px;padding-block:8px}#files .bar{padding-block:8px;min-height:46px}#empty .startButtons{margin-top:10px}}
+
+#recentDirs{max-width:min(100%,800px);justify-content:center;gap:8px;margin:22px 0 3px}#recentDirs .recentItem{gap:6px;max-width:min(44%,172px);font-size:14px;background:var(--light);color:var(--fg);border:1px solid var(--line)}#recentDirs .recentItem:hover{background:var(--soft);color:var(--p)}.recentItem .i{color:var(--p);width:16px;height:16px}
+#files #apply{min-width:185px}#files .stattext.muted{color:var(--muted)}#outcome.caution .tipLine{color:var(--warn)}
+#empty:has(#recentDirs:not([hidden]))>svg{height:145px}
+@media(max-height:690px){#empty:has(#recentDirs:not([hidden]))>svg{height:77px}#recentDirs{margin-top:12px}}
+@media(max-width:745px){#recentDirs .sub{width:100%}#files .summary .run #apply{width:100%}#recentDirs{gap:6px;margin-top:10px}}
+#files #accessNote{flex-shrink:0;padding:9px 22px;background:var(--soft);gap:14px;justify-content:space-between;border-top:1px solid var(--line);color:var(--grey);font-size:13px;line-height:1.6}
+#accessText{min-width:0;overflow-wrap:anywhere;max-height:4.8em;overflow:auto}
+#linkParent{color:var(--p);min-height:31px;font-size:13px;padding:4px 12px;max-width:47%;white-space:normal;overflow-wrap:anywhere}
+#explist .entry{gap:6px;cursor:pointer;padding-block:3px}
+#explist .entry:has(input:checked){background:var(--soft)}
+#explist .entry button{background:transparent;border-radius:5px;padding:4px 6px;min-width:0;user-select:none;-webkit-user-select:none}
+#explist .entry button:hover{color:var(--p)}
+#explist .entry button.active{color:var(--p)}
+#explist .entry .type{display:block;flex:0 0 23px;width:23px;height:27px}
+#rootList .i{flex-shrink:0;color:var(--p)}
+#rootList [data-revoke] .i{color:var(--muted)}
+#files .stattext.linked{color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent)}
+#files .stattext.linked:before{display:none}
+#empty p{max-width:min(100%,620px);text-wrap:balance}
+@media(max-width:745px){#files #accessNote{padding:7px 10px;gap:8px}#files #accessText{font-size:12px}#linkParent{flex-shrink:0;padding-inline:6px}}
+@media(max-width:610px){#files .file .origin .type{display:block;width:20px;height:25px;flex:0 0 20px}#files .file .origin{gap:5px}}
+
+/* The file workspace appears after the first import. */
+#files:not(.has)>.bar,#files:not(.has)>.colhead,#files:not(.has)>.summary,#files:not(.has)>#tools,#files:not(.has)>#notice{display:none}
+#files:not(.has) #list{display:flex;flex-direction:column}
+#empty{padding:36px 18px;min-height:100%;margin-block:auto}
+#empty>svg{width:248px;height:180px;margin-bottom:22px}
+#empty #emptyTitle{font-weight:600;font-size:22px;margin:0}
+#empty .startButtons{margin-top:26px;flex-wrap:wrap}
+#empty .startButtons button{font-size:16px;height:44px;border-radius:10px;padding-inline:20px}
+#empty #recentDirs{max-width:min(94%,810px);margin-top:32px}
+#empty .recentItem{padding:7px 11px;border-radius:8px}
+#empty #recentDirs .mini,#empty #undoEmpty{font-size:14px;margin:0;color:var(--p);background:transparent}
+#empty #undoEmpty{margin-top:17px}
+#empty #undoEmpty:hover,#empty #recentDirs .mini:hover{background:var(--soft)}
+#empty #emptyFeedback{font-size:14px;margin-top:16px;color:var(--warn)}
+#files #inlineFeedback{font-size:14px;color:var(--warn);max-width:48ch;overflow-wrap:anywhere}
+#tools .search{max-width:310px;min-width:128px}
+#tools .search input{height:35px}
+#tools .search,#tools #filtersBtn{order:0;flex-shrink:0}
+#tools #filtersBtn{width:34px;height:34px;padding:6px;position:relative}
+#filtersBtn.chosen{color:var(--p);background:var(--soft)}
+#filtersBtn[aria-label="筛选已开启"]:after{content:"";display:block;height:6px;width:6px;border-radius:6px;background:var(--p);position:absolute;right:4px;top:4px}
+#tools #filters{gap:5px;min-width:0;flex-wrap:wrap}
+#tools #filters>*{order:0}
+#tools #filters select{max-width:135px}
+#tools .toolsEnd{margin-left:auto}
+#files #seltools{color:var(--grey);font-size:14px;gap:10px;flex:none}
+#seltools #invert{padding-inline:4px}
+#files .summary .metaLeft{display:flex;align-items:center;min-width:0;flex-wrap:wrap;gap:12px}
+#files #outcome{flex:initial;min-width:0!important;width:auto;font-size:14px;color:var(--grey)}
+#files #outcome.caution{color:var(--warn)}
+#files #outcome.canwrite{color:var(--good)}
+#files .summary{min-height:74px}
+#files .file,#files .colhead{padding-right:15px}
+#files .cols{grid-template-columns:36px minmax(0,1fr) 40px minmax(0,1.1fr) 103px 38px}
+#files .file button.removeOne{display:inline-flex;align-self:center;justify-self:end;width:28px;height:28px;min-height:28px;padding:5px;color:var(--muted);background:transparent;opacity:0;border-radius:7px;transition:opacity .1s}
+#files .file .removeOne svg{height:15px;width:15px}
+#files .file:is(:hover,:focus-within) button.removeOne{opacity:1}
+#files .file button.removeOne:is(:hover,:focus-visible){color:var(--fg);background:color-mix(in srgb,var(--muted) 15%,transparent)}
+#files .file button.removeOne:focus-visible{outline:2px solid var(--p)}
+#files .file .status .resetOne{min-width:24px}
+#files .colhead .right{padding-right:16px}
+#files #accessNote{padding:6px 23px}
+#files #accessNote #linkParent{max-width:60%}
+#files .notice{font-size:14px}
+#files .summary .run{margin-left:auto}
+#files .summary #inlineFeedback:not([hidden])~#outcome{display:none}
+@media(max-width:1300px){
+ .advanced #files .cols{grid-template-columns:29px minmax(0,1fr) 24px minmax(0,1.1fr) 94px 31px}
+ .advanced #files .file,.advanced #files .colhead{padding-right:10px}
+ .advanced #tools #filters{order:3;width:100%}
+ .advanced #files #tools .toolsEnd{margin-left:auto}
+}
+@media(max-width:1080px){
+ #files .cols{grid-template-columns:29px minmax(0,1fr) 26px minmax(0,1.1fr) 94px 31px}
+ #files .file,#files .colhead{padding-right:9px}
+ #tools #filters{order:3;width:100%}
+}
+@media(max-width:745px){
+ #files .cols,.advanced #files .cols{grid-template-columns:26px minmax(0,1fr) 18px minmax(0,1.1fr) 77px 30px}
+ #files #tools .search{flex:1;min-width:100px}
+ #files #tools{gap:4px}
+ #files .status .resetOne{display:none}
+ #files .summary .metaLeft{gap:4px 12px;flex:1}
+ #files .summary #seltools{gap:6px;font-size:13px}
+ #files .summary .run{width:auto}
+ #files>.summary{min-height:58px;align-items:center}
+ #files .summary .run #apply{padding-inline:15px}
+ #files .file button.removeOne{opacity:1}
+ #files #accessNote{padding:6px 10px}
+ #empty>svg{width:192px;height:141px}
+ #empty #emptyTitle{font-size:19px}
+ #empty .startButtons button{height:40px;font-size:14px;padding-inline:15px}
+}
+@media(max-width:610px){
+ #files .cols,.advanced #files .cols{grid-template-columns:24px minmax(0,1fr) minmax(0,1.2fr) 54px 27px;padding-inline:8px 5px}
+ #files .file>.mid,#files .colhead .center{display:none}
+ #files .colhead .right{padding-right:10px}
+ #files #tools #filters select{max-width:110px}
+ #files .summary #seltools{gap:2px}
+ #files .toolsEnd .icon{width:29px}
+ #files #accessText{max-height:3em}
+ #files .file button.removeOne{width:25px}
+}
+@media(hover:none),(pointer:coarse){#files .file button.removeOne{opacity:1}}
+@media(max-height:620px){#empty{padding:16px 12px}#empty>svg,#empty:has(#recentDirs:not([hidden]))>svg{width:142px;height:95px;margin-bottom:8px}#empty .startButtons,#empty #recentDirs{margin-top:14px}}
+
+/* Keep file management actions together, next to the list they affect. */
+#files #tools .toolsEnd{margin-left:auto;gap:4px;flex-wrap:nowrap}
+#files #tools .listAction,#files #tools #openFolder{display:inline-flex;align-items:center;gap:6px;height:34px;line-height:1;padding-inline:9px;border-radius:8px;font-weight:500;font-size:14px;color:var(--grey);white-space:nowrap}
+#files #tools #openFolder{color:var(--p);background:var(--soft);max-width:min(200px,19vw);gap:7px}
+#files #tools #openFolder svg{flex:none}
+#files #tools #openFolder .i:last-child{width:13px}
+#files #tools .listAction .i,#files #tools #openFolder .i{width:17px;height:17px}
+#files #tools .listAction:hover,#files #tools #openFolder:hover{color:var(--p);background:var(--soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 15%,transparent)}
+#files #tools .toolsEnd .sep{height:17px;margin-inline:6px}
+#files #tools .search{flex:1 1 150px;min-width:115px}
+#tools #more{width:32px}
+#refreshList.turning .i{animation:syncSpin .56s ease infinite}
+@keyframes syncSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#refreshList.turning .i{animation:none}}
+@media(max-width:840px){
+ #files #tools .toolsEnd{gap:0}
+ #files #tools .toolsEnd .sep{margin-inline:2px}
+ #files #tools .listAction{padding-inline:6px}
+}
+@media(max-width:700px){
+ #files #tools #openFolder{max-width:40vw}
+ #files #tools .search{max-width:none}
+ #files #tools .toolsEnd{flex:1 0 100%;margin-left:0}
+ #files #tools .toolsEnd .sep{display:none}
+ #files #tools #refreshList{margin-left:auto}
+ #files #tools .listAction{padding-inline:7px}
+}
+@media(max-width:700px){
+ #files #tools .search{flex-basis:105px;min-width:95px}
+ #files #tools #openFolder{max-width:38vw}
+}
+@media(min-width:961px) and (max-width:1120px){
+ .advanced #files #tools #openFolder{max-width:125px}
+ .advanced #files #tools .search{flex-basis:105px;min-width:100px}
+ .advanced #files #tools .toolsEnd{gap:0}
+ .advanced #files #tools .listAction{padding-inline:5px}
+}
+#empty .startButtons{gap:12px}
+#empty .startButtons button{min-width:144px}
+#empty .startButtons button .i{width:19px;height:19px}
+#empty #localShortcuts{margin-top:16px;gap:10px}
+#empty #localShortcuts button,#empty #localDownload{display:inline-flex;align-items:center;justify-content:center;font-size:14px;gap:8px;color:var(--grey);height:36px;padding-inline:13px;background:transparent;border-radius:8px}
+#empty #localShortcuts button:hover,#empty #localDownload:hover{background:var(--soft);color:var(--p)}
+#empty #localDownload{margin-top:14px;color:var(--p)}
+#empty #localShortcuts .i{width:17px;height:17px}
+#empty #recentDirs:not([hidden]){margin-top:16px}
+#files #accessNote{justify-content:flex-start;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+#files #accessNote #accessText{margin-right:auto}
+#files #accessNote #getLocal{font-size:14px;white-space:nowrap}
+#files #accessNote button{white-space:nowrap}
+#files #tools #locationBtn{height:34px;width:34px;flex:none;padding:6px}
+#files .file.changed input.name{font-weight:500}
+#files #pendingOnly{height:31px;white-space:nowrap;font-size:14px;color:var(--p);padding:4px 9px;border-radius:7px}
+#files #pendingOnly:hover,#files #pendingOnly.chosen{background:var(--soft)}
+#files #pendingOnly.chosen{box-shadow:inset 0 0 0 1px var(--p)}
+#files .file:focus-within{background:color-mix(in srgb,var(--soft) 60%,var(--paper))}
+#files .stattext.muted{color:var(--grey)}
+#files .summary #outcome{font-size:14px}
+#files .summary button#apply{min-width:153px}
+@media(max-width:745px){
+ #empty .startButtons button{min-width:0;padding-inline:14px}
+ #files .summary #pendingOnly{font-size:13px;padding:3px 5px}
+ #files .summary button#apply{min-width:108px}
+ #files #tools #locationBtn{width:29px}
+ #files #tools .search{min-width:76px;flex-basis:82px}
+ #files #tools #openFolder{max-width:32vw}
+ #files #tools .toolsEnd{margin-left:auto}
+ #files #accessNote #linkParent{max-width:100%}
+}
+@media(max-height:615px){#empty #localShortcuts,#empty #localDownload{margin-top:7px}}
+#reuse,#resumeWork{color:var(--p)}#resumeWork{margin-top:12px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}#resumeWork:hover{background:var(--soft)}
+#saveIssue{color:var(--bad)}.backup{gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.file[data-insert=before]{box-shadow:inset 0 3px var(--p)}.file[data-insert=after]{box-shadow:inset 0 -3px var(--p)}
+#busy{flex-direction:column;gap:15px}#stopNext{margin:12px;color:var(--fg);background:var(--paper)}
+@media(max-width:700px){#reuse .i,#history .i{display:none}#reuse,#history{font-size:12px;padding-inline:4px}}
+#busy{align-content:center}#busyText{padding:14px 20px;background:var(--paper);color:var(--fg);border-radius:12px;box-shadow:0 6px 24px #16234215}
+
+#localOnly{justify-content:center;gap:6px;color:var(--grey);margin-top:20px;font-size:13px;line-height:1.6}
+#localOnly .i{width:15px;height:15px}
+#accessNote{flex-wrap:wrap}
+#zipOnly{font-weight:500;white-space:nowrap}
+@media(max-height:610px){#localOnly{margin-top:10px}}
+</style></head><body spellcheck="false" translate="no">
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mark" x2=".9" y2="1"><stop stop-color="#6885ff"/><stop offset="1" stop-color="#354fe0"/></linearGradient></defs><rect fill="url(#mark)" width="40" height="40" rx="11"/><path stroke="#bbccff" d="M11 28q-3 0-3-3V11q0-3 3-3h12q3 0 3 3" stroke-width="2" fill="none"/><rect x="12" y="12" width="19" height="20" rx="3.5" fill="white"/><path d="M16 18h6m-6 5h4m4-7h4m-4 11h4m-2-10v9" stroke="#4261ea" stroke-width="2" stroke-linecap="round"/></svg><h1>易名</h1><span class="sep"></span><span>批量重命名</span></div>
+<div class="row headTools">
+<button id="reuse" class="ghost" data-ico="history" hidden>上次规则</button><button id="history" class="ghost" hidden data-ico="undo">撤销上次改名</button>
+<button class="icon" title="切换明暗主题" aria-label="切换明暗主题" id="theme" data-ico="moon"></button></div></header>
+<main>
+<section class="panel" id="files">
+<div class="bar"><div class="row"><h2>文件列表 <span class="count" id="total">0</span></h2></div>
+<div class="row" id="headActions"><button class="btn" id="proOpen" data-ico="sliders" aria-expanded="false" aria-controls="pro">专业规则<span id="proActive"></span></button><span class="sep" id="actionSep"></span><button class="btn" id="add" data-ico="plus">挑选文件</button><button class="primary" id="folder" data-ico="folder">添加文件夹</button></div></div>
+<div id="tools" class="row" hidden><button id="openFolder" class="ghost" aria-label="打开文件夹" hidden data-ico="folder"><span class="cut" id="folderName"></span><span data-ico="forward"></span></button><label class="search" data-ico="search"><input autocomplete="off" id="q" type="search" placeholder="搜索文件" aria-label="搜索文件名"></label><button id="filtersBtn" class="icon" aria-label="筛选" aria-expanded="false" aria-controls="filters" data-ico="funnel"></button><div id="filters" class="row" hidden><select id="filter" aria-label="按状态筛选"><option value="">全部状态</option><option value="chosen">已选择</option><option value="changes">待确认</option><option value="failed">未完成</option><option value="error">有问题</option><option value="manual">手动修改</option><option value="same">保留原名</option><option value="done">已完成</option></select><select id="extFilter" aria-label="按扩展名筛选"></select><button id="resetFilters" class="link mini">重置</button></div>
+<div class="row toolsEnd"><button id="undo" class="icon" title="撤销编辑" aria-label="撤销编辑" data-ico="undo"></button><button id="redo" class="icon" title="重做编辑" aria-label="重做编辑" data-ico="redo"></button><span class="sep"></span><button class="ghost listAction" id="refreshList" data-ico="refresh">刷新</button><button class="ghost listAction" id="clearList" data-ico="clearRows">清空列表</button><button class="icon" id="more" aria-label="更多文件操作" aria-haspopup="true" data-ico="more"></button></div></div>
+<div class="row" id="accessNote" role="status" hidden><span id="accessText"></span><button class="link" id="zipOnly" hidden>导出 ZIP</button><button class="btn" id="linkParent">选择所在文件夹</button></div>
+<div class="cols colhead"><input id="checkAll" type="checkbox" aria-label="全选当前列表" disabled><button id="sort">当前文件名 <span id="sortIcon" data-ico="sort"></span></button><span class="center" data-ico="arrow"></span><span class="row newlabel">新文件名 <span data-ico="edit"></span></span><span class="right">状态</span><span aria-hidden="true"></span></div>
+<div id="notice" role="alert" hidden></div>
+<div id="list">
+<div id="empty">
+<svg viewBox="0 0 240 175" aria-hidden="true"><defs>
+<linearGradient id="folderB" x2=".2" y2="1"><stop stop-color="#87a7ff"/><stop offset="1" stop-color="#4164e4"/></linearGradient>
+<linearGradient id="folderF" x1=".25" y1="0" x2=".7" y2="1"><stop stop-color="#9bbaff"/><stop offset="1" stop-color="#5577ed"/></linearGradient>
+<linearGradient id="sheet" x2=".3" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e1ebff"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#2f51b9" flood-opacity=".18"/></filter></defs>
+<ellipse cx="119" cy="155" rx="90" ry="9" fill="#9eb6ff" opacity=".15"/>
+<g fill="none" stroke="#a6bafd" stroke-linecap="round" stroke-width="2.5"><path d="M32 73h10m-5-5v10m153-50h12m-6-6v12m8 85h8m-4-4v8"/><circle cx="55" cy="32" r="2.2"/><circle cx="220" cy="77" r="2"/><path d="m24 119 8-3m-5-9 7 2"/></g>
+<g transform="rotate(-5 119 100)"><path fill="url(#folderB)" d="M43 66q0-10 11-10h43l13 13h69q11 0 11 12v59q0 11-11 11H55q-12 0-12-11Z"/>
+<g filter="url(#sh)" transform="rotate(-12 111 89)"><rect x="68" y="32" width="70" height="85" rx="7" fill="url(#sheet)" stroke="#c7d7ff"/><rect x="81" y="46" width="23" height="25" rx="4" fill="#a3baff"/><path d="M81 83h45M81 92h34" stroke="#abc1fc" stroke-width="4" stroke-linecap="round"/></g>
+<g filter="url(#sh)" transform="rotate(16 135 92)"><rect x="111" y="34" width="63" height="84" rx="6" fill="url(#sheet)" stroke="#d3defc"/><rect x="121" y="46" width="43" height="33" fill="#b4c9ff" rx="4"/><path fill="#7092ec" d="m122 74 13-13 9 8 5-5 14 11v3h-41z"/><circle fill="white" cx="152" cy="55" r="4"/></g>
+<g filter="url(#sh)"><path d="M89 87V24q0-8 8-8h46l16 16v63Z" fill="url(#sheet)" stroke="#c9d9ff"/><path d="M143 16v11q0 5 5 5h11" fill="#c8d8ff"/><path d="M102 38h22m-22 11h41m-41 10h34" fill="none" stroke="#9fb8f7" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M45 91q-2-11 9-11h131q12 0 10 12l-8 51q-1 10-12 10H67q-12 0-13-10Z" fill="url(#folderF)" stroke="#adc6ff" stroke-width="1.2"/>
+<path d="M55 81h130" stroke="#e4eeff" stroke-width="2" stroke-linecap="round"/>
+<path d="M95 117h47m-11-10 11 10-11 10" stroke="#f6f9ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>
+<h3 id="emptyTitle">拖入文件或文件夹</h3>
+<div class="row startButtons"><button class="primary" data-ico="folder" id="startDir">添加文件夹</button><button class="btn" id="startFiles" data-ico="plus">挑选文件</button></div>
+<div id="localOnly" class="row" data-ico="shield">文件仅在本机处理，刷新后清空记录</div>
+<div id="recentDirs" class="row wrap" hidden></div><button class="link" id="undoEmpty" data-ico="undo" hidden>撤销移出</button><p id="emptyFeedback" role="status" hidden></p></div>
+<div id="none" hidden><h3 id="emptyListTitle">没有符合条件的文件</h3><button class="link" id="openEmpty" hidden>选择子文件夹</button><button class="link" id="clearFilter">清除筛选</button></div><div id="space"><div id="rows"></div></div></div>
+<div class="summary">
+<div class="metaLeft"><div id="seltools" class="row" hidden><span id="selCount"></span><button class="mini link" id="invert">反选</button></div><button id="pendingOnly" hidden class="link" aria-pressed="false">只看改动</button><span id="inlineFeedback" role="status" hidden></span><div id="outcome" role="status" hidden><span id="changeCount"></span></div></div>
+<div class="run row"><button id="apply" class="primary" disabled data-ico="check">确定修改</button></div>
+</div>
+</section>
+<aside hidden id="pro" class="panel"><div class="bar"><h2 data-ico="sliders">专业规则</h2><div class="row"><button class="ghost mini" id="saved" data-ico="bookmark">本次方案</button><button class="icon" id="proClose" aria-label="收起规则" data-ico="x"></button></div></div>
+<div id="ruleScroll">
+<div class="quick">
+<button data-quick="space" data-ico="space">删除空格</button><button data-quick="han"><span class="qtext cn">汉</span>去除汉字</button><button data-quick="letter"><span class="qtext">Aa</span>切换大小写</button>
+<button data-quick="affix" data-ico="affix">添加前后缀</button><button data-quick="number" data-ico="num">连续编号</button><button data-quick="regex"><span class="qtext">.*</span>正则表达式</button></div>
+<div class="morePro"><button data-quick="pad" data-ico="num">数字补零</button><button data-quick="split" data-ico="replace">分段重排</button><button data-quick="pairs" data-ico="clipboard">多组替换</button><button data-quick="template" data-ico="template">命名模板</button></div>
+<div class="between ruleHeading"><h3>规则列表 <span id="ruleNum" class="count">1</span></h3><button class="ghost mini" id="reset" title="清空所有规则，保留手动编辑" data-ico="reset">重置</button></div>
+<div id="rules"></div>
+<button id="addRule" data-ico="plus">添加规则</button>
+
+</div>
+</aside>
+</main>
+<div id="pop" hidden></div><dialog id="dialog" aria-labelledby="dtitle"><div class="bar"><h2 id="dtitle"></h2><button class="icon" id="close" aria-label="关闭" data-ico="x"></button></div><div id="dbody"></div></dialog>
+<input type="file" id="importSet" accept=".json" hidden><div id="busy" hidden><div id="busyText">正在处理…</div><button id="stopNext" hidden class="btn">停止后续</button></div><div id="dropMask" hidden><b>松开即可添加文件</b></div>
+<input type="file" multiple hidden autocomplete="off" id="portableFiles"><input type="file" webkitdirectory multiple hidden autocomplete="off" id="portableDir">
+<script>
+function compute({items,rules,unique,today}){
+ const key=s=>s.normalize('NFC').toLowerCase(), pad=(v,n)=>String(v).padStart(Math.min(12,Math.max(1,+n||1)),'0')
+ const date=(d,fmt)=>{let t=new Date(d);return fmt.replace(/YYYY|MM|DD|hh|mm|ss/g,k=>pad(({YYYY:t.getFullYear(),MM:t.getMonth()+1,DD:t.getDate(),hh:t.getHours(),mm:t.getMinutes(),ss:t.getSeconds()})[k],2))}
+ const cut=s=>{if(s.length>1024)throw Error('名称过长，请缩短文字或检查正则替换。');return s}
+ const ops=[]
+ for(let [j,r] of rules.entries()){
+  if(r.off)continue
+  try{
+   let re
+   if(['replace','regex'].includes(r.type)){
+    if(!r.find)continue
+    let pattern=r.find,flags=(r.all?'g':'')+(r.sensitive?'':'i')+'u'
+    if(r.type==='replace')pattern=pattern.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')
+    else{let m=/^\/(.+)\/([gimsu]*)$/.exec(pattern);if(m){pattern=m[1];flags=m[2]}}
+    re=new RegExp(pattern,flags)
+   }
+   let pairs=[]
+   if(r.type==='pairs'){
+    pairs=r.pairs.split(/\r?\n/).filter(s=>s.trim()).map(line=>{
+     const tab=line.indexOf('\t'),sep=tab>=0?tab:line.indexOf('=>')
+     if(sep<=0)throw Error('每行需要有原文字和分隔符 => 或制表符。')
+     const left=tab>=0?line.slice(0,sep):line.slice(0,sep).trim()
+     if(!left)throw Error('原文字不能为空。')
+     return [left,tab>=0?line.slice(tab+1):line.slice(sep+2).trim()]
+    })
+    if(pairs.length>500)throw Error('单条规则最多 500 组。')
+   }
+   const folders=new Map()
+   ops.push((s,e,f,i)=>{
+    let a=Array.from(s),n=Math.max(1,Math.trunc(+r.n||1)),num=i
+    if(r.per){num=folders.get(f.dir)||0;folders.set(f.dir,num+1)}
+    let value=(+r.start||0)+num*(Number.isFinite(+r.step)?+r.step:1)
+    let index=(value<0?'-':'')+pad(Math.abs(value),r.width)
+    switch(r.type){
+     case'pairs':for(let [from,to] of pairs)s=cut(s.split(from).join(to));break
+     case'pad':{let parts=s.match(/\d+/g)||[],i=0;s=s.replace(/\d+/g,m=>{i++;return (r.mode==='all'||r.mode==='first'&&i===1||r.mode==='last'&&i===parts.length||r.mode==='nth'&&i===n)?pad(m,r.width):m});break}
+     case'split':{let parts=r.sep?s.split(r.sep):s.trim().split(/\s+/),valid=true
+      let out=r.order.replace(/\{(-?\d+)\}/g,(_,k)=>{const at=+k<0?parts.length+Number(k):Number(k)-1;if(at<0||at>=parts.length){valid=false;return ''}return parts[at]})
+      if(valid)s=out;break}
+     case'replace':s=s.replace(re,()=>r.to);break
+     case'regex':s=s.replace(re,r.to);break
+     case'space':{
+      const rx=r.kind==='ascii'?/ /g:/\s/g
+      if(r.mode==='trim')s=r.kind==='ascii'?s.replace(/^ +| +$/g,''):s.trim()
+      else if(r.mode==='one')s=s.replace(r.kind==='ascii'?/ +/g:/\s+/g,' ')
+      else if(r.mode==='all')s=s.replace(rx,'')
+      else{const matches=Array.from(s.matchAll(rx));const t=r.mode==='last'?matches[matches.length-n]:matches[n-1];if(t)s=s.slice(0,t.index)+s.slice(t.index+t[0].length)}
+      break}
+     case'han':s=s.replace(/\p{Script=Han}/gu,'');break
+     case'letter':s=r.mode==='upper'?s.toUpperCase():r.mode==='lower'?s.toLowerCase():r.mode==='first'?(a.shift()||'').toUpperCase()+a.join('').toLowerCase():s.toLowerCase().replace(/(^|[^a-z])([a-z])/g,(m,g,c)=>g+c.toUpperCase());break
+     case'affix':s=r.pre+s+r.post;break
+     case'number':s=r.pos==='first'?index+r.sep+s:r.pos==='last'?s+r.sep+index:r.pos==='only'?index:r.pre+index+r.post;break
+     case'remove':{
+      const patterns={digits:/[0-9０-９]/g,letters:/[a-zA-ZＡ-Ｚａ-ｚ]/g,head:/^\s*(?:第\s*)?[0-9０-９]+(?:[讲章节课题])?[\s.、．_-]*/u,brackets:/\([^()]*\)|（[^（）]*）|【[^【】]*】|\[[^\[\]]*\]/gu,punct:/[\p{P}\p{S}]/gu,nonhan:/[^\p{Script=Han}]/gu}
+      if(patterns[r.mode])s=s.replace(patterns[r.mode],'')
+      else if(r.mode==='first')s=a.slice(n).join('')
+      else if(r.mode==='last')s=a.slice(0,-n).join('')
+      else if(r.mode==='range'){a.splice(n-1,Math.max(1,+r.len||1));s=a.join('')}
+      else if(r.mode==='keep')s=a.slice(n-1,n-1+Math.max(1,+r.len||1)).join('')
+      else if(r.mode==='custom'){const chars=new Set(r.chars);s=a.filter(c=>!chars.has(c)).join('')}
+      break}
+     case'insert':{let p=r.mode==='last'?Math.max(0,a.length-n+1):n-1;a.splice(p,0,r.text);s=a.join('');break}
+     case'template':s=r.pattern.replace(/\{(name|original|ext|folder|n|date|today)(?::([^}]+))?\}/g,(m,k,v)=>({name:s,original:f.base,ext:e,folder:f.folder||'',n:v?pad(Math.abs(value),Math.min(12,+v||1)):index,date:date(f.time,v||'YYYY-MM-DD'),today:date(today,v||'YYYY-MM-DD')})[k]);break
+     case'ext':e=r.mode==='upper'?e.toUpperCase():r.mode==='lower'?e.toLowerCase():r.mode==='delete'?'':r.value.trim().replace(/^\./,'')||e;break
+    }
+    return [cut(s),cut(e)]
+   })
+  }catch(err){throw Error('第 '+(j+1)+' 条规则有误，'+err.message)}
+ }
+ const housekeeping=new Set(['desktop.ini','thumbs.db','ehthumbs.db','ehthumbs_vista.db','icon\r','__macosx','system volume information','$recycle.bin','recycler','recycled','$windows.~bt','pagefile.sys','swapfile.sys','hiberfil.sys','ntuser.dat','ntuser.dat.log','autorun.inf','lost+found','network trash folder','temporary items','thevolumesettingsfolder'])
+ const bad=(s,e,t)=>!s.trim()?'文件名不能为空':t.startsWith('.')||t.startsWith('~$')||housekeeping.has(t.toLowerCase())?'请避开隐藏文件和系统保留名称':/[\\/:*?"<>|\x00-\x1f]/.test(t)?'文件名含有不允许的字符':/[. ]$/.test(t)?'不能以空格或点结尾':/^(con|prn|aux|nul|com[1-9]|lpt[1-9]) *(?:\.|$)/i.test(t)?'系统保留名称':new TextEncoder().encode(t).length>255?'文件名超过 255 字节':''
+ const names=new Map(),fixed=new Set(),requested=new Set()
+ let idx=0
+ let results=items.map(f=>{
+  let s=f.base,e=f.ext
+  if(f.sel){s=f.stage??s;e=f.stageExt??e;for(let op of ops)[s,e]=op(s,e,f,idx);idx++;s=f.manual??s}
+  let full=s+(e?'.'+e:''),id=f.dir+'\0'+key(full),changed=f.sel&&full!==f.name
+  let error=changed?bad(s,e,full):''
+  if(!changed)fixed.add(id)
+  requested.add(id)
+  return {s,e,full,id,changed,error}
+ })
+ const next=new Map()
+ if(unique)results.forEach((r,i)=>{
+  if(!r.changed||r.error)return
+  if(fixed.has(r.id)){
+   const root=r.id,stem=r.s
+   let n=next.get(root)||2
+   do{r.s=stem+' ('+(n++)+')';r.full=r.s+(r.e?'.'+r.e:'');r.id=items[i].dir+'\0'+key(r.full)}while(fixed.has(r.id)||requested.has(r.id))
+   next.set(root,n);r.changed=r.full!==items[i].name;r.error=bad(r.s,r.e,r.full)
+  }
+  fixed.add(r.id)
+ })
+ for(let r of results)names.set(r.id,(names.get(r.id)||0)+1)
+ for(let r of results){if(r.changed&&names.get(r.id)>1)r.error=r.error||'同一文件夹内有重名';delete r.id}
+ return results
+}
+
+const $=id=>document.getElementById(id), $$=(q,root=document)=>[...root.querySelectorAll(q)]
+const paths={
+ refresh:'M20 10a8 8 0 0 0-14-3l-2 3m0-6v6h6M4 14a8 8 0 0 0 14 3l2-3m0 6v-6h-6',
+ clearRows:'M3 5h17M3 11h10M3 17h6m6-3 6 6m0-6-6 6',
+ forward:'M9 5l7 7-7 7',
+ funnel:'M3 4h18l-7 8v6l-4 2v-8Z',
+ monitor:'M3 4h18v13H3zM12 17v4m-4 0h8',help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.3 12 14m0 3h.01',moon:'M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z',sun:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ plus:'M5 12h14M12 5v14',folder:'M2 8V6q0-2 2-2h5l2 3h9q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Zm0 2h20',
+ more:'M5 12a.65.65 0 1 1-1.3 0 .65.65 0 1 1 1.3 0M12.7 12a.7.7 0 1 1-1.4 0 .7.7 0 1 1 1.4 0M20.4 12a.7.7 0 1 1-1.4 0 .7.7 0 1 1 1.4 0',
+ sort:'M8 20V4L4 8m12-4v16l4-4',edit:'M15 5l4 4M4 16l13-13a1.6 1.6 0 0 1 2 0l2 2a1.6 1.6 0 0 1 0 2L8 20l-5 1z',
+ play:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z',shield:'M12 22Q4 19 4 12V5l8-3 8 3v7q0 7-8 10M8.5 12l2.4 2.5 4.6-5',
+ sliders:'M3 5h4m4 0h10M3 12h10m4 0h4M3 19h5m4 0h9M11 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m-5 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ bookmark:'M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5z',space:'M3 13v5h18v-5M7 9l-3-3m0 0 3-3M4 6h16m-3-3 3 3-3 3',affix:'M6 19 11 5h2l5 14M9 14h6M2 4v16M22 4v16',num:'M10 3 6 21M18 3l-4 18M4 9h17M3 15h17',
+ reset:'M3 4v6h6M4 10a8.7 8.7 0 1 1 .7 6',history:'M3 4v6h6M4 10a8.7 8.7 0 1 1 .7 6M12 7v6l3 2',
+ replace:'M3 8h17l-4-4m5 12H4l4 4',arrow:'M4 12h16m-6-6 6 6-6 6',check:'M4 12l5 5L20 6',chev:'M6 9l6 6 6-6',x:'M6 6l12 12M18 6 6 18',
+ trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+ clipboard:'M8 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6q0-1-1-1h-3M8 3h8v4H8zM8 12h8m-8 4h5',
+ undo:'M9 5l-6 6 6 6m-6-6h11q7 0 7 8',redo:'M15 5l6 6-6 6m6-6H10q-7 0-7 8',down:'M12 3v18m-7-7 7 7 7-7',up:'M12 21V3m-7 7 7-7 7 7',
+ eye:'M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',off:'M2 12q10-16 20 0-10 16-20 0M3 3l18 18',save:'M4 3h13l4 4v14H3V3ZM8 3v6h8V3M7 21v-8h10v8',download:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5',copy:'M9 9h12v12H9zM5 15H3V3h12v2',
+ regex:'M5 18h.1M15 3v12M9.8 6l10.4 6M9.8 12l10.4-6',remove:'M8 5h13v14H8l-6-7ZM11 9l6 6m0-6-6 6',ext:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4',
+ template:'M8 3H4v18h4m8 0h4V3h-4M8 12h8m-4-4v8',insert:'M3 5h10M8 5v14m-3 0h6m3-6h8m-4-4v8',letter:'M3 19 8 5l5 14M5 14h6m4-3q5-3 5 2v6m0-5q-6-1-5 3 1 3 5 0',han:'M3 5h18M12 2v3M7 9h10v5H7zM12 8v12M3 21 21 3'}
+const ico=k=>`<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]||paths.edit}"/></svg>`
+$$('[data-ico]').forEach(el=>el.insertAdjacentHTML('afterbegin',ico(el.dataset.ico)))
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const clone=o=>JSON.parse(JSON.stringify(o)), uid=()=>Math.random().toString(36).slice(2), sleep=n=>new Promise(r=>setTimeout(r,n))
+
+
+const coll=new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'}), fmtSize=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB'
+let flashId,cleanup=()=>{},busy=false
+function clearFeedback(){
+ clearTimeout(flashId)
+ for(const k of ['inlineFeedback','emptyFeedback']){$(k).hidden=true;$(k).textContent=''}
+}
+function feedback(t){
+ clearFeedback()
+ const f=$(items.length||watches.size?'inlineFeedback':'emptyFeedback')
+ f.textContent=t;f.hidden=false
+ flashId=setTimeout(clearFeedback,5000)
+}
+
+function block(t){busy=!!t;$('busy').hidden=!t;$('busyText').textContent=t||'';document.querySelector('main').inert=busy;document.querySelector('header').inert=busy}
+function closeD(){cleanup();cleanup=()=>{};$('dialog').close()}
+$('dialog').oncancel=()=>{cleanup();cleanup=()=>{}}
+$('close').onclick=closeD
+$('dialog').onclick=e=>{let b=e.currentTarget.getBoundingClientRect();if(e.target===$('dialog')&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))closeD()}
+function dialog(title,html,actions=[],w=490){
+ cleanup();cleanup=()=>{};hidePop();clearFeedback();$('dtitle').textContent=title;$('dialog').style.width='min('+w+'px,94vw)';$('dbody').innerHTML=html
+ if(actions.length){let foot=document.createElement('footer');foot.className='dialogBtns'
+ for(let [name,act,cls] of actions){let b=document.createElement('button');b.className=cls||'btn';b.textContent=name;b.onclick=()=>act?act():closeD();foot.append(b)}$('dbody').append(foot)}
+ if(!$('dialog').open)$('dialog').showModal();$('dialog').scrollTop=0
+}
+function fail(err){block('');dialog('未能完成',`<p>${esc(err.message||err).replaceAll('\n','<br>')}</p>`,[['知道了',null,'primary']])}
+function ask(title,txt,done,ok='确认'){dialog(title,txt,[['取消'],[ok,()=>{closeD();done()},'primary']])}
+function hidePop(){$('pop').hidden=true}
+function menu(anchor,entries){
+ let p=$('pop');p.innerHTML='';for(let opt of entries){if(!opt){p.append(document.createElement('hr'));continue}
+ let [icon,label,fn,disabled,cls]=opt,b=document.createElement('button');b.innerHTML=ico(icon)+esc(label);b.disabled=!!disabled;b.className=cls||'';b.onclick=()=>{hidePop();fn()};p.append(b)}
+ p.hidden=false;let r=anchor.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight
+ p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';p.style.top=Math.max(8,Math.min(innerHeight-h-8,r.bottom+5+h>innerHeight&&r.top>h?r.top-h-5:r.bottom+5))+'px'
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pop'))hidePop()})
+window.addEventListener('resize',()=>{hidePop();paint(true)})
+// Rules, selection, directory handles and undo live only in this document.
+const sets={}
+function theme(){document.documentElement.classList.toggle('dark',!!sets.dark);$('theme').innerHTML=ico(sets.dark?'sun':'moon')}
+$('theme').onclick=()=>{sets.dark=!sets.dark;theme()}
+theme()
+const types={replace:'查找替换',regex:'正则表达式',space:'删除空格',han:'去除汉字',letter:'切换大小写',affix:'添加前后缀',number:'连续编号',remove:'删除与截取',insert:'按位置插入',template:'自定义模板',pad:'数字补零',split:'分段重排',pairs:'多组替换',ext:'修改扩展名'}
+const blank=type=>({type,find:'',to:'',all:true,sensitive:false,mode:({pad:'all',space:'all',letter:'upper',remove:'head',insert:'first',ext:'lower'})[type]||'',kind:'all',n:1,len:2,pre:'',post:'',start:1,step:1,width:2,pos:'first',sep:'_',pattern:'{n}_{name}',text:'',value:'',chars:'',order:'{2}_{1}',pairs:''})
+let rules=[blank('replace')], items=[],shown=[],active='',lastCheck='',unique=false,sortMode=['asc','desc','time','oldest','ext','dir','size','import'].includes(sets.sort)?sets.sort:'asc',past=[],future=[],edId='',pending=false,rev=0,worker,workTimer,errMsg='',serial=0
+const inert=r=>['replace','regex'].includes(r.type)&&!r.find
+const snapshots=()=>({watches:new Map(watches),ignored:new Set(ignored),rules:clone(rules),items:items.map(f=>({...f})),unique,sortMode})
+function pushEdit(key=''){if(key&&key===edId)return;edId=key;past.push(snapshots());if(past.length>Math.min(60,Math.max(4,Math.floor(110000/Math.max(1,items.length)))))past.shift();future=[];editButtons()}
+function editButtons(){$('undo').disabled=!past.length;$('redo').disabled=!future.length}
+function clearStack(){past=[];future=[];edId='';editButtons()}
+function undo(redo=false){const from=redo?future:past,to=redo?past:future;if(!from.length)return;to.push(snapshots());({items,watches,ignored,rules,unique,sortMode}=from.pop());edId='';active='';renderRules();refreshFiles();editButtons()}
+$('undo').onclick=()=>undo();$('redo').onclick=()=>undo(true)
+document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea'))edId=''})
+function label(t,v){return `<label><span class="label">${t}</span>${v}</label>`}
+function ruleForm(r,i){
+ const txt=(k,h='',cls='')=>`<input autocomplete="off" class="${cls}" data-k="${k}" value="${esc(r[k])}" placeholder="${esc(h)}" spellcheck="false" maxlength="512" autocomplete="off">`
+ const num=(k,min=1,max=999999)=>`<input type="number" required data-k="${k}" value="${esc(r[k])}" min="${min}" max="${max}" step="1">`
+ const cb=(k,t)=>`<label class="check"><input type="checkbox" data-k="${k}" ${r[k]?'checked':''}>${t}</label>`
+ const sel=(k,o)=>`<select data-k="${k}" aria-label="${types[r.type]}选项">${Object.entries(o).map(([v,t])=>`<option value="${v}" ${r[k]===v?'selected':''}>${t}</option>`).join('')}</select>`
+ const numbers=`<div class="thirds">${label('起始',num('start',0))}${label('步长',num('step',-999999))}${label('位数',num('width',1,12))}</div>${cb('per','每个文件夹重新编号')}`
+ const reg=r.type==='regex',act=(k,t)=>`<button data-do="${k}" class="link examples">${t}</button>`
+ switch(r.type){
+ case'regex':case'replace':return label(reg?'正则表达式':'查找内容',txt('find',reg?'例如 ^\\d+[._ -]*':'输入要查找的文字',reg?'code':''))+label('替换为',txt('to',reg?'可用 $1、$2，留空即删除':'留空即删除匹配内容',reg?'code':''))+`<div class="options">${cb('all','替换全部')}${cb('sensitive','区分大小写')}</div>`+(reg?`<div class="between">${act('samples','常用正则示例')}${act('plain','普通替换')}</div><small>支持 JS 分组。写成 /表达式/gi 时以自带标志为准。</small>`:'')
+ case'space':return sel('mode',{all:'删除所有空格',nth:'从左数，删除第 N 个空格',last:'从右数，删除第 N 个空格',trim:'只删除首尾空格',one:'多个连续空格合为一个'})+(['nth','last'].includes(r.mode)?label('第几个空格（连续空格逐个计数）',num('n')):'')+sel('kind',{all:'包含全角空格、制表符',ascii:'只处理半角空格'})
+ case'han':return '<span class="tip">删除文件名中的汉字，保留数字、字母和标点。</span>'
+ case'letter':return sel('mode',{upper:'全部转为大写  ·  ABC',lower:'全部转为小写  ·  abc',first:'仅首字母大写  ·  Abc',title:'英文单词首字母大写'})
+ case'affix':return label('前缀',txt('pre','添加在名称开头'))+label('后缀',txt('post','添加在扩展名前'))
+ case'number':return sel('pos',{first:'开头编号  ·  01_原名',last:'末尾编号  ·  原名_01',custom:'统一命名  ·  第01讲',only:'只保留编号  ·  01'})+numbers+(['first','last'].includes(r.pos)?label('分隔符',txt('sep','不加分隔符')):r.pos==='custom'?`<div class="halves">${label('序号前',txt('pre','第'))}${label('序号后',txt('post','讲'))}</div>`:'')
+ case'insert':return sel('mode',{first:'从开头数，在指定字符前插入',last:'从末尾数，在指定字符后插入'})+label('第几个字符',num('n'))+label('插入内容',txt('text'))
+ case'remove':return sel('mode',{head:'去掉开头序号',brackets:'去掉括号及其中的内容',first:'删除开头 N 个字符',last:'删除末尾 N 个字符',range:'删除指定范围',keep:'只保留指定范围',digits:'去掉数字',letters:'去掉英文字母',punct:'去掉标点和符号',nonhan:'仅保留汉字',custom:'删除指定的任意字符'})+(['first','last'].includes(r.mode)?label('字符数',num('n')):['range','keep'].includes(r.mode)?`<div class="halves">${label('从第几位开始',num('n'))}${label('长度',num('len'))}</div>`:r.mode==='custom'?label('要删除的字符',txt('chars','例如 _-+')):'')
+ case'template':return label('命名格式',txt('pattern','第{n}讲_{name}','code'))+`<div class="row wrap">${['name','n','folder','date','today','original','ext'].map((v,j)=>`<button data-token="{${v}}" class="token">${['当前名','序号','文件夹','修改日期','今天','原名','扩展名'][j]}</button>`).join('')}</div>${numbers}<span class="tip">示例　{date:YYYYMMDD}_{n:3}_{name}<br>扩展名默认保留，无需重复填写。</span>`
+ case'pad':return sel('mode',{all:'所有数字',first:'第一组数字',last:'最后一组数字',nth:'第 N 组数字'})+(r.mode==='nth'?label('第几组',num('n')):'')+label('最少位数',num('width',1,12))+'<small>第3讲 → 第03讲。超过指定长度的数字保持原样。</small>'
+ case'split':return label('分隔符',txt('sep','留空按空白分段'))+label('重排格式',txt('order','{2}_{1}','code'))+'<small>“01_数轴”按 _ 分段，用 {2}_{1} 得到“数轴_01”。{-1} 取末段，缺少指定段时保留原名。</small>'
+ case'pairs':return label('替换表',`<textarea autocomplete="off" data-k="pairs" placeholder="初一 => 七年级&#10;初二 => 八年级" spellcheck="false" maxlength="25000">${esc(r.pairs)}</textarea>`)+'<small>每行一组，按顺序执行。可以直接粘贴表格的两列。右列留空表示删除。</small>'
+ case'ext':return sel('mode',{lower:'扩展名转小写',upper:'扩展名转大写',set:'指定扩展名',delete:'删除扩展名'})+(r.mode==='set'?txt('value','例如 jpg'):'')+'<span class="dangerNote">只更改后缀，文件格式不会转换。</span>'
+ }
+}
+function renderRules(){
+ $('ruleNum').textContent=rules.length
+ $('rules').innerHTML=rules.map((r,i)=>`<div class="rule ${r.off?'ruleOff':''}" data-i="${i}"><div class="rTop row"><button class="typeChoose grow" data-do="type">${ico(r.type)}${types[r.type]}${ico('chev')}</button>${[['opts','more','更多操作'],['toggle',r.off?'off':'eye',r.off?'启用':'停用'],['delete','x','移除规则']].map(([v,k,t])=>`<button class="icon" data-do="${v}" title="${t}" aria-label="${t}">${ico(k)}</button>`).join('')}</div>${r.off?'':`<div class="rBody">${ruleForm(r,i)}</div>`}</div>`).join('')
+}
+function addRule(type,i=-1,custom=null){
+ pushEdit();let r=custom||blank(type)
+ if(i>=0){let old=rules[i];if(['regex','replace'].includes(type)&&['regex','replace'].includes(old.type))r={...old,type};rules[i]=r}
+ else if(rules.length===1&&inert(rules[0]))rules[0]=r
+ else{if(rules.length>=35)return feedback('最多 35 条规则');rules.push(r)}
+ renderRules();calc();const box=$('rules').children[i<0?rules.length-1:i];box.scrollIntoView({block:'nearest'})
+ if(['regex','replace','affix','insert'].includes(type))box.querySelector('input')?.focus({preventScroll:true})
+}
+function chooseRule(el,i=-1){menu(el,Object.entries(types).map(([k,v])=>[k,v,()=>addRule(k,i)]))}
+$$('[data-quick]').forEach(b=>b.onclick=()=>addRule(b.dataset.quick))
+$('addRule').onclick=e=>chooseRule(e.currentTarget)
+$('reset').onclick=()=>{pushEdit();rules=[blank('replace')];unique=false;renderRules();calc()}
+$('rules').oninput=e=>{
+ let t=e.target,k=t.dataset.k;if(!k)return
+ let i=+t.closest('.rule').dataset.i,r=rules[i];pushEdit(t.type==='checkbox'||t.tagName==='SELECT'?'':'r'+i+k)
+ r[k]=t.type==='checkbox'?t.checked:t.value
+ if(k==='pos'&&r[k]==='custom'&&!r.pre&&!r.post){r.pre='第';r.post='讲'}
+ if(t.tagName==='SELECT')renderRules();calc()
+}
+$('rules').onclick=e=>{
+ let b=e.target.closest('button');if(!b)return
+ let card=b.closest('.rule'),i=+card.dataset.i,r=rules[i]
+ let edit=fn=>{pushEdit();fn();renderRules();calc()}
+ if(b.dataset.token){let p=card.querySelector('[data-k=pattern]');p.setRangeText(b.dataset.token,p.selectionStart,p.selectionEnd,'end');p.focus();p.dispatchEvent(new Event('input',{bubbles:true}));return}
+ switch(b.dataset.do){
+ case'type':chooseRule(b,i);break
+ case'delete':edit(()=>rules.splice(i,1));break
+ case'toggle':edit(()=>r.off=!r.off);break
+ case'plain':addRule('replace',i);break
+ case'samples':examples(i);break
+ case'opts':menu(b,[['up','上移',()=>edit(()=>rules.splice(i-1,0,...rules.splice(i,1))),!i],['down','下移',()=>edit(()=>rules.splice(i+1,0,...rules.splice(i,1))),i===rules.length-1],['copy','复制一条',()=>edit(()=>rules.splice(i+1,0,clone(r))),rules.length>=35],['regex','切换到正则表达式',()=>addRule('regex',i),r.type==='regex']]);break
+ }
+}
+function examples(i){
+ const data=[['去掉开头编号','^\\s*\\d+[.、_ -]*'],['去掉末尾副本编号','\\s*[（(]\\d+[)）]$'],['删除第 2 个空格','^(\\S*\\s\\S*)\\s','$1'],['删除所有空白','\\s+'],['删除汉字','\\p{Script=Han}+'],['删除方括号及内容','【[^】]*】|\\[[^\\]]*\\]'],['只保留数字','\\D+'],['将 01-标题 改为 标题_01','^(\\d+)[-_ ]+(.+)$','$2_$1'],['去掉年份和分隔符','^(?:19|20)\\d{2}年?[ _-]*'],['第3讲 补零为 第03讲','第(\\d)讲','第0$1讲'],['统一分隔符','[ _-]+','_']]
+ dialog('常用正则表达式',data.map(([t,p,to],j)=>`<button class="sample" data-j="${j}">${t}<code>${esc(p)}${to?' → '+esc(to):''}</code></button>`).join('')+'<p class="sub">支持直接粘贴 JavaScript 正则。替换内容中的 $1 是第一组，$2 是第二组，$& 表示完整匹配。</p>',[],590)
+ $$('.sample',$('dbody')).forEach(b=>b.onclick=()=>{let [,find,to='']=data[b.dataset.j];pushEdit();Object.assign(rules[i],{find,to,all:true,off:false});renderRules();calc();closeD()})
+}
+
+const workerCode=compute.toString()+';onmessage=e=>{let {id,data}=e.data;try{postMessage({id,res:compute(data)})}catch(err){postMessage({id,error:err.message})}}'
+const workerURL=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}))
+function calc(){
+ let revision=++rev;errMsg='';pending=true;$('apply').disabled=true
+ let data={rules,unique,today:Date.now(),items:items.map(({name,dir,base,ext,manual,stage,stageExt,folder,time,sel,scope})=>({name,dir:scope||dir,base,ext,manual,stage,stageExt,folder,time,sel}))}
+ if(worker){worker.terminate();worker=null}clearTimeout(workTimer)
+ function finish(res,err){
+  if(revision!==rev)return
+  pending=false;errMsg=err||''
+  if(res)items.forEach((f,i)=>f.r=res[i])
+  else items.forEach(f=>f.r={s:f.manual??f.base,e:f.ext,full:f.name,changed:false,error:''})
+  update()
+ }
+ let invalid=$('rules').querySelector('input[type=number]:invalid');if(invalid)return finish(null,'请检查数字范围，序号和位置应为整数。')
+ if(rules.some(r=>!r.off&&(r.type==='regex'&&r.find||r.type==='pairs'&&r.pairs))||items.length>2500){
+  try{
+   worker=new Worker(workerURL);let w=worker
+   const stop=(r,e)=>{if(revision!==rev)return;clearTimeout(workTimer);w.terminate();worker=null;finish(r,e)}
+   w.onmessage=e=>stop(e.data.res,e.data.error);w.onerror=e=>stop(null,'无法运行正则，请用独立浏览器打开。');w.postMessage({id:revision,data})
+   workTimer=setTimeout(()=>stop(null,'计算超时，请简化正则表达式或减少文件数量。'),Math.min(15000,2000+items.length*.4))
+  }catch(e){finish(null,'当前浏览器无法运行后台规则，请使用 Chrome 或 Edge。')}
+ }else try{finish(compute(data))}catch(e){finish(null,e.message)}
+}
+const splitName=name=>{let i=name.lastIndexOf('.');return i>0&&i<name.length-1?{base:name.slice(0,i),ext:name.slice(i+1)}:{base:name,ext:''}}
+const filtersClear=()=>{$('q').value='';$('filter').value='';$('extFilter').value=''}
+let scrollAfterScan=null
+function refreshFiles(keep=false){
+ generation++
+ showSources()
+ queueScan()
+ const top=$('list').scrollTop
+ scrollAfterScan=keep?{top,anchor:top>0?shown[Math.floor(top/rowH)]?.id:null}:null
+ let ext=$('extFilter').value,types=[...new Set(items.map(f=>f.ext.toLowerCase()||'--'))].sort()
+ $('extFilter').innerHTML='<option value="">所有类型</option>'+types.map(x=>`<option value="${esc(x)}">${esc(x==='--'?'无扩展名':x.toUpperCase())}</option>`).join('')
+ if(types.includes(ext))$('extFilter').value=ext
+ if(!items.length&&!watches.size){filtersClear();$('filters').hidden=true}
+ $('sortIcon').innerHTML=ico(sortMode==='asc'?'up':sortMode==='desc'?'down':'sort')
+ shown=[]
+ if(!keep){$('list').scrollTop=0;$('rows').replaceChildren()}
+ calc()
+}
+function filtered(){
+ let q=$('q').value.toLowerCase().trim(),status=$('filter').value,ext=$('extFilter').value
+ return items.filter(f=>(!q||(f.name+' '+f.r.full+' '+f.dir).toLowerCase().includes(q))&&(!ext||(f.ext.toLowerCase()||'--')===ext)&&(!status||({chosen:f.sel,changes:f.r.changed,error:!!f.r.error,failed:!!f.failure&&f.r.changed,manual:f.manual!=null,same:!f.r.changed&&!f.finished,done:f.finished&&!f.r.changed})[status]))
+}
+function update(){
+ let count=items.length,errors=items.filter(f=>f.r.error)
+ const loaded=!!(count||watches.size)
+ $('total').textContent=count;$('files').classList.toggle('has',loaded)
+ $('empty').hidden=loaded;$('tools').hidden=!loaded;$('seltools').hidden=!count
+ if(!document.activeElement?.matches('input.name')||!shown.length||!items.includes(shown[0]))shown=filtered()
+ $('none').hidden=!loaded||!!shown.length
+ const filteredOut=!!(count||$('q').value||$('filter').value||$('extFilter').value)
+ $('emptyListTitle').textContent=filteredOut?'没有符合条件的文件':'当前层暂无文件'
+ $('clearFilter').hidden=!filteredOut
+ $('openEmpty').hidden=filteredOut||!watches.size
+ if(scrollAfterScan){
+  let {top,anchor}=scrollAfterScan;scrollAfterScan=null
+  const i=anchor?shown.findIndex(f=>f.id===anchor):-1
+  $('space').style.height=shown.length*rowH+'px'
+  $('list').scrollTop=i<0?top:i*rowH+top%rowH
+ }
+
+ let on=shown.filter(f=>f.sel).length,check=$('checkAll');check.disabled=!shown.length;check.indeterminate=on>0&&on<shown.length;check.checked=!!shown.length&&shown.length===on
+ $('refreshList').disabled=pending||(!watches.size&&!items.some(f=>f.handle))
+
+ $('notice').hidden=!errMsg&&!errors.length
+ $('notice').innerHTML=errMsg?`<span class="bad">${esc(errMsg)}</span>`:errors.length?`<span class="bad">${esc(errors[0].r.error)} · ${errors.length} 项</span><button class="link" data-show-errors>查看</button>`:''
+
+ const show=$('notice').querySelector('[data-show-errors]');if(show)show.onclick=problems
+ actionBar(errors)
+ editButtons();paint()
+}
+function fileIcon(ext){
+ let x=ext.toLowerCase(),[c,t]=({pdf:['#e7645e','PDF'],doc:['#507dea','DOC'],docx:['#507dea','DOC'],ppt:['#f28a4c','PPT'],pptx:['#f28a4c','PPT'],xlsx:['#22a077','XLS'],xls:['#22a077','XLS'],zip:['#ba8c39','ZIP']})[x]||[/png|jpg|webp|gif|jpeg/.test(x)?'#7a68db':/mp4|mov|mp3|wav/.test(x)?'#428ec2':'#7987a1',x.toUpperCase().slice(0,3)||'FILE']
+ return `<svg class="type" viewBox="0 0 31 36"><path d="M4 4q0-3 3-3h12l9 9v21q0 3-3 3H7q-3 0-3-3Z" fill="${c}" opacity=".12"/><path fill="${c}" d="M19 1v6q0 3 3 3h6Z" opacity=".48"/><rect x="1" y="15" width="26" height="13" rx="3" fill="${c}"/><text x="14" y="24.7" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="9" text-anchor="middle">${esc(t)}</text></svg>`
+}
+let rowH=58,raf=0
+function paint(force=false){
+ rowH=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--row'))||58
+ let rows=$('rows'),box=$('list'),n=shown.length,first=Math.max(0,Math.floor(box.scrollTop/rowH)-6),end=Math.min(n,first+Math.ceil(box.clientHeight/rowH)+14)
+ $('space').style.height=(n*rowH)+'px'
+ let focus=document.activeElement?.closest('.file'),indices=[]
+ for(let j=first;j<end;j++)indices.push(j)
+ if(focus){let i=shown.findIndex(f=>f.id===focus.dataset.id);if(i>=0&&!indices.includes(i))indices.push(i)}
+
+ let old=new Map([...rows.children].map(el=>[el.dataset.id,el]))
+ for(let j of indices){
+  let f=shown[j],r=f?.r;if(!r)continue
+  let el=old.get(f.id),prev=el
+  if(el&&el.dataset.name!==f.name){old.delete(f.id);el=null}
+  if(el&&el.dataset.size!==String(f.size)){el.querySelector('.origin').title=(f.dir?f.dir+'/':'')+f.name+' · '+fmtSize(f.size)}
+  if(!el){
+   el=document.createElement('div');el.dataset.id=f.id;el.dataset.name=f.name;el.style.cssText='position:absolute;left:0;right:0'
+   el.innerHTML=`<input type="checkbox" class="choose" aria-label="选择 ${esc(f.name)}"><div class="origin row" draggable="true" role="button" tabindex="0">${fileIcon(f.ext)}<div class="originalText"><div class="cut">${esc(f.name)}</div><small class="cut">${esc((f.dir||fmtSize(f.size)))}</small></div></div><span class="mid">${ico('arrow')}</span><div class="edit"><input class="name" autocomplete="off" maxlength="512" spellcheck="false" aria-label="${esc(f.name)} 的新文件名"><span class="ext"></span></div><div class="status"></div><button class="removeOne" type="button" aria-label="从列表移出 ${esc(f.name)}">${ico('x')}</button>`
+   el.querySelector('.origin').title=(f.dir?f.dir+'/':'')+f.name+' · '+fmtSize(f.size)+' · 拖动排序'
+   if(prev)prev.replaceWith(el);else rows.append(el)
+  }else old.delete(f.id)
+  el.dataset.size=f.size
+  el.className='file cols'+(r.changed?' changed':'')+(r.error?' error':'')+(f.id===active?' active':'');el.style.top=j*rowH+'px'
+  el.querySelector('.choose').checked=f.sel
+  let input=el.querySelector('.name');if(input!==document.activeElement&&input.value!==r.s)input.value=r.s
+  if(r.error)input.title=r.error;else input.removeAttribute('title');input.setAttribute('aria-invalid',!!r.error);el.querySelector('.ext').textContent=r.e?'.'+r.e:''
+  let st=el.querySelector('.status')
+  let [cls,txt,title]=statusFor(f,r)
+  st.innerHTML=(f.manual!=null&&f.sel?`<button class="resetOne" aria-label="撤销这一行的编辑">${ico('undo')}</button>`:'')+`<span class="stattext ${cls}"${title?' title="'+esc(title)+'"':''}>${txt}</span>`
+ }
+ old.forEach(el=>el.remove())
+}
+$('list').onscroll=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(paint)}
+const getItem=t=>items.find(f=>f.id===t.closest('.file')?.dataset.id)
+function focusRow(i){
+ if(!shown.length)return;i=Math.min(Math.max(0,i),shown.length-1)
+ let box=$('list'),y=rowH*i
+ if(y<box.scrollTop)box.scrollTop=y;else if(y+rowH>box.scrollTop+box.clientHeight)box.scrollTop=y+rowH-box.clientHeight
+ active=shown[i].id;paint()
+ const t=$('rows').querySelector('[data-id="'+active+'"] .name');t?.focus({preventScroll:true});t?.select()
+}
+$('rows').addEventListener('focusin',e=>{let f=getItem(e.target);if(!f)return;active=f.id;$$('.file.active').forEach(el=>el.classList.remove('active'));e.target.closest('.file').classList.add('active')})
+$('rows').addEventListener('focusout',e=>{if(e.target.matches('.name'))setTimeout(()=>{if(!pending&&!document.activeElement.matches('.name'))update()},90)})
+$('rows').oninput=e=>{if(!e.target.matches('.name'))return;let f=getItem(e.target);pushEdit('f'+f.id);f.sel=true;f.manual=e.target.value;calc()}
+$('rows').onclick=e=>{
+ let t=e.target,f=getItem(t);if(!f)return
+ if(t.matches('.choose')){pushEdit();let a=shown.findIndex(o=>o.id===lastCheck),b=shown.indexOf(f)
+ if(e.shiftKey&&a!==-1){for(let i=Math.min(a,b);i<=Math.max(a,b);i++)shown[i].sel=t.checked}else f.sel=t.checked;lastCheck=f.id;calc()}
+ else if(t.closest('.resetOne')){pushEdit();delete f.manual;calc()}
+ else if(t.closest('.removeOne'))removeFiles([f])
+ else if(t.closest('.origin'))preview(f)
+ else if(t.matches('.stattext.bad')){if(f.failure&&!f.r.error)feedback(f.failure);else problems()}
+ else if(t.matches('.edit,.ext'))t.closest('.edit').querySelector('input').focus()
+}
+$('rows').onkeydown=e=>{
+ if(e.isComposing)return
+ let t=e.target,f=getItem(t);if(!f)return
+ if(e.altKey&&['ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault();const down=e.key==='ArrowDown',i=shown.indexOf(f)+(down?1:-1)
+  if(shown[i]){moveRow(f,shown[i],down);if(!pending)focusRow(i)}
+  return
+ }
+ if(t.classList.contains('origin')&&e.key==='Enter'){e.preventDefault();preview(f);return}
+ if(!t.matches('.name'))return
+ if(['Enter','ArrowUp','ArrowDown','Tab'].includes(e.key)&&!e.ctrlKey&&!e.metaKey){
+  let i=shown.indexOf(f)+(e.key==='ArrowUp'||e.shiftKey?-1:1)
+  if(i>=0&&i<shown.length){e.preventDefault();focusRow(i)}else if(e.key==='Enter')t.blur()
+ }else if(e.key==='Escape'){e.preventDefault();if(edId==='f'+f.id)undo();else t.blur()}
+}
+$('rows').onpaste=e=>{if(!e.target.matches('.name'))return;let s=e.clipboardData.getData('text/plain');if(!s.trimEnd().includes('\n')&&getItem(e.target)?.r.e&&s.toLowerCase().endsWith('.'+getItem(e.target).r.e.toLowerCase())){e.preventDefault();const t=e.target;t.setRangeText(s.slice(0,-getItem(t).r.e.length-1),t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input',{bubbles:true}));return}if(s.trimEnd().includes('\n')){e.preventDefault();let i=shown.indexOf(getItem(e.target));pasteNames(shown.slice(i).filter((f,j)=>j===0||f.sel),s)}}
+function chooseAll(v){pushEdit();shown.forEach(f=>f.sel=v==='inv'?!f.sel:v);calc()}
+$('checkAll').onchange=e=>chooseAll(e.target.checked);$('invert').onclick=()=>chooseAll('inv')
+// Removing rows changes only the working list. Snapshots preserve edits and position.
+function removeFiles(bag){
+ if((!bag.length&&!(bag===items&&watches.size))||committing||importing||busy)return
+ const drop=new Set(bag)
+ const top=$('list').scrollTop,idx=Math.floor(top/rowH)
+ const remaining=shown.filter(f=>!drop.has(f))
+ const next=shown.slice(idx).find(f=>!drop.has(f))||remaining.at(-1)
+ latestResult=''
+ pushEdit()
+ clearFeedback()
+ for(const f of bag)if(watches.has(f.scope))ignored.add(f.key)
+ items=items.filter(f=>!drop.has(f))
+ if(!items.length){
+  watches.clear();ignored.clear()
+  if(!$('pro').hidden)proToggle(false)
+  rules=[blank('replace')];unique=false;renderRules()
+  $('filters').hidden=true
+ }
+ if(bag.some(f=>f.id===lastCheck))lastCheck=''
+ refreshFiles()
+ if(next){
+  const newIdx=remaining.indexOf(next)
+  $('space').style.height=remaining.length*rowH+'px'
+  $('list').scrollTop=Math.max(0,newIdx*rowH+top%rowH)
+  if(!pending)paint()
+ }
+}
+function removeSelected(){if(!pending)removeFiles(shown.filter(f=>f.sel))}
+$('undoEmpty').onclick=()=>undo()
+$('filtersBtn').onclick=()=>{
+ const box=$('filters')
+ box.hidden=!box.hidden
+ $('filtersBtn').setAttribute('aria-expanded',String(!box.hidden))
+ $('filtersBtn').classList.toggle('chosen',!box.hidden||!!($('filter').value||$('extFilter').value))
+ if(!pending)paint()
+}
+$('resetFilters').onclick=()=>{filtersClear();$('filters').hidden=true;$('list').scrollTop=0;if(!pending)update()}
+
+for(let id of ['filter','q','extFilter'])$(id).oninput=()=>{$('list').scrollTop=0;if(!pending)update()}
+$('clearFilter').onclick=()=>{filtersClear();if(!pending)update()}
+const cmps={asc:(a,b)=>coll.compare(a.name,b.name),desc:(a,b)=>coll.compare(b.name,a.name),time:(a,b)=>b.time-a.time,oldest:(a,b)=>a.time-b.time,ext:(a,b)=>coll.compare(a.ext,b.ext)||cmps.asc(a,b),dir:(a,b)=>coll.compare(a.dir,b.dir)||cmps.asc(a,b),import:(a,b)=>a.order-b.order,size:(a,b)=>b.size-a.size}
+$('sort').onclick=e=>menu(e.currentTarget,Object.entries({asc:'名称升序（1、2、10）',desc:'名称降序',time:'修改时间从新到旧',oldest:'修改时间从旧到新',ext:'按文件类型',dir:'按文件夹',size:'按文件大小',import:'按添加顺序'}).map(([k,t])=>[sortMode===k?'check':'sort',t,()=>{pushEdit();sortMode=k;sets.sort=k;items.sort(cmps[k]);refreshFiles()}]))
+function stageNames(){if(pending||errMsg)return feedback('请先修正规则');pushEdit();items.forEach(f=>{if(f.sel){f.stage=f.r.s;f.stageExt=f.r.e;delete f.manual}});rules=[blank('replace')];unique=false;renderRules();calc()}
+function resetAll(){pushEdit();items.forEach(f=>{delete f.stage;delete f.stageExt;delete f.manual});rules=[blank('replace')];unique=false;renderRules();calc()}
+function problems(){
+ let a=items.filter(f=>f.r?.error)
+ dialog('检查文件名',`<div class="txlist">${a.slice(0,100).map(f=>`<div><span>${esc(f.name)}</span>${ico('arrow')}<span>${esc(f.r.full)}<br><small class="bad">${esc(f.r.error)}</small></span></div>`).join('')}</div>`,[['关闭'],...(a.length?[['只看问题',()=>{closeD();filtersClear();$('filter').value='error';update()}]]:[]),[unique?'关闭自动避重名':'自动避重名',()=>{closeD();pushEdit();unique=!unique;calc()},'primary']],580)
+}
+function pasteNames(targets=shown.filter(f=>f.sel),text=''){
+ if(!targets.length)return feedback('请先勾选文件')
+ dialog('粘贴名单',`<label class="field"><textarea autocomplete="off" id="pasteText" aria-label="每行一个文件名" placeholder="第一讲 有理数&#10;第二讲 数轴&#10;第三讲 相反数"></textarea></label><div class="between"><label class="check"><input type="checkbox" checked id="stripExt">自动去掉重复的扩展名</label><small id="pasteNum"></small></div>`,[['取消'],['填入当前预览',()=>{$('pasteText').value=targets.map(f=>f.r.s).join('\n');count()}],['应用名单',()=>{
+ let lines=getLines();if(!lines.length||lines.length>targets.length||lines.some(s=>s.includes('\t'))){$('pasteNum').textContent='请检查行数，仅支持单列';$('pasteNum').className='bad';return}
+ pushEdit();lines.forEach((s,i)=>{if(!s.trim())return;let f=targets[i],ext=f.r.e;if($('stripExt').checked&&ext&&s.toLowerCase().endsWith('.'+ext.toLowerCase()))s=s.slice(0,-ext.length-1);f.sel=true;f.manual=s});closeD();calc()
+ },'primary']],530)
+ let t=$('pasteText'),getLines=()=>t.value.replace(/\n+$/,'')?t.value.replace(/\n+$/,'').split('\n'):[],count=()=>{$('pasteNum').textContent=getLines().length+' / '+targets.length+' 行'};t.value=text;t.oninput=count;count();t.focus()
+}
+
+
+function addItems(raw){
+ clearFeedback();latestResult=''
+ if(raw.some(f=>!f.unbound&&(!f.parent||!f.rootHandle||!f.handle||!f.writable)))return fail(Error('文件夹暂时不可编辑。请重新选择该文件夹。'))
+ if(!raw.length){feedback('没有可添加的文件');return}
+
+ let keys=new Map(items.map(f=>[f.key,f])),start=items.length
+ for(let x of raw){
+  let key=x.key||x.id||[x.dir,x.name,x.size,x.time].join('\0')
+  ignored.delete(key)
+  if(keys.has(key)){
+   if(x.writable){const f=keys.get(key)
+    if(f){const diff=f.size!==x.size||f.time!==x.time;Object.assign(f,x,{id:f.id,sel:true});if(diff)delete f.finished;delete f.stale}}
+   continue
+  }
+  let f={...x,key,id:x.id||uid(),sel:true,order:++serial,...splitName(x.name)}
+  f.folder=x.folder||x.dir?.split('/').pop()||'';keys.set(key,f);items.push(f)
+ }
+ filtersClear();items.sort(cmps[sortMode]);clearStack();refreshFiles()
+ if(items.length===start)feedback('文件已在列表中')
+}
+
+async function preview(f){
+ if(f.stale)return feedback('原件已变化，请重新选择后再预览')
+ const kind=f.ext.toLowerCase(),obj=URL.createObjectURL(kind==='pdf'?f.file.slice(0,f.file.size,'application/pdf'):f.file)
+ const tag=['png','jpg','jpeg','avif','webp','gif','bmp'].includes(kind)?'img':['mp4','mov','webm','m4v'].includes(kind)?'video':['mp3','wav','m4a','ogg','flac'].includes(kind)?'audio':kind==='pdf'?'iframe':(textKinds.includes(kind))?'pre':null
+ const src=esc(obj)+(tag==='iframe'?'#view=FitH':'')
+ dialog('文件预览',`<h3>${esc(f.name)}</h3><p class="sub">${esc(f.dir)}　${fmtSize(f.size)}　${new Date(f.time).toLocaleString()}</p><div>${tag?tag==='pre'?'<pre class="preview" id="ptxt">正在读取…</pre>':tag==='img'?`<img class="preview" src="${src}" alt="图片预览">`:`<${tag} class="preview" src="${src}" controls title="文件预览"></${tag}>`:'暂不支持该格式的内容预览，仍然可以改名。'}</div>`,[['关闭'],['编辑名称',()=>{closeD();focusRow(shown.findIndex(x=>x.id===f.id))},'primary']],tag==='audio'?550:850)
+ if(tag==='pre'){const box=$('ptxt');article(f).then(t=>box.textContent=t+(kind==='docx'||kind==='odt'?'\n\n· 以上为文档开头节选':f.size>262144?'\n… 仅预览前 256 KB':'')).catch(e=>box.textContent=e.name==='NotFoundError'?'文件已移走或不再可用，请重新添加。':e.message)}
+ cleanup=()=>{URL.revokeObjectURL(obj);$('dbody').replaceChildren()}
+}
+function download(blob,filename){
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+// Explicit fallback for browser file selections without write access. No extra libraries.
+const zipRows=()=>items.filter(f=>f.unbound&&f.sel)
+function zipReady(){
+ const rows=zipRows()
+ return !pending&&!committing&&!importing&&!busy&&!errMsg&&rows.some(f=>f.r?.changed)&&rows.every(f=>f.r&&!f.r.error)
+}
+$('zipOnly').onclick=zipOnly
+async function zipOnly(){
+ if(!zipReady())return
+ const rows=zipRows(),names=new Set()
+ let bytes=22
+ try{
+  const entries=rows.map(f=>{
+   const name=f.r.full,key=canonical(name)
+   checkLeaf(name)
+   if(names.has(key))throw Error('同名文件无法放入同一压缩包，请先区分名称。')
+   names.add(key)
+   const label=new TextEncoder().encode(name)
+   bytes+=76+2*label.length+f.size
+   return {f,label}
+  })
+  if(entries.length>=65535||bytes>0x7fffffff)throw Error('文件较多或超过 2 GB，请分批导出，或添加文件夹原处改名。')
+  const table=new Uint32Array(256)
+  for(let k=0;k<256;k++){
+   let crc=k
+   for(let b=0;b<8;b++)crc=crc&1?0xedb88320^(crc>>>1):crc>>>1
+   table[k]=crc
+  }
+  const out=[],central=[]
+  let offset=0,dirBytes=0,index=0
+  function header(size){
+   const a=new Uint8Array(size),v=new DataView(a.buffer)
+   return {a,u16:(i,n)=>v.setUint16(i,n,true),u32:(i,n)=>v.setUint32(i,n,true)}
+  }
+  for(const {f,label} of entries){
+   block('正在打包 '+(++index)+' / '+entries.length)
+   const file=f.handle?await f.handle.getFile():f.file
+   if(!sameStat(file,f.file)||file.name!==f.name)throw Error('文件已变化，请重新选取 '+f.name)
+   let crc=-1
+   for(let i=0;i<file.size;i+=1024*1024){
+    const data=new Uint8Array(await file.slice(i,i+1024*1024).arrayBuffer())
+    for(const c of data)crc=(crc>>>8)^table[(crc^c)&255]
+   }
+   const t=new Date(file.lastModified),year=Math.max(1980,Math.min(t.getFullYear(),2107))
+   const h=header(30),d=header(46)
+   h.u32(0,0x04034b50);h.u16(4,20);h.u16(6,0x800)
+   h.u16(10,t.getHours()<<11|t.getMinutes()<<5|t.getSeconds()>>1)
+   h.u16(12,(year-1980)<<9|(t.getMonth()+1)<<5|t.getDate())
+   h.u32(14,~crc);h.u32(18,file.size);h.u32(22,file.size);h.u16(26,label.length)
+   d.u32(0,0x02014b50);d.u16(4,20);d.a.set(h.a.subarray(4),6);d.u32(42,offset)
+   out.push(h.a,label,file);central.push(d.a,label)
+   offset+=h.a.length+label.length+file.size;dirBytes+=d.a.length+label.length
+  }
+  const end=header(22)
+  end.u32(0,0x06054b50);end.u16(8,entries.length);end.u16(10,entries.length)
+  end.u32(12,dirBytes);end.u32(16,offset)
+  const blob=new Blob(out.concat(central,end.a),{type:'application/zip'})
+  if(blob.size!==bytes)throw Error('无法打包，请减少文件数量。')
+  download(blob,'易名_改名文件.zip')
+  feedback('已打包 '+rows.length+' 项，原文件未变动')
+ }catch(e){fail(e)}finally{block('')}
+}
+
+function csv(){
+ let safe=s=>'"'+(/^\s*[=+\-@\t\r]/.test(s)?"'":'')+String(s).replaceAll('"','""')+'"'
+ let rows=[['原文件名','新文件名','所在文件夹','状态'],...items.filter(f=>f.sel).map(f=>[f.name,f.r.full,f.dir,f.r.error||''])]
+ download(new Blob(['\uFEFF'+rows.map(row=>row.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'易名_改名对照表.csv')
+}
+$('more').onclick=e=>{
+ const count=shown.filter(f=>f.sel).length
+ const choices=[
+  ['x','移出所选'+(count?'（'+count+'）':''),removeSelected,!count||pending],
+  ['clipboard','粘贴名单',()=>pasteNames(),!count||pending],
+  null,
+  ['reset','恢复原名',resetAll,!items.length],
+  [unique?'check':'copy','自动避重名',()=>{pushEdit();unique=!unique;calc()}],
+  ['edit','以预览为下一轮起点',stageNames,!items.length||pending||!!errMsg],
+  ['download','导出名称对照表',csv,!items.length||pending||!!errMsg]
+ ]
+ if(items.some(f=>f.unbound))choices.push(['download','仅预览项导出 ZIP',zipOnly,!zipReady()])
+ if(accessOK())choices.push(null,['folder','本次文件夹',()=>explorer()])
+ menu(e.currentTarget,choices)
+}
+
+function portableSchemes(payload){
+ if(payload?.format!=='YiMing-Rules-1'||!Array.isArray(payload.schemes)||payload.schemes.length>1000)throw Error('请选择易名导出的方案文件')
+ return payload.schemes.map(s=>{
+  if(typeof s?.name!=='string'||!s.name.trim()||s.name.length>80||!Array.isArray(s.rules)||s.rules.length>80||!s.rules.length)throw Error('方案内容不完整')
+  const rules=s.rules.map(raw=>{
+   if(typeof raw?.type!=='string'||!Object.hasOwn(types,raw.type))throw Error('此版本不支持该规则')
+   const r={...blank(raw.type),off:false,per:false}
+   for(const k of Object.keys(r)){
+    if(!Object.hasOwn(raw,k))continue
+    const v=raw[k]
+    if(typeof r[k]==='number'){
+     if(!['string','number'].includes(typeof v)||!Number.isInteger(+v)||Math.abs(+v)>999999||k==='width'&&(+v>12||+v<1))throw Error('方案数字无效')
+    }else if(typeof v!==typeof r[k]||typeof v==='string'&&v.length>(k==='pairs'?25000:512))throw Error('方案格式无效')
+    r[k]=v
+   }
+   return r
+  })
+  return {name:s.name.trim(),unique:!!s.unique,rules}
+ })
+}
+function exportSets(){
+ const schemes=clone(sets.schemes||[])
+ if(sets.lastRule)schemes.push({...sets.lastRule,name:'上次使用的规则'})
+ return {format:'YiMing-Rules-1',schemes}
+}
+function importSets(data){
+ const incoming=portableSchemes(data)
+ const list=[...(sets.schemes||[])]
+ let n=0
+ for(const x of incoming){
+  const base=x.name.slice(0,70)
+  let k=1
+  while(list.some(s=>s.name===x.name)){
+   const found=list.find(s=>s.name===x.name)
+   const normalized=portableSchemes({format:data.format,schemes:[found]})[0]
+   if(JSON.stringify(normalized.rules)===JSON.stringify(x.rules)&&normalized.unique===x.unique)break
+   x.name=base+' ('+(++k)+')'
+  }
+  if(!list.some(s=>s.name===x.name)){list.push(x);n++}
+ }
+ sets.schemes=list;return n
+}
+$('importSet').onchange=async e=>{
+ const picker=e.target,file=picker.files[0];picker.value=''
+ if(!file)return
+ try{
+  if(file.size>4194304)throw Error('方案文件过大')
+  const n=importSets(JSON.parse(await file.text()))
+  schemes();$('backupCount').textContent=n?'已导入 '+n+' 个方案':'没有新方案'
+ }catch(e){fail(Error('无法导入，原方案已保留。'+e.message))}
+}
+$('reuse').onclick=()=>{
+ if(!sets.lastRule||committing)return
+ pushEdit();rules=clone(sets.lastRule.rules);unique=sets.lastRule.unique
+ renderRules();calc()
+}
+function moveRow(f,target,after){
+ if(!f||!target||target===f||pending||committing)return
+ pushEdit();items.splice(items.indexOf(f),1)
+ items.splice(items.indexOf(target)+(after?1:0),0,f)
+ items.forEach((x,i)=>x.order=i+1);serial=items.length;sortMode='import'
+ refreshFiles(true)
+}
+let moving=null,marker
+function dropEnd(){moving=null;marker?.removeAttribute('data-insert');marker=null}
+$('rows').ondragstart=e=>{
+ if(!e.target.closest('.origin')||pending||committing)return
+ moving=getItem(e.target)
+ e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',moving.name)
+}
+$('rows').ondragover=e=>{
+ if(!moving)return
+ const row=e.target.closest('.file')
+ e.preventDefault();marker?.removeAttribute('data-insert');marker=row
+ if(!row)return
+ const b=row.getBoundingClientRect()
+ row.dataset.insert=e.clientY>b.top+b.height/2?'after':'before'
+ const box=$('list'),area=box.getBoundingClientRect()
+ if(e.clientY<area.top+34)box.scrollTop-=12
+ else if(e.clientY>area.bottom-34)box.scrollTop+=12
+}
+$('rows').ondragend=dropEnd
+$('rows').ondrop=e=>{
+ if(!moving)return
+ e.preventDefault();e.stopPropagation()
+ moveRow(moving,getItem(e.target),marker?.dataset.insert==='after');dropEnd()
+}
+
+function schemes(){
+ let arr=sets.schemes||[]
+ dialog('本次方案',`<div class="row"><input autocomplete="off" id="schemeName" placeholder="例如 讲义统一编号" maxlength="45"><button class="primary" id="saveScheme">暂存规则</button></div>${arr.length?arr.map((s,i)=>`<div class="listrow between"><div><b>${esc(s.name)}</b><br><small>${esc(s.rules.map(r=>types[r.type]).join(' · '))}</small></div><div class="row"><button class="link" data-use="${i}">套用</button><button class="icon" data-del="${i}" title="删除">${ico('trash')}</button></div></div>`).join(''):'<p class="muted">方案随页面关闭而清空。需要保留时可备份到电脑。</p>'}<div class="row backup"><button id="exportSet" class="link">备份到电脑</button><button class="link" id="loadSet">导入方案</button><span id="backupCount" class="sub"></span></div>`)
+ $('exportSet').disabled=!arr.length&&!sets.lastRule
+ $('exportSet').onclick=()=>download(new Blob([JSON.stringify(exportSets(),null,2)],{type:'application/json'}),'易名方案.json')
+ $('loadSet').onclick=()=>$('importSet').click()
+ $('saveScheme').onclick=()=>{let name=$('schemeName').value.trim();if(!name){$('schemeName').focus();return}let s={name,rules:clone(rules),unique}
+ let save=()=>{sets.schemes=[s,...arr.filter(x=>x.name!==name)];schemes()}
+ if(arr.some(x=>x.name===name))ask('覆盖同名方案？',`<p>更新「${esc(name)}」中的规则。</p>`,save,'覆盖');else save()}
+ $$('[data-use]').forEach(b=>b.onclick=()=>{pushEdit();let s=arr[b.dataset.use];rules=clone(s.rules);unique=s.unique;renderRules();calc();closeD()})
+ $$('[data-del]').forEach(b=>b.onclick=()=>ask('删除方案？',`<p>将移除「${esc(arr[b.dataset.del].name)}」。</p>`,()=>{arr.splice(+b.dataset.del,1);schemes()},'删除'))
+}
+$('saved').onclick=schemes
+
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||busy||committing||importing||$('dialog').open||e.target.isContentEditable)return
+ const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase()
+ if(k==='escape'&&!$('pop').hidden){hidePop();return}
+ if(k==='escape'&&!$('pro').hidden)proToggle(false)
+ if(e.target.matches('input:not([type=checkbox]),textarea,select'))return
+ if(mod&&k==='a'){e.preventDefault();chooseAll(true)}
+ else if(mod&&(k==='z'||k==='y')){e.preventDefault();undo(e.shiftKey||k==='y')}
+ else if(k==='f2'){e.preventDefault();focusRow(Math.max(0,shown.findIndex(f=>f.id===active)))}
+ else if((k==='delete'||k==='backspace')&&items.length&&!mod&&!e.altKey){
+  e.preventDefault()
+  if(!e.repeat)removeSelected()
+ }
+ else if(mod&&k==='f'&&items.length){e.preventDefault();$('q').focus()}
+})
+
+function planHTML(bag){return `<div class="txlist">${bag.slice(0,100).map(f=>`<div><span>${esc(f.name)}${f.dir?'<br><small>'+esc(f.dir)+'</small>':''}</span>${ico('arrow')}<span>${esc(f.r.full)}</span></div>`).join('')}${bag.length>100?'<p class="sub">仅列出前 100 项</p>':''}</div>`}
+let lastRoot='',lastParts=[],browserCache=new Map()
+async function article(f){
+
+ const file=f.file,ext=splitName(f.name).ext.toLowerCase()
+ if(ext==='docx'||ext==='odt'){
+  let tail=new DataView(await file.slice(Math.max(0,file.size-66000)).arrayBuffer()),p=tail.byteLength-22
+  while(p>=0&&tail.getUint32(p,true)!==0x06054b50)p--
+  if(p<0||tail.getUint32(p+12,true)>8388608)throw Error('无法提取文档文字。')
+  let offset=tail.getUint32(p+16,true),v=new DataView(await file.slice(offset,offset+tail.getUint32(p+12,true)).arrayBuffer())
+  for(let j=0;j+46<=v.byteLength&&v.getUint32(j,true)===0x02014b50;){
+   let len=v.getUint16(j+28,true),path=new TextDecoder().decode(new Uint8Array(v.buffer,j+46,len))
+   if(path===(ext==='docx'?'word/document.xml':'content.xml')){
+    let a=v.getUint32(j+42,true),size=v.getUint32(j+20,true),method=v.getUint16(j+10,true)
+    let head=new DataView(await file.slice(a,a+30).arrayBuffer())
+    a+=30+head.getUint16(26,true)+head.getUint16(28,true)
+    let stream=file.slice(a,a+size).stream()
+    if(method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))
+    else if(method!==0)break
+    let reader=stream.getReader(),dec=new TextDecoder(),xml=''
+    while(xml.length<2e6){let {done,value}=await reader.read();if(done)break;xml+=dec.decode(value,{stream:true})}
+    reader.cancel().catch(()=>{})
+    return xml.replace(/<\/(?:w|text):p>/g,'\n').replace(/<[^>]*>/g,'').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&').trim().slice(0,3000)||'没有提取到文字。'
+   }
+   j+=46+len+v.getUint16(j+30,true)+v.getUint16(j+32,true)
+  }
+  throw Error('暂时无法提取该文档的开头。')
+ }
+ let buf=await file.slice(0,262144).arrayBuffer()
+ try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{return new TextDecoder('gb18030').decode(buf)}
+}
+const textKinds=['txt','md','markdown','log','lrc','srt','json','js','csv','css','xml','rst','tex','py','yaml','yml','docx','odt']
+async function renderIntro(f,box){
+ let kind=splitName(f.name).ext.toLowerCase()
+ box.innerHTML=`<h3>${esc(f.name)}</h3><small>${fmtSize(f.size)} · ${new Date(f.time).toLocaleString()}</small>`
+ if(textKinds.includes(kind)){
+  let p=document.createElement('p');p.className='intro';p.textContent='正在读取文章开头…';box.append(p)
+  try{let t=await article(f);p.textContent=t.slice(0,1200)+(t.length>1200?'…':'')}catch(e){p.textContent=e.name==='NotFoundError'?'文件已移走或不再可用，请刷新文件夹。':e.name==='NotAllowedError'?'浏览器未允许读取这个文件。':e.message}
+ }else if(['pdf','jpeg','png','webp','gif','bmp','avif','jpg','mov','mp4','mp3','wav','webm','m4a'].includes(kind)){
+  let src=URL.createObjectURL(kind==='pdf'?f.file.slice(0,f.file.size,'application/pdf'):f.file)
+  readerURL=src
+  let tag=kind==='pdf'?'iframe':['mov','mp4','webm'].includes(kind)?'video':['mp3','wav','m4a'].includes(kind)?'audio':'img'
+  let el=document.createElement(tag);el.className='preview';el.src=src+(tag==='iframe'?'#toolbar=0&view=FitH':'');el.controls=true;box.append(el)
+ }else box.insertAdjacentHTML('beforeend','<p class="muted">此格式仅显示文件信息。</p>')
+}
+let readerURL=''
+function releaseReader(){if(readerURL)URL.revokeObjectURL(readerURL);readerURL=''}
+async function explorer(initial='',partial=false,startParts=[]){
+ let roots={},root='',parts=[],entries={dirs:[],files:[]},chosen=new Map(),seq=0
+ dialog(partial?'挑选文件':'本次文件夹',`<div class="between wrap"><button class="btn" id="grant">${ico('plus')} 添加文件夹</button></div><div class="exploreGrid"><section id="rootList"></section><section class="browseList"><div class="row"><button class="icon" title="返回上一级" id="goUp">${ico('up')}</button><div id="crumb" class="cut grow">选择目录</div><button class="icon" id="reloadDir" title="刷新">${ico('reset')}</button></div><input autocomplete="off" type="search" id="dirQ" placeholder="筛选当前文件夹"><label class="check" id="allLabel"><input type="checkbox" id="dirAll">全选当前显示的文件</label><div id="explist"></div></section><section id="reader"><b>内容预览</b></section></div><div class="between wrap"><span id="pickCount">已选 0 项</span><div class="row wrap"><button class="btn" id="addTree">添加当前层文件</button><button class="primary" id="chosenFiles">添加选中的文件</button></div></div>`,[],1090)
+ const body=$('explist'),reader=$('reader')
+ cleanup=()=>{seq++;releaseReader();reader.replaceChildren()}
+ function state(){
+  let v=visible(),n=v.filter(f=>chosen.has(f.key)).length
+  $('pickCount').textContent='已选 '+chosen.size+' 项';$('chosenFiles').disabled=!chosen.size
+  $('goUp').disabled=!parts.length;$('addTree').disabled=$('reloadDir').disabled=!root
+  $('dirAll').disabled=!v.length;$('dirAll').checked=!!n&&n===v.length;$('dirAll').indeterminate=n>0&&n<v.length
+ }
+ function drawRoots(){
+  $('rootList').innerHTML='<h3>文件夹</h3>'+Object.entries(roots).map(([k,v])=>`<div class="row"><button class="grow ${root===k?'blue':''}" title="${esc(v)}" data-root="${esc(k)}">${ico('folder')}<span class="cut">${esc(v.split(/[\\/]/).filter(Boolean).pop()||v)}</span></button><button class="icon" data-revoke="${esc(k)}" title="移除此目录">${ico('x')}</button></div>`).join('')
+  if(!Object.keys(roots).length)$('rootList').insertAdjacentHTML('beforeend','<p class="sub">暂无文件夹</p>')
+  $$('[data-root]').forEach(b=>b.onclick=()=>loadDir(b.dataset.root,[]))
+  $$('[data-revoke]').forEach(b=>b.onclick=async()=>{try{
+   let key=b.dataset.revoke,r=await fileAccess('revoke',{root:key});roots=r.roots
+   if(lastRoot===key){lastRoot='';lastParts=[]}
+   chosen.clear();if(root===key){root='';parts=[];entries={dirs:[],files:[]};reader.replaceChildren();releaseReader();$('crumb').textContent='选择目录';renderList()}drawRoots();state()
+  }catch(e){fail(e)}})
+ }
+ function match(name){return name.toLowerCase().includes($('dirQ').value.trim().toLowerCase())}
+ function visible(){return entries.files.filter(f=>match(f.name))}
+ let lastClicked=''
+ function renderList(){
+  let ff=visible(),dd=entries.dirs.filter(match)
+  body.innerHTML=dd.map((v,i)=>`<button class="entry folder" data-dir="${i}">${ico('folder')}<span class="cut">${esc(v)}</span></button>`).join('')+ff.map((f,i)=>`<div class="entry"><input type="checkbox" aria-label="选择 ${esc(f.name)}" data-file="${i}" ${chosen.has(f.key)?'checked':''}><button data-read="${i}" aria-pressed="${chosen.has(f.key)}" title="${esc(f.name)}">${fileIcon(splitName(f.name).ext)}<span class="cut">${esc(f.name)}</span></button></div>`).join('')||'<p class="sub">'+(root?'没有匹配的文件':'选择文件夹')+'</p>'
+  body.onclick=e=>{
+   const b=e.target.closest('button,input,.entry');if(!b)return
+   if('dir' in b.dataset)return loadDir(root,[...parts,dd[b.dataset.dir]])
+   const input=b.closest('.entry')?.querySelector('input[data-file]')
+   if(!input)return
+   const i=+input.dataset.file,f=ff[i],prev=ff.findIndex(x=>x.key===lastClicked)
+   if(!f)return
+   if(e.detail===2&&b!==input){
+    chosen.set(f.key,f);state();$('chosenFiles').click()
+    return
+   }
+   const pick=b===input?input.checked:!chosen.has(f.key)
+   const start=e.shiftKey&&prev>=0?Math.min(i,prev):i,end=e.shiftKey&&prev>=0?Math.max(i,prev):i
+   const controls=body.querySelectorAll('input[data-file]')
+   for(let k=start;k<=end;k++){
+    const item=ff[k]
+    if(pick)chosen.set(item.key,item);else chosen.delete(item.key)
+    controls[k].checked=pick
+    controls[k].nextElementSibling.setAttribute('aria-pressed',String(pick))
+   }
+   lastClicked=f.key
+   state()
+   if(b!==input){
+    releaseReader()
+    body.querySelectorAll('.active').forEach(x=>x.classList.remove('active'))
+    input.nextElementSibling.classList.add('active')
+    renderIntro(f,reader)
+   }
+  }
+  state()
+ }
+
+ async function loadDir(k,p){
+  const id=++seq
+  try{
+   $('addTree').disabled=true;body.textContent='正在读取…';let list=await fileAccess('ls',{root:k,parts:p});if(seq!==id||!$('dialog').open)return
+   root=lastRoot=k;parts=lastParts=p;entries=list;entries.files.sort(cmps.asc);entries.dirs.sort(coll.compare)
+   $('dirQ').value='';$('crumb').textContent=[roots[k],...p].join(' / ');$('crumb').title=$('crumb').textContent
+   drawRoots();renderList();body.scrollTop=0;reader.innerHTML='<b>内容预览</b>';releaseReader()
+  }catch(e){if(seq===id){body.textContent=e.name==='AbortError'?'已取消':e.name==='NotAllowedError'?'浏览器没有允许编辑，请重新选择文件夹。':e.message;entries={dirs:[],files:[]};root='';parts=[];state();drawRoots()}}
+ }
+ $('grant').onclick=async()=>{try{let d=await fileAccess('grant');roots=d.roots;drawRoots();if(d.current)await loadDir(d.current,[]);}catch(e){if(e.name!=='AbortError')body.textContent=e.message}}
+ $('goUp').onclick=()=>loadDir(root,parts.slice(0,-1));$('reloadDir').onclick=()=>loadDir(root,parts)
+ $('dirQ').oninput=renderList
+ $('dirAll').onchange=e=>{for(let f of visible())if(e.target.checked)chosen.set(f.key,f);else chosen.delete(f.key);renderList()}
+ async function submit(arr){closeD();try{await acceptRows(arr)}catch(e){fail(e)}}
+ $('chosenFiles').onclick=()=>submit([...chosen.values()])
+ $('addTree').onclick=async()=>{
+  if(importing||!root)return
+  importing=true
+  try{
+   const selected=browserCache.get(root)
+   closeD()
+   await addFolder(await getWrite(selected),parts)
+  }catch(e){showPickError(e)}finally{block('');importing=false}
+ }
+ try{
+  roots=await fileAccess('roots');drawRoots();renderList()
+  if(initial&&roots[initial])await loadDir(initial,startParts)
+  else if(lastRoot&&roots[lastRoot]&&await checkGrant(browserCache.get(lastRoot))==='granted')await loadDir(lastRoot,lastParts)
+ }catch(e){fail(e)}
+}
+
+// Only file handles explicitly associated with a directory can be committed.
+const canonical=s=>s.normalize('NFC').toLowerCase()
+function stopFile(msg){throw new Error(msg)}
+function sameStat(a,b){return a.size===b.size&&a.lastModified===b.lastModified}
+async function sameBytes(a,b,onProgress){
+ if(a.size!==b.size)return false
+ const step=4*1024*1024
+ for(let k=0;k<a.size;k+=step){
+  const [x,y]=await Promise.all([a.slice(k,k+step).arrayBuffer(),b.slice(k,k+step).arrayBuffer()])
+  const left=new Uint8Array(x),right=new Uint8Array(y)
+  if(left.length!==right.length||!left.length)return false
+  for(let i=0;i<left.length;i++)if(left[i]!==right[i])return false
+  if(onProgress)onProgress(Math.min(1,(k+left.length)/a.size))
+ }
+ return true
+}
+async function findDiskFile(parent,name){
+ try{return await parent.getFileHandle(name)}
+ catch(e){if(e.name==='NotFoundError')return null;if(e.name==='TypeMismatchError')stopFile('有同名文件夹，已停止。 '+name);throw e}
+}
+async function assertFresh(record){
+ const {parent,name,file,handle}=record,h=await findDiskFile(parent,name)
+ if(!h||!(await h.isSameEntry(handle)))stopFile('原文件已移动或被替换。 '+name)
+ const now=await h.getFile()
+ if(!sameStat(file,now)||now.name!==name)stopFile('文件已发生变化，请重新添加。 '+name)
+ return now
+}
+async function requireFree(parent,name){
+ if(await findDiskFile(parent,name))stopFile('目标文件已经存在，请换一个名称。 '+name)
+}
+const checkLeaf=s=>{
+ if(s.startsWith('.')||s.startsWith('~$')||!s.trim()||/[\\/:*?"<>|\x00-\x1f]/.test(s)||/[ .]$/.test(s)||new TextEncoder().encode(s).length>255||/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9]) *(?:\.|$)/i.test(s))stopFile('名称不可用。 '+s)
+}
+async function planDisk(changes,index=new Map()){
+ const groups=new Map(),roots=new Set()
+ for(const x of changes){
+  if(!x.writable||!x.parent||!x.handle||!x.rootHandle||!x.scope)stopFile('未获原文件夹的写入权限。')
+  checkLeaf(x.to)
+  roots.add(x.rootHandle)
+  if(!groups.has(x.scope))groups.set(x.scope,{parent:x.parent,list:[],from:new Map(),to:new Set()})
+  const group=groups.get(x.scope),a=canonical(x.name),b=canonical(x.to)
+  if(group.from.has(a)||group.to.has(b))stopFile('同一文件夹中有重复名称。 '+x.to)
+  group.list.push(x);group.from.set(a,x);group.to.add(b)
+ }
+ for(const r of roots)if(await r.queryPermission({mode:'readwrite'})!=='granted')stopFile('文件夹的读写授权已失效，未开始修改。请重新授权。')
+ for(const g of groups.values()){
+  const scope=g.list[0].scope
+  if(!index.has(scope)){
+   const all=new Map()
+   for await(const [name,h] of g.parent.entries()){
+    const k=canonical(name)
+    if(!all.has(k))all.set(k,[])
+    all.get(k).push({name,kind:h.kind})
+   }
+   index.set(scope,all)
+  }
+  for(const k of new Set([...g.to,...g.from.keys()])){
+   for(const h of index.get(scope).get(k)||[]){
+    if(!g.from.has(k)||g.from.get(k).name!==h.name||h.kind!=='file')stopFile('文件夹里已有同名项目。 '+h.name)
+   }
+  }
+  for(const x of g.list){
+   await assertFresh(x)
+   const lookup=await findDiskFile(x.parent,x.to)
+   if(lookup){
+    const ref=g.from.get(canonical(x.to))
+    if(!ref||!(await lookup.isSameEntry(ref.handle)))stopFile('已存在同名项目。 '+x.to)
+   }
+  }
+ }
+ // Resolve chains backwards. A swap or a case-only change needs one scratch name.
+ let steps=[]
+ for(const g of groups.values()){
+  const current=new Map(g.from),wait=new Map()
+  for(let f of g.list)wait.set(canonical(f.to),f)
+  const scheduled=new Set()
+  function release(k){
+   while(wait.has(k)){
+    const x=wait.get(k);wait.delete(k);scheduled.add(x.id)
+    steps.push([x.id,x.to])
+    k=canonical(x.name);current.delete(k)
+   }
+  }
+  for(let x of g.list)if(!current.has(canonical(x.to)))release(canonical(x.to))
+  for(let x of g.list){
+   if(scheduled.has(x.id))continue
+   let suffix=x.name.lastIndexOf('.')>0?x.name.slice(x.name.lastIndexOf('.')):''
+   if(suffix.length>24)suffix='.tmp'
+   const tmp='易名暂存-'+crypto.randomUUID()+suffix
+   await requireFree(x.parent,tmp)
+   if(g.to.has(canonical(tmp)))stopFile('临时文件名冲突，请重试。')
+   steps.push([x.id,tmp]);release(canonical(x.name))
+  }
+ }
+ return steps
+}
+async function moveDisk(x,to,ctx){
+ let {parent,handle,name}=x
+ checkLeaf(to)
+ let source=await assertFresh(x)
+ await requireFree(parent,to)
+ const native=typeof handle.move==='function'&&!ctx.useCopy
+ if(native){
+  let ok=false
+  try{await handle.move(to);ok=true}
+  catch(e){
+   if(!['TypeError','NotSupportedError','NotAllowedError','InvalidStateError','SecurityError','InvalidModificationError'].includes(e.name))throw e
+   await assertFresh(x)
+   await requireFree(parent,to)
+   if(await x.rootHandle.queryPermission({mode:'readwrite'})!=='granted')throw e
+   ctx.useCopy=true
+  }
+  if(ok){
+   try{
+    const target=await parent.getFileHandle(to),final=await target.getFile()
+    if(final.size!==source.size||await findDiskFile(parent,name))stopFile('原生改名返回异常。')
+    return {...x,name:final.name,time:final.lastModified,file:final,handle:target}
+   }catch(e){ctx.uncertain=true;throw Error('浏览器已执行改名，但未能复查。请检查 '+name+' → '+to+'。'+e.message)}
+  }
+ }
+ // Browser compatibility path. Protect existing targets and verify content before
+ // removing the old name. Never auto-delete an uncertain or incomplete result.
+ ctx.copied=true
+ let out=null,writer=null,removed=false
+ try{
+  const started=Date.now()
+  await requireFree(parent,to)
+  out=await parent.getFileHandle(to,{create:true})
+  let empty=await out.getFile()
+  if(await out.isSameEntry(handle)||empty.size!==0||empty.lastModified<started-4000)stopFile('目标已被其他程序占用。')
+  writer=await out.createWritable({mode:'exclusive'})
+  if(!sameStat(empty,await out.getFile()))stopFile('目标名称已被占用。')
+  await writer.write(source)
+  if(!sameStat(empty,await out.getFile()))stopFile('目标文件在写入前发生变化。')
+  await writer.close();writer=null
+  const saved=await out.getFile(),fresh=await assertFresh(x)
+  if(!(await sameBytes(fresh,saved,ctx.progress)))stopFile('内容核对失败，已保留原文件。')
+  await assertFresh(x)
+  let result={...x,name:saved.name,time:saved.lastModified,file:saved,handle:out}
+  await assertFresh(result)
+  if(await out.isSameEntry(handle))stopFile('新旧名称对应同一个文件，已停止。')
+  await parent.removeEntry(name)
+  removed=true
+  return result
+ }catch(e){
+  if(writer)try{await writer.abort()}catch{}
+  if(out&&!removed)ctx.leftovers.push((x.dir?x.dir+'/':'')+to)
+  throw Error(name+' → '+to+'，'+e.message)
+ }
+}
+async function transactDisk(changes,progress=()=>{},index){
+ let ctx={useCopy:false,copied:false,uncertain:false,leftovers:[]}
+ const steps=await planDisk(changes,index),done=[],current=new Map(changes.map(x=>[x.id,x]))
+ try{
+  for(const [id,name] of steps){
+   let x=current.get(id),index=done.length+1
+   progress(index,steps.length,x.name)
+   ctx.progress=x.size>32*1024*1024?p=>progress(index,steps.length,x.name,p):null
+   let next=await moveDisk(x,name,ctx)
+   current.set(id,next);done.push([id,x.name])
+  }
+  return {files:[...current.values()],copied:ctx.copied}
+ }catch(err){
+  let failed=[]
+  ctx.progress=null
+  for(let [id,name] of done.slice().reverse()){
+   let x=current.get(id)
+   try{progress(0,done.length,x.name);current.set(id,await moveDisk(x,name,ctx))}
+   catch(e){failed.push(x.name+' → '+name+'，'+e.message)}
+  }
+  let notes=[err.message]
+  if(done.length&&!failed.length&&!ctx.uncertain)notes.push('已经完成的操作已恢复原名。')
+  if(failed.length)notes.push('以下文件未能自动恢复，请保留现有文件并检查。\n'+failed.join('\n'))
+  if(ctx.leftovers.length)notes.push('文件夹中可能留有新建的文件，请核对后再处理。\n'+ctx.leftovers.join('\n'))
+  let e=Error(notes.join('\n'));e.current=[...current.values()];e.uncertain=!!failed.length||ctx.uncertain
+  throw e
+ }
+}
+
+let lastBatch=null,committing=false
+const accessOK=()=>{
+ try{return typeof window.showDirectoryPicker==='function'&&(window.top===window||window.top.location.origin===location.origin)}catch{return false}
+}
+const dirsByName=new Map()
+async function scopeOf(parent){
+ const k=canonical(parent.name),list=dirsByName.get(k)||[]
+ for(let d of list)if(d.parent===parent||await parent.isSameEntry(d.parent))return d.id
+ const id='disk:'+uid();list.push({parent,id});dirsByName.set(k,list);return id
+}
+const nodeKey=(scope,name)=>scope+'\0'+name
+const fileNode=(file,dir,rootHandle,parent,handle,writable,scope)=>({name:file.name,dir,size:file.size,time:file.lastModified,file,folder:parent.name,rootHandle,parent,handle,writable,scope,id:uid(),key:nodeKey(scope,file.name)})
+// Skip metadata and package internals consistently on import, browse and drops.
+const housekeeping=new Set(['desktop.ini','thumbs.db','ehthumbs.db','ehthumbs_vista.db','icon\r','__macosx','system volume information','$recycle.bin','recycler','recycled','$windows.~bt','pagefile.sys','swapfile.sys','hiberfil.sys','ntuser.dat','ntuser.dat.log','autorun.inf','lost+found','network trash folder','temporary items','thevolumesettingsfolder'])
+const packageDir=/\.(?:app|appex|framework|kext|bundle|plugin|photoslibrary|photolibrary|aplibrary|imovielibrary|fcpbundle|musiclibrary|rtfd|pages|numbers|key|xcodeproj|xcworkspace|sparsebundle|pkg|prefpane|wdgt|qlgenerator|mdimporter|backupbundle)$/i
+const systemDirs=new Set(['Library','System','Applications','System Applications','Windows','Program Files','Program Files (x86)','ProgramData','AppData','Backups.backupdb','MobileBackups'])
+function skipEntry(name,kind='file'){
+ if(!name)return true
+ if(name.startsWith('.')||name.startsWith('~$')||housekeeping.has(name.toLowerCase()))return true
+ return kind==='directory'&&(systemDirs.has(name)||packageDir.test(name))
+}
+function skipPath(root,parts,leafKind='file'){
+ if(root?.name&&skipEntry(root.name,'directory'))return true
+ return parts.some((s,i)=>skipEntry(s,i===parts.length-1?leafKind:'directory'))
+}
+function reportSkipped(n,hasFiles=true){
+ if(n&&!hasFiles)feedback('没有可添加的普通文件')
+}
+// Only open the path the user chose. A child directory contributes its
+// label to the picker, never its contents to the working list.
+async function scanDirectory(root,parts=[],write=null,abort=()=>false){
+ const dirs=[],files=[],unreadable=new Set()
+ if(skipPath(root,parts,'directory'))return {dirs,files,skipped:1,writable:false,unreadable}
+ let parent=root
+ for(const part of parts)parent=await parent.getDirectoryHandle(part)
+ const dir=[root.name,...parts].join('/'),scope=await scopeOf(parent)
+ const writable=write??(await checkGrant(root)==='granted')
+ let skipped=0,batch=[]
+ async function flush(){
+  const rows=await Promise.all(batch.map(async h=>{
+   try{
+    const file=await h.getFile()
+    if(skipEntry(file.name)){skipped++;return null}
+    return fileNode(file,dir,root,parent,h,writable,scope)
+   }catch{unreadable.add(nodeKey(scope,h.name));skipped++;return null}
+  }))
+  files.push(...rows.filter(Boolean));batch=[]
+ }
+ for await(const h of parent.values()){
+  if(abort())throw new DOMException('读取已取消','AbortError')
+  if(skipEntry(h.name,h.kind)){skipped++;continue}
+  if(h.kind==='directory'){dirs.push(h.name);continue}
+  batch.push(h)
+  if(batch.length===20)await flush()
+ }
+ if(batch.length)await flush()
+ return {dirs,files,skipped,writable,unreadable,scope,dir,root,parts}
+}
+
+// A directory is remembered by its browser handle, never by matching a path string.
+let recentList=[],importing=false
+const canEdit={mode:'readwrite'}
+
+async function checkGrant(root){
+ try{return await root.queryPermission(canEdit)}catch{return 'unavailable'}
+}
+function showPickError(e){
+ block('');importing=false
+ if(e.name==='AbortError')return
+ if(e.name==='NotAllowedError'||e.name==='SecurityError')return feedback('此位置未获授权，请选择可以编辑的普通文件夹')
+ if(e.name==='NotFoundError')return feedback('文件夹已移动，请重新选择')
+ feedback(e.message||'无法读取文件夹')
+
+}
+function renderRecent(){
+ const list=$('recentDirs');list.replaceChildren()
+ list.hidden=!recentList.length
+
+ if(list.hidden)return
+ let label=document.createElement('span');label.className='sub';label.textContent='本次文件夹';list.append(label)
+ const counts=new Map()
+ for(let row of recentList.slice(0,4)){
+  const n=(counts.get(row.h.name)||0)+1;counts.set(row.h.name,n)
+  const b=document.createElement('button');b.className='recentItem';b.type='button'
+  b.setAttribute('aria-label','打开 '+row.h.name)
+  b.innerHTML=ico('folder')+'<span class="cut">'+esc(row.h.name)+(n>1?' ('+n+')':'')+'</span>'
+  b.onclick=()=>openStored(row.id);list.append(b)
+ }
+ const manage=document.createElement('button');manage.className='link mini';manage.textContent=recentList.length>4?'查看全部':'管理';manage.onclick=()=>explorer();list.append(manage)
+}
+async function remember(root){
+ await readyDirectoryList
+ let id=''
+ for(let [k,h] of browserCache){
+  if(h===root){id=k;break}
+  if(h.name===root.name)try{if(await h.isSameEntry(root)){id=k;break}}catch{}
+ }
+ if(!id)id=uid()
+ let row={id,h:root,at:Date.now()}
+ recentList=[{...row,state:'granted'},...recentList.filter(x=>x.id!==id)]
+ browserCache=new Map(recentList.map(x=>[x.id,x.h]))
+ if(lastRoot!==id)lastParts=[]
+ lastRoot=id;renderRecent()
+ return id
+}
+async function forgetDir(key){
+ for(const [scope,w] of watches)if(w.rootId===key)watches.delete(scope)
+ generation++;showSources();queueScan()
+ for(const snapshot of [...past,...future])for(const [scope,w] of snapshot.watches)if(w.rootId===key)snapshot.watches.delete(scope)
+ if(!pending)update()
+ browserCache.delete(key);recentList=recentList.filter(r=>r.id!==key)
+ if(lastRoot===key){lastRoot='';lastParts=[]}
+ renderRecent()
+}
+async function getWrite(root){
+ let state=await checkGrant(root)
+ if(state!=='granted'&&state!=='unavailable')state=await root.requestPermission(canEdit)
+ if(state!=='granted')throw new DOMException('需要该文件夹的编辑权限。','NotAllowedError')
+ return root
+}
+async function chooseRoot(start){
+ const opts={mode:'readwrite',id:'yiming-edit'}
+ if(start)opts.startIn=start
+ const h=await window.showDirectoryPicker(opts)
+ if(skipEntry(h.name,'directory'))throw Error('请改选普通子文件夹')
+ return getWrite(h)
+}
+async function addFolder(root,parts=[]){
+ if(skipPath(root,parts,'directory'))return feedback('请改选普通文件夹')
+ const id=await remember(root)
+ block('正在读取 '+(parts.at(-1)||root.name)+'…')
+ const d=await scanDirectory(root,parts,true)
+ watchFolder(d,id)
+ lastParts=[...parts]
+ if(d.files.length)await acceptRows(d.files)
+ else{clearStack();refreshFiles()}
+ block('')
+}
+async function importDir(){
+ if(!accessOK())return inputPicker(true)
+ if(importing||committing)return
+ importing=true
+ try{await addFolder(await chooseRoot())}
+ catch(e){showPickError(e)}
+ finally{importing=false}
+}
+async function openStored(key){
+ if(importing||committing)return
+ const root=browserCache.get(key)
+ if(!root)return
+ importing=true
+ try{await getWrite(root);await addFolder(root)}
+ catch(e){showPickError(e)}
+ finally{importing=false}
+}
+// Choose files directly in the native file dialog, never substitute a directory picker.
+const filePickerReady=()=>accessOK()&&typeof window.showOpenFilePicker==='function'
+function inputPicker(dir){
+ const el=$(dir?'portableDir':'portableFiles')
+ el.value='';el.click()
+}
+function pickSome(){
+ if(importing||committing||busy)return
+ if(!filePickerReady())return inputPicker(false)
+ return pickNativeFiles()
+}
+async function pickNativeFiles(){
+ importing=true
+ try{
+  const picked=await window.showOpenFilePicker({multiple:true,id:'yiming-files'})
+  await importHandles(picked)
+ }catch(e){showPickError(e)}
+ finally{importing=false;block('')}
+}
+function unboundFile(file,handle=null,suggested=null,dir=''){
+ const id=uid(),scope=handle?'unlinked:'+id:'preview:'+dir
+ return {file,handle,dir:dir||(handle?'待授权':'仅预览'),size:file.size,time:file.lastModified,name:file.name,folder:dir.split('/').pop()||'',id,scope,key:nodeKey(scope,file.name),unbound:true,writable:false,suggested}
+}
+async function portableFiles(files){
+ if(committing||importing||busy)return
+ const rows=[]
+ let skipped=0
+ for(const f of files){
+  const parts=(f.webkitRelativePath||f.name).split('/')
+  if(parts.length>2||skipPath(null,parts)){skipped++;continue}
+  rows.push(unboundFile(f,null,null,parts.slice(0,-1).join('/')))
+ }
+ if(rows.length)addItems(rows)
+ reportSkipped(skipped,!!rows.length)
+}
+for(const k of ['portableDir','portableFiles'])$(k).onchange=e=>{const files=[...e.target.files];e.target.value='';return portableFiles(files)}
+
+async function below(root,handle){
+ try{
+  if(handle.kind==='directory'&&await root.isSameEntry(handle))return []
+  if(typeof root.resolve==='function'){
+   const parts=await root.resolve(handle)
+   if(parts)return parts
+  }
+ }catch{}
+ if(handle.kind==='file'){
+  try{
+   const same=await root.getFileHandle(handle.name)
+   if(await same.isSameEntry(handle))return [handle.name]
+  }catch{}
+ }
+ return null
+}
+async function bindOne(root,handle,file,path){
+ if(!path||!path.length||skipPath(root,path))return null
+ let parent=root
+ const parts=path.slice(0,-1)
+ for(const p of parts)parent=await parent.getDirectoryHandle(p)
+ const actual=await parent.getFileHandle(path[path.length-1])
+ if(!(await actual.isSameEntry(handle)))return null
+ const fresh=await actual.getFile()
+ if(!sameStat(file,fresh)||file.name!==fresh.name)throw Error('文件已变化，请重新选择。')
+ return fileNode(fresh,[root.name,...parts].join('/'),root,parent,actual,true,await scopeOf(parent))
+}
+async function chooseFileNode(handle,candidates){
+ const file=await handle.getFile()
+ let suggested=null
+ for(const c of candidates){
+  if(c.state==='denied'||c.state==='unavailable')continue
+  let path=await below(c.h,handle)
+  if(!path)continue
+  if(skipPath(c.h,path))return null
+  if(c.state!=='granted'){suggested=suggested||c.h;continue}
+  try{
+   const node=await bindOne(c.h,handle,file,path)
+   if(node)return node
+  }catch{}
+ }
+ return unboundFile(file,handle,suggested)
+}
+// Merge only after confirming file identity. A name alone is never sufficient.
+async function acceptRows(raw){
+ const pendingRows=items.filter(f=>f.unbound&&f.handle)
+ const loose=raw.some(x=>x.unbound&&x.handle)
+ if(!pendingRows.length&&!loose){addItems(raw);return}
+ const byName=new Map()
+ function index(f){
+  if(!f.handle)return
+  const key=canonical(f.name)
+  if(!byName.has(key))byName.set(key,[])
+  byName.get(key).push(f)
+ }
+ for(const f of loose?items:pendingRows)index(f)
+ const add=[]
+ for(const x of raw){
+  let same=null
+  for(const f of byName.get(canonical(x.name))||[]){
+   if(!x.handle||!x.unbound&&!f.unbound)continue
+   try{if(await f.handle.isSameEntry(x.handle)){same=f;break}}catch{}
+  }
+  if(!same){add.push(x);if(x.unbound)index(x);continue}
+  ignored.delete(x.key)
+  if(!x.unbound){
+   const oldId=same.id
+   const stale=same.time!==x.time||same.size!==x.size
+   Object.assign(same,x,{id:oldId,unbound:false,suggested:null})
+   if(stale)delete same.finished
+  }else if(x.suggested&&same.unbound)same.suggested=x.suggested
+  same.sel=true
+ }
+ if(add.length)addItems(add)
+ else if(raw.length){clearStack();refreshFiles()}
+}
+async function importHandles(sources){
+ if(!sources.length)return
+ await readyDirectoryList
+ const candidates=await Promise.all(recentList.map(async r=>({h:r.h,state:await checkGrant(r.h)})))
+ const out=[],used=new Set(),folders=[];let skipped=0
+ if(sources.length>16)block('正在读取所选文件…')
+ // Folders first so a file dragged with its parent can use the same permission.
+ for(const h of sources.filter(h=>h?.kind==='directory')){
+  if(skipEntry(h.name,h.kind)){skipped++;continue}
+  let root=null,path=[]
+  for(const c of candidates){
+   if(c.state!=='granted')continue
+   const found=await below(c.h,h)
+   if(found){root=c.h;path=found;break}
+  }
+  if(!root){
+   try{root=await getWrite(h)}
+   catch{skipped++;continue}
+   candidates.unshift({h:root,state:'granted'})
+  }
+  if(skipPath(root,path,'directory')){skipped++;continue}
+  block('正在读取 '+h.name+'…')
+  try{
+   const d=await scanDirectory(root,path,true)
+   folders.push(d)
+   for(let f of d.files)out.push(f)
+   skipped+=d.skipped;used.add(root)
+  }catch{skipped++}
+ }
+ const handles=sources.filter(h=>!h||h.kind!=='directory')
+ for(let i=0;i<handles.length;i+=16){
+  const group=await Promise.all(handles.slice(i,i+16).map(async h=>{
+   if(!h||skipEntry(h.name,h.kind))return null
+   try{return await chooseFileNode(h,candidates)}catch{return null}
+  }))
+  for(const node of group){
+   if(!node){skipped++;continue}
+   out.push(node)
+   if(node.rootHandle)used.add(node.rootHandle)
+  }
+ }
+ for(const h of used){
+  const id=await remember(h)
+  for(const d of folders)if(d.root===h)watchFolder(d,id)
+ }
+ if(out.length)await acceptRows(out)
+ else if(folders.length){clearStack();refreshFiles();return}
+ if(!out.length&&sources.some(h=>h?.kind==='directory'&&!skipEntry(h.name,h.kind))&&skipped){
+  feedback('未能读取此位置，请选择普通文件夹')
+ }else if(skipped)reportSkipped(skipped,!!out.length)
+ else if(!out.length)feedback('没有可添加的文件')
+}
+async function addDropped(sources){
+ if(importing||committing||busy)return
+ importing=true
+ try{await importHandles(sources)}
+ catch(e){showPickError(e)}
+ finally{importing=false;block('')}
+}
+function setAccessBanner(){
+ const unlinked=items.filter(f=>f.unbound)
+ const row=$('accessNote'),btn=$('linkParent')
+ row.hidden=!unlinked.length
+ if(row.hidden)return
+ $('zipOnly').hidden=unlinked.some(f=>f.handle)&&accessOK()||!unlinked.some(f=>f.sel&&f.r?.changed)
+ $('zipOnly').disabled=!zipReady()
+ const editable=accessOK()&&unlinked.some(f=>f.handle)
+ btn.hidden=!editable
+ if(editable){
+  const target=unlinked.find(f=>f.handle&&f.sel&&f.r?.changed)||unlinked.find(f=>f.handle)
+  const label=target.suggested?'允许编辑「'+target.suggested.name+'」':'选择所在文件夹'
+  btn.textContent=label
+  $('accessText').textContent=unlinked.length+' 项需要所在文件夹权限'
+ }else $('accessText').textContent='此处只能预览或导出，原处改名请用电脑 Chrome 或 Edge 添加文件夹'
+}
+async function linkParent(preferred=null){
+ if(importing||committing||busy||!accessOK())return
+ const loose=items.filter(f=>f.unbound&&f.handle)
+ if(!loose.length)return
+ const target=preferred||loose.find(f=>f.sel&&f.r?.changed)||loose[0]
+ importing=true
+ try{
+  const dir=target.suggested?await getWrite(target.suggested):await chooseRoot(target.handle)
+  if(skipEntry(dir.name,'directory'))return feedback('请选择存放文件的普通文件夹。')
+  block('正在核对所选文件…')
+  const linked=[];let changed=0
+  for(const f of loose){
+   try{
+    const path=await below(dir,f.handle)
+    if(!path)continue
+    const next=await bindOne(dir,f.handle,f.file,path)
+    if(next&&!items.some(x=>x!==f&&x.key===next.key)&&!linked.some(x=>x[1].key===next.key))linked.push([f,next])
+   }catch{changed++}
+  }
+  if(!linked.length)return feedback(changed?'文件已更改或无法读取，请重新挑选。':'未找到所选文件，请重选所在文件夹')
+  await remember(dir)
+  for(const [f,next] of linked)Object.assign(f,next,{id:f.id,unbound:false,suggested:null})
+  clearStack();refreshFiles()
+
+ }catch(e){
+  if(target.suggested)for(const f of loose)if(f.suggested===target.suggested)f.suggested=null
+  setAccessBanner();showPickError(e)
+ }finally{block('');importing=false}
+}
+$('linkParent').onclick=()=>linkParent()
+
+const rootNames=()=>Object.fromEntries([...browserCache].map(([id,h])=>[id,h.name]))
+async function fileAccess(op,p={}){
+ if(op==='roots'){await readyDirectoryList;return rootNames()}
+ if(op==='grant'){
+  const h=await chooseRoot()
+  let current=await remember(h)
+  return {roots:rootNames(),current}
+ }
+ if(op==='revoke'){await forgetDir(p.root);return {roots:rootNames()}}
+ let d=browserCache.get(p.root)
+ if(!d)throw Error('请选择文件夹。')
+ await getWrite(d)
+ if(lastRoot!==p.root||recentList[0]?.id!==p.root)await remember(d)
+ return scanDirectory(d,p.parts,true)
+}
+function isDrag(e){return !busy&&!committing&&!importing&&!$('dialog').open&&[...e.dataTransfer.types].includes('Files')}
+let dragTimeout
+document.ondragover=e=>{e.preventDefault();if(!isDrag(e))return;$('dropMask').hidden=false;clearTimeout(dragTimeout);dragTimeout=setTimeout(()=>$('dropMask').hidden=true,220)}
+document.ondrop=async e=>{
+ e.preventDefault();$('dropMask').hidden=true;if(!isDrag(e))return
+ const entries=[...e.dataTransfer.items].filter(i=>i.kind==='file')
+ if(!filePickerReady()||!entries.length||!entries.every(i=>typeof i.getAsFileSystemHandle==='function')){
+  const all=[...e.dataTransfer.files]
+  if(all.length)return portableFiles(all)
+  return feedback('请点「挑选文件」或「添加文件夹」。')
+ }
+ const sources=await Promise.all(entries.map(i=>i.getAsFileSystemHandle().catch(()=>null)))
+ await addDropped(sources)
+}
+$('add').onclick=$('startFiles').onclick=pickSome
+$('folder').onclick=$('startDir').onclick=importDir
+
+function proToggle(value=$('pro').hidden){
+ $('pro').hidden=!value;document.querySelector('main').classList.toggle('advanced',value)
+ $('proOpen').setAttribute('aria-expanded',String(value));$('proOpen').classList.toggle('chosen',value)
+ requestAnimationFrame(()=>paint(true))
+}
+$('proOpen').onclick=()=>proToggle()
+$('proClose').onclick=()=>proToggle(false)
+let latestResult=''
+function easyActions(){
+ $('apply').title=(/Mac/.test(navigator.platform)?'⌘':'Ctrl')+' + Enter'
+ $('rows').addEventListener('dblclick',e=>{if(e.target.matches('input.name'))e.target.select()})
+ document.addEventListener('keydown',e=>{
+  if(e.isComposing||busy||committing||importing||$('dialog').open||e.repeat)return
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('apply').disabled&&$('pop').hidden){
+   e.preventDefault();confirmChanges()
+  }
+ })
+}
+
+// One watch per explicitly imported directory. A remembered permission alone
+// never subscribes the user to any files or subdirectories.
+let watches=new Map(),ignored=new Set(),generation=0,scanJob=null,nextScan=0
+function watchFolder(d,rootId){
+ if(!d.scope)return
+ const {scope,root,parts,dir}=d
+ watches.set(scope,{scope,root,rootId,parts:[...parts],dir})
+ for(const f of d.files)ignored.delete(f.key)
+}
+function showSources(){
+ const list=[...watches.values()],b=$('openFolder')
+ b.hidden=!list.length
+ if(list.length){
+  $('folderName').textContent=list.length===1?list[0].dir.split('/').at(-1):list.length+' 个文件夹'
+  b.title=list.length===1?list[0].dir:'选择要打开的文件夹'
+  b.setAttribute('aria-label','打开文件夹 '+$('folderName').textContent)
+ }
+ $('refreshList').disabled=!list.length&&!items.some(f=>f.handle)
+}
+$('openFolder').onclick=()=>{
+ const list=[...watches.values()]
+ const open=w=>explorer(w.rootId,true,w.parts)
+ if(list.length===1)return open(list[0])
+ menu($('openFolder'),list.map(w=>['folder',w.dir,()=>open(w)]))
+}
+$('openEmpty').onclick=()=>$('openFolder').click()
+$('clearList').onclick=()=>removeFiles(items)
+$('refreshList').onclick=()=>syncList(true)
+
+function syncBlocked(){
+ return busy||importing||committing||pending||$('dialog').open||!$('pop').hidden
+}
+function queueScan(delay=4000){
+ clearTimeout(nextScan)
+ if(document.hidden||(!watches.size&&!items.some(f=>f.handle)))return
+ nextScan=setTimeout(()=>syncList(false),delay)
+}
+document.addEventListener('visibilitychange',()=>queueScan(100))
+window.addEventListener('focus',()=>queueScan(120))
+window.addEventListener('pageshow',()=>queueScan(120))
+
+async function syncList(manual=false){
+ if(scanJob){
+  if(!manual||scanJob.manual)return scanJob.done
+  await scanJob.done
+ }
+ if(syncBlocked()||(!manual&&document.hidden)){queueScan();return}
+ if(!watches.size&&!items.some(f=>f.handle))return
+ const job=scanJob={manual},start=performance.now()
+ clearTimeout(nextScan)
+ if(manual){
+  clearFeedback()
+  $('refreshList').classList.add('turning')
+  $('refreshList').setAttribute('aria-busy','true')
+ }
+ job.done=readChanges(generation,manual).catch(()=>{if(manual)feedback('刷新失败，请重新选择文件夹')}).finally(()=>{
+  if(manual){
+   $('refreshList').removeAttribute('aria-busy')
+   setTimeout(()=>$('refreshList').classList.remove('turning'),420)
+  }
+  scanJob=null
+  queueScan(Math.max(4000,Math.min(30000,3*(performance.now()-start))))
+ })
+ return job.done
+}
+async function readChanges(token,manual){
+ const grants=new Map(),updates=new Map(),covered=new Set(),unreadable=new Set(),singleMissing=new Set()
+ const abort=()=>token!==generation||syncBlocked()||(!manual&&document.hidden)
+ let missed=false
+ for(const w of watches.values()){
+  if(abort())return
+  try{
+   if(!grants.has(w.rootId)){
+    const permission=manual?getWrite(w.root).then(()=>'granted'):checkGrant(w.root)
+    grants.set(w.rootId,await permission.catch(()=>'denied'))
+   }
+   if(grants.get(w.rootId)!=='granted'){missed=true;continue}
+   const d=await scanDirectory(w.root,w.parts,true,abort)
+   if(abort())return
+   if(d.scope!==w.scope){missed=true;continue}
+   covered.add(w.scope)
+   for(const k of d.unreadable)unreadable.add(k)
+   if(d.unreadable.size)missed=true
+   for(const f of d.files)if(!ignored.has(f.key))updates.set(f.key,f)
+  }catch{missed=true}
+ }
+ // A file chosen by itself is refreshed by handle, never by listing its siblings.
+ const individual=items.filter(f=>f.handle&&!watches.has(f.scope))
+ const singles=individual
+ for(let i=0;i<singles.length;i+=16){
+  if(abort())return
+  await Promise.all(singles.slice(i,i+16).map(async f=>{
+   try{
+    const file=await f.handle.getFile()
+    if(file.name===f.name)updates.set(f.key,{...f,file,time:file.lastModified,size:file.size})
+    else singleMissing.add(f.key)
+   }catch(e){if(e.name==='NotFoundError')singleMissing.add(f.key);else missed=true}
+  }))
+ }
+ if(abort())return
+ const missing=f=>singleMissing.has(f.key)||(covered.has(f.scope)&&!updates.has(f.key)&&!unreadable.has(f.key))
+ const focused=document.activeElement?.closest('.file')
+ if(focused&&items.some(f=>f.id===focused.dataset.id&&missing(f)))return
+ const changed=new Map(),lost=new Set(),newRows=[]
+ const known=new Set(items.map(f=>f.key))
+ const edited=items.some(f=>f.manual!=null||f.stage!=null||f.r?.changed)||rules.some(r=>!r.off&&!inert(r))
+ const selectNew=!edited&&items.every(f=>f.sel)
+ for(const f of items){
+  if(missing(f)){
+   if(f.r?.changed||f.manual!=null||f.stage!=null){
+    if(!f.stale)changed.set(f.key,{stale:true})
+   }else lost.add(f.key)
+   continue
+  }
+  const x=updates.get(f.key)
+  if(!x)continue
+  if(f.time!==x.time||f.size!==x.size||f.handle?.stamp!==x.handle?.stamp){
+   // A pending rename must never silently target a replacement file.
+   if(f.r?.changed||f.manual!=null||f.stage!=null){
+    if(!f.stale)changed.set(f.key,{stale:true})
+   }else changed.set(f.key,{file:x.file,handle:x.handle,time:x.time,size:x.size,stale:false,finished:null})
+  }else if(f.stale)changed.set(f.key,{stale:false})
+ }
+ for(const [key,x] of updates){
+  if(known.has(key))continue
+  newRows.push({...x,...splitName(x.name),sel:selectNew,order:++serial})
+ }
+ if(lost.size||changed.size||newRows.length){
+  // Rebase local undo history too, so Undo does not undo an external disk change.
+  function merge(rows,sources,excluded,mode,live){
+   const next=rows.filter(f=>!lost.has(f.key))
+   for(const f of next)if(changed.has(f.key))Object.assign(f,changed.get(f.key))
+   for(const x of newRows)if(sources.has(x.scope)&&!excluded.has(x.key))next.push(live?x:{...x,sel:false})
+   if(newRows.length||changed.size&&['time','oldest','size'].includes(mode))next.sort(cmps[mode])
+   return next
+  }
+  for(const s of [...past,...future])s.items=merge(s.items,s.watches,s.ignored,s.sortMode,false)
+  items=merge(items,watches,ignored,sortMode,true)
+  latestResult=''
+  refreshFiles(true)
+ }
+ if(missed&&manual)feedback('部分文件无法读取，请检查文件夹权限')
+}
+
+function actionBar(errors){
+ setAccessBanner()
+ const selected=items.filter(f=>f.sel)
+ const changes=selected.filter(f=>f.r.changed)
+ const amount=changes.length
+ const valid=components(changes).filter(g=>!blockedGroup(g)).flat()
+ const retry=valid.length&&valid.every(f=>f.failure)
+ $('reuse').hidden=!sets.lastRule||!items.length||rules.some(r=>!r.off&&!inert(r))||!!changes.length
+ const apply=$('apply')
+ const mayLink=changes.length&&changes.every(f=>f.unbound&&f.handle&&!f.r.error&&!f.stale)&&accessOK()
+ apply.disabled=!!(committing||pending||errMsg||(!valid.length&&!mayLink))
+ apply.innerHTML=mayLink?ico('folder')+'授权并改名（'+amount+'）':ico('check')+(retry?'重试未完成':'确定修改')+(valid.length?'（'+valid.length+'）':'')
+ $('history').hidden=!lastBatch
+ $('history').disabled=committing||pending
+ $('history').innerHTML=ico('undo')+'撤销上次改名'
+ $('proActive').textContent=rules.filter(r=>!r.off&&!inert(r)).length||''
+ $('selCount').textContent='已选 '+selected.length+' / '+items.length
+ const filteredCount=shown.length!==items.length
+ const warnings=[]
+ if(amount>valid.length&&valid.length)warnings.push((amount-valid.length)+' 项暂不执行')
+ if(changes.some(f=>f.stale))warnings.push('原文件有变化，请重新选取')
+ if(amount&&!errMsg){
+  if(filteredCount){
+   const visible=new Set(shown)
+   const hidden=changes.filter(f=>!visible.has(f)).length
+   if(hidden)warnings.push('含隐藏的 '+hidden+' 项')
+  }
+  if(changes.some(f=>f.ext.toLowerCase()!==f.r.e.toLowerCase()))warnings.push('含扩展名变更')
+  if(changes.some(f=>f.r.full.startsWith('.')&&!f.name.startsWith('.')))warnings.push('含隐藏文件')
+ }
+ const success=!amount&&!errMsg&&!errors.length&&latestResult
+ const msg=warnings.join(' · ')||success||(changes.some(x=>x.failure)&&latestResult||'')
+ const outcome=$('outcome')
+ outcome.hidden=!msg
+ $('changeCount').textContent=msg
+ outcome.classList.toggle('canwrite',!!success)
+ outcome.classList.toggle('caution',!!warnings.length)
+ const changedOnly=$('filter').value==='changes'
+ $('pendingOnly').hidden=!changedOnly&&(!amount||amount===items.length)
+ $('pendingOnly').textContent=changedOnly?'显示全部':'只看改动'
+ $('pendingOnly').classList.toggle('chosen',changedOnly)
+ $('pendingOnly').setAttribute('aria-pressed',String(changedOnly))
+ const activeFilter=!!($('filter').value||$('extFilter').value)
+ $('filtersBtn').classList.toggle('chosen',activeFilter||!$('filters').hidden)
+ $('filtersBtn').setAttribute('aria-expanded',String(!$('filters').hidden))
+ $('filtersBtn').setAttribute('aria-label',activeFilter?'筛选已开启':'筛选')
+ $('undoEmpty').hidden=!!items.length||!past.length||!(past.at(-1)?.items.length||past.at(-1)?.watches.size)
+}
+function statusFor(f,r){
+ if(f.stale)return ['waiting','已变动','原件已移动或更新，请重新选取']
+ if(r.error)return ['bad',r.error.includes('重名')?'重名':'名称无效',r.error]
+ if(!f.sel&&f.finished)return ['done',f.finished,f.was+' → '+f.name]
+ if(!f.sel)return ['muted','未选择','']
+ if(f.unbound)return ['linked',f.handle?'待授权':'仅预览','']
+ if(f.failure&&r.changed)return ['bad','未完成',f.failure]
+ if(r.changed)return ['waiting','待确认','']
+ if(f.finished)return ['done',f.finished,f.was+' → '+f.name]
+ return ['muted','—','']
+}
+
+function markCompleted(changed,undoing){
+ const byId=new Map(changed.map(f=>[f.id,f]))
+ const byPath=new Map(changed.filter(x=>x.scope).map(x=>[nodeKey(x.scope,x.oldName),x]))
+ let oldTop=$('list').scrollTop,anchor=shown[Math.floor(oldTop/rowH)]?.id
+ items=items.map(f=>{
+  const next=byId.get(f.id)||byPath.get(f.key)
+  if(!next){
+   if(!f.sel||f.failure||undoing)return f
+   return {...f,stage:null,stageExt:null,manual:null}
+  }
+  if(next.scope)ignored.delete(nodeKey(next.scope,next.name))
+  return {...f,stale:false,failure:null,name:next.name,...splitName(next.name),time:next.time,file:next.file,handle:next.handle,sel:undoing?true:f.sel,order:f.order,manual:null,stage:null,stageExt:null,was:f.name,finished:undoing?'已撤销':'已改名',key:next.scope?nodeKey(next.scope,next.name):f.key}
+ })
+ rules=[blank('replace')];unique=false;clearStack();filtersClear();renderRules();refreshFiles()
+ if(pending){
+  for(const f of items)f.r={s:f.manual??f.stage??f.base,e:f.stageExt??f.ext,full:f.name,changed:false,error:''}
+  shown=items.slice();paint()
+ }
+ const anchorIndex=items.findIndex(f=>f.id===anchor)
+ if(anchorIndex!==-1){$('list').scrollTop=anchorIndex*rowH+oldTop%rowH;paint()}
+ if(innerWidth<961)proToggle(false)
+}
+// Old names and destinations in a chain or swap share a single failure boundary.
+function components(rows,undoing=false){
+ const names=new Map(),parents=rows.map((_,i)=>i),groups=new Map()
+ function root(i){while(i!==parents[i]){parents[i]=parents[parents[i]];i=parents[i]}return i}
+ rows.forEach((f,i)=>{
+  for(const n of [f.name,undoing?f.to:f.r.full]){
+   const key=nodeKey(f.scope||f.dir,canonical(n))
+   if(names.has(key))parents[root(i)]=root(names.get(key))
+   else names.set(key,i)
+  }
+ })
+ rows.forEach((f,i)=>{const k=root(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(f)})
+ return [...groups.values()]
+}
+function blockedGroup(g){return g.some(f=>f.r.error||f.unbound||f.stale)}
+let stopRequested=false
+$('stopNext').onclick=()=>{stopRequested=true;$('stopNext').textContent='正在完成当前组…';$('stopNext').disabled=true}
+async function commitNames(changes,undoing=false){
+ if(committing||!changes.length||pending||importing)return
+ const groups=components(changes,undoing)
+ const failures=new Map(),success=[],grants=new Map(),index=new Map()
+ const batchRule=!undoing&&rules.some(r=>!r.off&&!inert(r))?{rules:clone(rules),unique}:null
+ const retrying=!undoing&&lastBatch?.retry&&changes.some(f=>f.failure)
+ const byId=new Map(items.map(f=>[f.id,f]))
+ let quit=null,processed=0
+ generation++;committing=true;stopRequested=false
+ const stop=$('stopNext')
+ stop.hidden=groups.length<2;stop.disabled=false;stop.textContent='停止后续'
+ $('apply').disabled=true
+ $('apply').textContent=undoing?'正在撤销…':'正在改名…'
+ const progress=()=>block('已处理 '+processed+' / '+changes.length+' 项')
+ const timer=setTimeout(progress,240)
+ document.querySelector('main').inert=true;document.querySelector('header').inert=true
+ function mark(chunk,reason){for(const f of chunk.flat()){failures.set(f.id,reason);processed++}}
+ function refreshRefs(rows){
+  for(const x of rows||[]){
+   for(const f of [byId.get(x.id),changes.find(y=>y.id===x.id)]){
+    if(f&&x.name===f.name)Object.assign(f,{file:x.file,handle:x.handle,time:x.time})
+   }
+  }
+ }
+ async function write(chunk){
+  if(!chunk.length)return
+  if(quit||stopRequested){mark(chunk,'未执行');return}
+  const plan=chunk.flat().map(f=>({...f,writable:true,oldName:f.name,to:undoing?f.to:f.r.full}))
+  try{
+   const result=await transactDisk(plan,(i,total,name,p)=>{
+    if(busy&&p)block('正在核对 '+name+' · '+Math.round(p*100)+'%')
+   },index)
+   success.push(...result.files);processed+=plan.length
+   if(busy)progress()
+  }catch(e){
+   refreshRefs(e.current)
+   if(e.uncertain)quit=e
+   if(quit||chunk.length===1){mark(chunk,e.message||'改名未完成');return}
+   const half=Math.floor(chunk.length/2)
+   await write(chunk.slice(0,half));await write(chunk.slice(half))
+  }
+ }
+ async function run(){
+  let chunk=[]
+  for(const g of groups){
+   if(quit||stopRequested){mark([g],'未执行');continue}
+   if(!undoing&&blockedGroup(g)){
+    mark([g],g.find(x=>x.r.error)?.r.error||'请检查原文件及权限');continue
+   }
+   const dir=g[0].rootHandle
+   if(!grants.has(dir)){
+    try{if(!dir)throw Error('请重新选择文件夹');await getWrite(dir);grants.set(dir,'')}
+    catch(e){grants.set(dir,'未取得文件夹写入权限')}
+   }
+   if(grants.get(dir)){mark([g],grants.get(dir));continue}
+   // Separate web operations avoid repeating a potentially large verified copy.
+   if(chunk.length){
+    await write(chunk);chunk=[]
+   }
+   chunk.push(g)
+  }
+  await write(chunk)
+ }
+ try{
+  if(navigator.locks?.request)await navigator.locks.request('yi-ming-commit',{mode:'exclusive'},run)
+  else await run()
+ }catch(e){quit=e}
+ clearTimeout(timer);stop.hidden=true
+ try{
+  const done=new Set(success.map(f=>f.id))
+  if(undoing){
+   const rest=changes.filter(f=>!done.has(f.id))
+   lastBatch=rest.length?{files:rest}:null
+  }else{
+   if(success.length){
+    const prior=retrying?lastBatch.files.filter(f=>!done.has(f.id)):[]
+    lastBatch={files:prior.concat(success.map(f=>({...f,key:nodeKey(f.scope,f.name),to:f.oldName}))),retry:failures.size>0}
+    if(batchRule){sets.lastRule=batchRule}
+   }
+   for(const f of changes)if(!done.has(f.id)){
+    f.failure=failures.get(f.id)||'请核对原文件'
+    if(quit)f.stale=true
+    if(success.length){f.stage=f.r.s;f.stageExt=f.r.e;f.manual=null}
+   }
+  }
+  latestResult=(undoing?'已恢复 ':'已改名 ')+success.length+' 项'+(failures.size?' · '+failures.size+' 项未完成':'')
+  if(success.length){
+   if(failures.size&&!undoing)for(const f of items)if(done.has(f.id))f.sel=false
+   markCompleted(success,undoing)
+  }
+  else calc()
+  if(quit)fail(quit)
+  else if(undoing&&failures.size)feedback('未恢复 '+failures.size+' 项 · '+[...failures.values()][0])
+  else if(failures.size&&!success.length)feedback([...failures.values()][0])
+ }finally{
+  committing=false;block('');if(!pending)update()
+ }
+}
+async function confirmChanges(){
+ if(pending||errMsg||committing||importing)return
+ const write=items.filter(f=>f.sel&&f.r.changed)
+ if(write.length&&components(write).some(g=>!blockedGroup(g)))return commitNames(write)
+ if(!write.length||!accessOK()||!write.every(f=>f.unbound&&f.handle&&!f.r.error&&!f.stale))return
+ const intent=new Map(write.map(f=>[f.id,f.r.full]))
+ await linkParent(write[0])
+ if(write.every(f=>f.unbound))return
+ const revision=rev
+ while(pending&&revision===rev)await sleep(30)
+ if(pending||revision!==rev||committing||importing||errMsg)return
+ const now=items.filter(f=>f.sel&&f.r.changed)
+ if(now.length!==intent.size||now.some(f=>intent.get(f.id)!==f.r.full||f.stale||f.unbound||f.r.error)){
+  feedback('授权范围或预览有变化，请核对后确认');return
+ }
+ return commitNames(now)
+}
+
+$('apply').onclick=confirmChanges
+$('pendingOnly').onclick=()=>{
+ const current=$('filter').value==='changes'
+ $('filter').value=current?'':'changes'
+ $('list').scrollTop=0
+ if(!pending)update()
+}
+$('history').onclick=()=>{
+ if(!lastBatch||committing||pending||importing)return
+ const r=lastBatch
+ const conflict=items.some(f=>!f.failure&&(f.r?.changed||f.manual!=null||f.stage!=null))||rules.some(x=>!x.off&&!inert(x))
+ const currentIds=new Set(items.map(f=>f.id))
+ if(!conflict&&r.files.every(f=>currentIds.has(f.id)))return commitNames(r.files,true)
+ ask('撤销上次改名？','<p>将 '+r.files.length+' 个文件恢复为改名前的名称。'+(conflict?'会重置当前批量规则，请先核对。':'')+'</p>'+planHTML(r.files.map(x=>({...x,r:{full:x.to}}))),()=>commitNames(r.files,true),'撤销改名')
+}
+window.addEventListener('beforeunload',e=>{if(committing){e.preventDefault();e.returnValue=''}})
+
+document.addEventListener('pointerdown',e=>{if(innerWidth<=960&&!$('pro').hidden&&!e.target.closest('#pro,#proOpen,#pop,dialog')&&!$('dialog').open){proToggle(false);e.preventDefault();e.stopPropagation()}},true)
+const readyDirectoryList=Promise.resolve()
+easyActions();renderRules();refreshFiles()
+window.addEventListener('pageshow',e=>{
+ if(e.persisted){
+  document.body.hidden=true
+  location.reload()
+ }
+})
+</script></body></html>
