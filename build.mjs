@@ -295,3 +295,9 @@ fs.writeFileSync(
 // Only the self-contained editor belongs on the public site.
 fs.mkdirSync(out + '/suiji', { recursive: true });
 fs.copyFileSync('suiji/index.html', out + '/suiji/index.html');
+
+// 映译下载页和 Chrome 安装包。
+fs.mkdirSync(out + '/yingyi', { recursive: true });
+for (const file of ['index.html', 'YingYi.zip']) {
+  fs.copyFileSync('yingyi/' + file, out + '/yingyi/' + file);
+}
