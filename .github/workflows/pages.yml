@@ -11,7 +11,7 @@ concurrency:
   group: pages
   cancel-in-progress: true
 env:
-  NOTABILITY_REF: 579fa95fcf31f518ea045f6e39bcec2a4a9ccf87
+  NOTABILITY_REF: 9ae8545d3b73e06d81d4635b419746fcd8d2da3b
   JINGYE_REF: 270ba918244adbe574d36b905e4b029cdc51350f
   ZHITU_REF: 959923793ce70e6766b73bf6b0e14e166f8246a2
 jobs:
@@ -50,7 +50,7 @@ jobs:
           (cd "$package_dir" && node build.mjs)
           mkdir dist/jingye
           cp "$package_dir/dist/index.html" dist/jingye/index.html
-      - name: Build the GitHub-only PDF editor at /notability/
+      - name: Build the local PDF editor at /notability/
         run: |
           set -euo pipefail
           package_dir="$(mktemp -d)"
@@ -144,7 +144,7 @@ jobs:
             sleep 6
           done
           cmp "$RUNNER_TEMP/notability" dist/index.html
-      - name: Test the published editor without signing in
+      - name: Check local PDF saves and reopening without network access
         run: |
           npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
           node web/check.cjs
