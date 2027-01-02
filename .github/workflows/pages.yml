@@ -11,6 +11,7 @@ concurrency:
   group: pages
   cancel-in-progress: true
 env:
+  JINGYE_REF: 270ba918244adbe574d36b905e4b029cdc51350f
   ZHITU_REF: 96af6dd35bbc19f4a577ebb9e474a1df9766e4e6
 jobs:
   deploy:
@@ -40,6 +41,14 @@ jobs:
           ca2fa0a0c5f14885366c7c8e795ffe18e0970eb01de0715f3662d90d7d7e5299  editor.ca2fa0a0c5f1.js
           7a0272e991f93a3660ca09801ab8db0b884b1327f02e4123b6c741965ae574e6  storage.7a0272e991f9.js
           CHECKSUMS
+      - name: Publish the verified Jingye PDF tool at /jingye/
+        run: |
+          set -euo pipefail
+          package_dir="$(mktemp -d)"
+          git archive "$JINGYE_REF" app.html build.mjs | tar -x -C "$package_dir"
+          (cd "$package_dir" && node build.mjs)
+          mkdir dist/jingye
+          cp "$package_dir/dist/index.html" dist/jingye/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -78,3 +87,27 @@ jobs:
       - run: npm install --prefix web/.browser --no-audit --no-fund --ignore-scripts playwright-core@1.55.0
       - name: Open the public app in a clean browser and test editing and persistence
         run: node web/check.cjs
+  check-jingye:
+    needs: deploy
+    if: contains(github.event.head_commit.message, '[jingye-web]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.JINGYE_REF }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Match both live URLs against the verified page
+        run: |
+          node build.mjs
+          node check-public.mjs
+      - name: Exercise the published app in a signed-out Chrome session
+        run: |
+          command -v pdfinfo || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+          npm install --no-save --no-audit --ignore-scripts --no-fund playwright-core@1.56.1
+          CHECK_PUBLIC=1 node check-browser.mjs
