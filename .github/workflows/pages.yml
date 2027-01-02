@@ -11,6 +11,7 @@ concurrency:
   group: pages
   cancel-in-progress: true
 env:
+  NOTABILITY_REF: 579fa95fcf31f518ea045f6e39bcec2a4a9ccf87
   JINGYE_REF: 270ba918244adbe574d36b905e4b029cdc51350f
   ZHITU_REF: 959923793ce70e6766b73bf6b0e14e166f8246a2
 jobs:
@@ -49,6 +50,14 @@ jobs:
           (cd "$package_dir" && node build.mjs)
           mkdir dist/jingye
           cp "$package_dir/dist/index.html" dist/jingye/index.html
+      - name: Build the GitHub-only PDF editor at /notability/
+        run: |
+          set -euo pipefail
+          package_dir="$(mktemp -d)"
+          git archive "$NOTABILITY_REF" web | tar -x -C "$package_dir"
+          (cd "$package_dir" && node web/build.mjs)
+          mkdir dist/notability
+          cp "$package_dir/dist/index.html" dist/notability/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -111,3 +120,31 @@ jobs:
           command -v pdfinfo || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
           npm install --no-save --no-audit --ignore-scripts --no-fund playwright-core@1.56.1
           CHECK_PUBLIC=1 node check-browser.mjs
+  check-notability:
+    needs: deploy
+    if: contains(github.event.head_commit.message, '[notability-web]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.NOTABILITY_REF }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the deployed editor at its permanent URL
+        run: |
+          set -euo pipefail
+          node web/build.mjs
+          for i in {1..16}; do
+            if curl -fsSL --max-time 18 "https://haleyjen.github.io/notability/" -o "$RUNNER_TEMP/notability" && cmp -s "$RUNNER_TEMP/notability" dist/index.html; then break; fi
+            sleep 6
+          done
+          cmp "$RUNNER_TEMP/notability" dist/index.html
+      - name: Test the published editor without signing in
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          node web/check.cjs
