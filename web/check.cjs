@@ -97,7 +97,9 @@ async function run(){
      }
      if(uri.pathname.endsWith('/exchange')){
       assert.equal(req.postDataJSON().verifier.length,43);exchangeCount++;
-      return route.fulfill({status:200,headers,json:{access:'ghu_'+'x'.repeat(45),expiresIn:60,refresh:'ghr_'+'x'.repeat(45),ownerId:owner.id,slug:repo.full_name,id:repo.id}})
+      // Force renewal on the first sign-in. The per-tab fallback deliberately keeps only the access token.
+      const expiresIn=exchangeCount===1?60:28800;
+      return route.fulfill({status:200,headers,json:{access:'ghu_'+'x'.repeat(45),expiresIn,refresh:'ghr_'+'x'.repeat(45),ownerId:owner.id,slug:repo.full_name,id:repo.id}})
      }
     }
     unexpected.push(u.slice(0,80));return route.abort()
