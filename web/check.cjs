@@ -172,13 +172,55 @@ async function run(){
   assert.deepEqual(await disk(second),[]);const countBefore=writes;
   assert((await call(second,'link',{target:link.target,token})).ok);await synced(second);
   assert.deepEqual(await disk(second),await disk(page));assert.equal(writes,countBefore);
-  const third=await open();await side(third);await third.click('#macSync');await third.click('#startGithub');
-  await until(()=>exchangeCount===1,'oauth exchange');await synced(third);
+  const third=await open();await side(third);
+  const sibling=await third.context().newPage();
+  await sibling.goto(url);await side(sibling);
+  await sibling.click('#macSync');await sibling.locator('#startGithub').waitFor();
+  await third.bringToFront();await third.click('#macSync');await third.click('#startGithub');
+  await until(()=>exchangeCount===1,'oauth exchange');
+  await third.locator('#ghConfirm').waitFor();
+  assert.equal(await third.innerText('#ghAccount b'),repo.full_name);
+  assert.equal((await state(third)).connected,false);
+  await third.click('#ghConfirm');
+  const visibleLogin=async p=>{
+   await p.waitForFunction(()=>document.querySelector('#macSyncText').textContent.startsWith('已登录'));
+   await p.waitForFunction(()=>document.querySelector('#macSyncText').textContent.includes('已同步'));
+   assert(!(await p.locator('#macSync').isDisabled()));
+   assert.equal(await p.locator('dialog[open]').count(),0)
+  };
+  await visibleLogin(third);await synced(third);await visibleLogin(sibling);
+  console.log('PASS: in-app confirmation updates the visible sidebar on both tabs and closes the sign-in panel');
   assert.equal(new URL(third.url()).hash,'');assert.deepEqual(await disk(third),await disk(page));
   assert.equal(writes,countBefore);await third.reload();await third.waitForFunction(()=>!!window.zhituWeb);
-  await synced(third);assert.equal(exchangeCount,1);assert.equal(writes,countBefore);
+  await synced(third);await visibleLogin(third);assert.equal(exchangeCount,1);assert.equal(writes,countBefore);
+  const bookmarked=await third.context().newPage();
+  await bookmarked.goto(url+'#github-setup');await visibleLogin(bookmarked);
+  assert.equal(exchangeCount,1);
   assert.equal(refreshCount,1);assert.equal((await state(third)).github,true);await call(third,'disconnect');await third.reload();
   await third.waitForFunction(()=>!!window.zhituWeb);await third.waitForTimeout(380);assert(!(await state(third)).connected);
+  await sibling.waitForFunction(()=>document.getElementById('macSyncText').textContent==='GitHub 登录');
+  const fourth=await open(390);
+  await side(fourth);await fourth.click('#macSync');await fourth.click('#startGithub');
+  await fourth.click('#ghCancel');
+  assert.equal(await fourth.innerText('#macSyncText'),'GitHub 登录');
+  assert(!(await state(fourth)).connected);
+  assert.deepEqual(await disk(fourth),[]);
+  await fourth.context().addInitScript(()=>{
+   const put=IDBObjectStore.prototype.put;
+   IDBObjectStore.prototype.put=function(row,...rest){
+    if(row?.k==='github.session.v1')throw new DOMException('Unsupported key','DataCloneError');
+    return put.call(this,row,...rest)
+   }
+  });
+  await side(fourth);await fourth.click('#macSync');await fourth.click('#startGithub');
+  await fourth.click('#ghConfirm');
+  await synced(fourth);
+  assert((await state(fourth)).temporary);
+  assert.match(await fourth.innerText('#macSyncText'),/本次已登录/);
+  await fourth.reload();await fourth.waitForFunction(()=>!!window.zhituWeb);await fourth.waitForTimeout(380);
+  assert(!(await state(fourth)).connected);
+  assert.equal(writes,countBefore);
+  console.log('PASS: cancel, mobile confirmation, per-tab sign-in if browser refuses persistent CryptoKeys, no duplicate uploads');
   console.log('PASS: simulated GitHub sign-in returns to editor, private maps restored, automatic refresh, reload session, sign out');
   repo.private=false;repo.visibility='public';
   assert(!(await call(second,'sync')).ok);assert.equal(writes,countBefore);

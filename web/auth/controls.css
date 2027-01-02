@@ -1,1 +1,8 @@
 #dialog #startGithub{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:44px;border-radius:11px;background:#202631;color:white;font-weight:600;margin:18px 0 10px}#dialog #startGithub:hover{background:#30384a}#dialog #startGithub svg{height:21px;width:21px}#dialog .ghIntro{font-size:16px;color:#242438;font-weight:600}#dialog .macTitle:has(#manualGithub){display:flex;flex-flow:row wrap;gap:5px}
+#ghAccount{background:#eef8f2;border:1px solid #d8ecdf;padding:12px 15px;border-radius:12px}
+#ghAccount span{font-size:12px;font-weight:500;color:#25704b}
+#ghAccount b{display:block;margin-top:4px;font-size:16px;overflow-wrap:anywhere;color:#193a2e}
+#dialog #ghConfirm{min-width:114px;min-height:36px}
+#dialog #ghNotice{font-size:12px;line-height:1.7}
+#side10 #macSync[aria-busy=true],#dialog #ghConfirm:disabled{cursor:progress;opacity:.8}
+#side10 #macSync.connected #macSyncText{font-weight:550}

@@ -25,6 +25,49 @@ class ZHandle{
 }
 function desktopFolder(){return {id:'web-library-v1',handle:new ZHandle('directory'),library:true}}
 function deskError(e){toast(e.message||'操作未完成',4800)}
+let signInTimer,signInPending=false;
+function loginProgress(text){
+ signInPending=true;
+ const b=$('macSync');
+ b.disabled=true;b.setAttribute('aria-busy','true');b.title=text;
+ $('macSyncText').textContent=text;
+ if(dlg.open&&$('ghConfirm')){
+  $('ghConfirm').disabled=true;$('ghConfirm').textContent=text;
+  $('ghCancel').disabled=true;
+  $('ghNotice').textContent='正在为此浏览器保存授权，请稍候。'
+ }
+ clearTimeout(signInTimer);
+ signInTimer=setTimeout(()=>{
+  if(!signInPending)return;
+  const msg='连接较慢，仍在处理。请先不要关闭页面。';
+  if(dlg.open&&$('ghNotice'))$('ghNotice').textContent=msg;else toast(msg,6500)
+ },9500)
+}
+function finishProgress(){
+ clearTimeout(signInTimer);signInPending=false;
+ $('macSync').disabled=false;$('macSync').removeAttribute('aria-busy');
+ if(dlg.open&&$('ghConfirm'))dlg.close()
+}
+function confirmGithub(slug){
+ return new Promise(resolve=>{
+  let decided=false;
+  const settle=ok=>{
+   if(decided)return;decided=true;
+   dlg.removeEventListener('close',closed);
+   if(!ok&&dlg.open)dlg.close();
+   resolve(ok)
+  };
+  const closed=()=>{if(!dlg.open)settle(false)};
+  modal('确认同步到私库','<div id="ghAccount"><span>GitHub 账号已验证</span><b>'+esc(slug)+'</b></div>'+
+    '<p>将在此浏览器保持登录，自动同步导图、图片、PDF 和删除操作。</p>'+
+    '<p class="finePrint" role="status" id="ghNotice">仅在自己的设备上确认。仓库内的文件未额外加密，有读取权限的人可以查看。</p>'+
+    '<div class="foot"><button type="button" id="ghCancel">取消</button><button type="button" class="primary" id="ghConfirm">确认并同步</button></div>',null,()=>{
+      $('ghCancel').onclick=()=>settle(false);
+      $('ghConfirm').onclick=()=>{if(!decided){$('ghConfirm').disabled=true;settle(true)}};
+      dlg.addEventListener('close',closed)
+    })
+ })
+}
 function githubPanel(){
  const dest=macState.destination;
  modal('GitHub 登录','<p class="ghIntro">在不同设备上打开同一份导图。</p><p>'+(dest?'已绑定 <b>'+esc(dest)+'</b>，请使用原账号登录。':'首次授权时，在 GitHub 选择 <b>Only select repositories</b>，只勾选你用来保存导图的一个个人私库。')+'</p>'+
@@ -55,7 +98,7 @@ function desktopCloud(renew=false,manual=false){
  if(!manual&&!on&&!locked)return githubPanel();
  const intro='<div class="macTitle"><b>此浏览器自动保存</b><button id="showDisk">导出当前导图</button></div>'+
  '<p class="finePrint">清除网站数据会清除本机副本。换设备前请先同步或导出。</p>';
- const current='<div class="syncBox"><p class="macDest">'+esc(macState.destination||'')+'<br><small>zhitu-sync-v1</small></p><p id="macInfo">'+esc(macState.status)+'</p></div>';
+ const current='<div class="syncBox"><p class="macDest">'+(macState.github?'<small>GitHub 已登录</small><br>':'')+esc(macState.destination||'')+'<br><small>zhitu-sync-v1</small></p><p id="macInfo">'+esc(macState.status)+'</p></div>'+(macState.temporary?'<p>浏览器未能记住授权。本次仍可同步，关闭页面后需重新登录。</p>':'');
  const pw='<div class="repoLabel"><label for="webPassword">'+(locked?'本机解锁密码':'记住授权（可选）')+'</label></div>'+
  '<input id="webPassword" type="password" class="field" autocomplete="off" placeholder="'+(locked?'输入本机解锁密码':'留空只连接本次，或设置至少 8 位密码')+'">';
  const setup='<div class="repoLabel"><label for="macTarget">自己的 GitHub 私库</label><button id="repoOpen">新建私库 ↗</button></div>'+
@@ -115,10 +158,14 @@ function aboutAuthor(){
 function disconnectDesk(){modal('断开私库同步','<p>移除本机授权，已保存的导图和私库历史均会保留。</p>',[['取消'],['断开',async()=>{try{macState=await bridge('disconnect');deskPaint()}catch(e){deskError(e)}},'primary']])}
 async function syncDesk(){try{finish();drain();await chain;await bridge('sync');toast(macState.status)}catch(e){deskError(e)}}
 function deskPaint(){
- $('macSyncText').textContent=macState.connected||macState.locked||macState.problem?macState.status:'GitHub 登录';
+ if(signInPending)return;
+ const github=macState.github&&macState.connected;
+ const label=github?(macState.temporary?'本次已登录':'已登录')+' · '+(macState.problem?'同步待重试':macState.status.startsWith('私库已同步')?'已同步':macState.status.includes('等待 PDF')?'等待保存':'同步中…'):(macState.connected||macState.locked||macState.problem?macState.status:'GitHub 登录');
+ $('macSyncText').textContent=label;
+ $('macSync').setAttribute('aria-label',label);
  $('macSync').classList.toggle('connected',!!macState.connected);
  $('macSync').classList.toggle('issue',!!macState.problem);
- $('macSync').title=macState.status+' · 保存与私库同步';
+ $('macSync').title=(github?macState.destination+' · ':'')+macState.status+' · 保存与私库同步';
  if($('macInfo'))$('macInfo').textContent=macState.status;
  $('upgrade').classList.toggle('newVersion',!!macState.update);
  $('upgrade').querySelector('span').textContent='网页版';
@@ -131,12 +178,27 @@ function showUpgrade(){
  },'primary']])
 }
 function askPackage12(){showUpgrade()}
-let macState={version:'1.2.0',status:'本机保存 · 连接私库'};
+let macState={version:'1.2.1',status:'本机保存 · 连接私库'};
 function bindMac(){
+ $('macSyncText').setAttribute('role','status');
  $('macSync').onclick=()=>desktopCloud();
  window.zhituWeb.listen(ev=>{
-  if(ev.type==='state'){macState=ev.value;deskPaint()}
+  if(ev.type==='confirmGithub')return confirmGithub(ev.slug);
+  if(ev.type==='progress')return loginProgress(ev.label);
+  if(ev.type==='cancelled'){finishProgress();deskPaint();toast('已取消连接，导图仍保存在本机。');return}
+  if(ev.type==='signedIn'){
+   finishProgress();
+   toast(ev.temporary?'GitHub 本次登录成功。此浏览器无法记住授权，下次需重新登录。':'GitHub 登录成功，正在同步私库。',ev.temporary?8000:3800);
+   return
+  }
+  if(ev.type==='state'){
+   const previous=macState;macState=ev.value;deskPaint();
+   if(macState.github&&macState.connected){
+    if(dlg.open&&$('startGithub'))dlg.close();
+    if(macState.problem&&!previous.problem)toast('GitHub 已连接，同步未完成。'+macState.status,6500)
+   }
+  }
   if(ev.type==='push'){cache10.clear();updateList10(true);scheduleCheck13();if(ev.note)toast(ev.note,6400)}
  });
- bridge('state').then(async v=>{macState=v;deskPaint();try{const next=await bridge('resume');if(next){macState=next;deskPaint()}}catch(e){githubProblem(e)}}).catch(deskError);
+ bridge('state').then(async v=>{macState=v;deskPaint();try{const next=await bridge('resume');if(next){macState=next;deskPaint()}}catch(e){finishProgress();deskPaint();githubProblem(e)}}).catch(e=>{finishProgress();deskPaint();githubProblem(e)});
 }

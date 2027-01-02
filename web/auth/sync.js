@@ -157,6 +157,10 @@ async function readSession(record){
  catch{authFail('expired')}
 }
 async function renewSession(info){
+ if(info.temporary){
+  if(info.until&&info.until<=Date.now()+60000)authFail('expired');
+  return
+ }
  const record=await meta(vaultKey);
  if(!record)authFail('expired');
  let x=await readSession(record);
@@ -176,9 +180,26 @@ async function renewSession(info){
 const callbackHash=location.hash;
 const isLoginHash=/^#(?:zhitu_code=|zhitu_error=|github(?:-setup)?$)/.test(callbackHash);
 if(isLoginHash)history.replaceState(null,'',location.pathname+location.search);
+async function restoreAccount(){
+ if(active||linking||restoringAccount)return;
+ restoringAccount=true;
+ const before=serial;
+ try{
+  const [pin,record]=await Promise.all([meta('pin'),meta(vaultKey)]);
+  if(!pin||!record||active||linking||before!==serial)return;
+  const session=await readSession(record);
+  if(active||linking||before!==serial)return;
+  if(!sameIdentity(session,pin))authFail('owner');
+  active={...pin,token:session.access,oauth:true};state.destination=pin.slug;state.locked=false;state.github=true;state.temporary=false;
+  report('GitHub 已登录 · 正在核对');scheduleSync(100);return {...state}
+ }finally{restoringAccount=false}
+}
+let restoredOnce=false,restoringAccount=false;
 async function resumeLogin(){
- if(callbackHash==='#github-setup'||callbackHash==='#github')return beginLogin(callbackHash==='#github-setup'?'setup':'login');
- if(isLoginHash){
+ if(restoredOnce)return;
+ restoredOnce=true;
+ if(isLoginHash&&callbackHash!=='#github-setup'&&callbackHash!=='#github'){
+  listener({type:'progress',label:'正在核对 GitHub 账号…'});
   const query=new URLSearchParams(callbackHash.slice(1)),code=query.get('zhitu_code');
   const rec=sessionStorage.getItem(flowKey);sessionStorage.removeItem(flowKey);
   if(!rec)authFail('state');
@@ -189,16 +210,13 @@ async function resumeLogin(){
   const data=await postLogin('exchange',{code,verifier});
   return link({target:data.slug,token:data.access},data)
  }
- const pin=await meta('pin'),record=await meta(vaultKey);
- if(!pin||!record||active||linking)return;
- const before=serial,session=await readSession(record);
- if(!sameIdentity(session,pin)||before!==serial)authFail('owner');
- active={...pin,token:session.access,oauth:true};state.destination=pin.slug;state.locked=false;state.github=true;
- report('GitHub 已登录 · 正在核对');scheduleSync(100);return {...state}
+ const restored=await restoreAccount();
+ if(!restored&&!active&&(callbackHash==='#github-setup'||callbackHash==='#github'))return beginLogin(callbackHash==='#github-setup'?'setup':'login');
+ return restored
 }
 
 let active=null,working=null,later=null,serial=0,needsRetry=false,listener=()=>{};
-const state={version:'1.2.0',github:false,connected:false,status:'本机保存 · 连接私库',problem:false,destination:'',locked:false};
+const state={version:'1.2.1',github:false,connected:false,temporary:false,status:'本机保存 · 连接私库',problem:false,destination:'',locked:false};
 function report(message,problem=false){
  Object.assign(state,{status:message,connected:!!active,problem});listener({type:'state',value:{...state}})
 }
@@ -334,10 +352,19 @@ async function link({target,token,password,unlock},oauth=null){
   if(oauth&&!sameIdentity(info,oauth))authFail('owner');
   const branches=await call('/repos/'+info.slug+'/branches?per_page=1');
   if(!Array.isArray(branches)||!branches.length)fail('请先在私库里添加 README，完成首次提交。');
-  if(!unlock&&!confirm((oauth?'在此浏览器保持 GitHub 登录并同步。仅在自己的设备上确认。\n\n':'')+'连接到 '+info.slug+' 的 zhitu-sync-v1 分支？\n\n此浏览器中枝图保存的导图、图片、PDF 和删除操作都会同步。仓库内的文件未额外加密，有读取权限的人可以查看。'))return null;
+  if(oauth){
+   const agreed=await listener({type:'confirmGithub',slug:info.slug});
+   if(agreed!==true){listener({type:'cancelled'});return null}
+   if(start!==serial)authFail('restart');
+   listener({type:'progress',label:'正在保存登录…'});
+  }else if(!unlock&&!confirm('连接到 '+info.slug+' 的 zhitu-sync-v1 分支？\n\n此浏览器中枝图保存的导图、图片、PDF 和删除操作都会同步。仓库内的文件未额外加密，有读取权限的人可以查看。'))return null;
   const secret=!unlock&&password?await seal(token,password):null;
-  const session=oauth?await protectSession(oauth):null;
-  await transaction(async s=>{
+  let session=null;
+  if(oauth){
+   try{session=await protectSession(oauth)}
+   catch(e){if(!['NotSupportedError','OperationError','TypeError','DataCloneError'].includes(e.name))throw e}
+  }
+  const commitSession=()=>transaction(async s=>{
    const old=(await s.get('pin'))?.value;
    if(start!==serial||(old&&(old.id!==info.id||old.ownerId!==info.ownerId)))fail('浏览器已绑定其他资料库，未上传任何文件。');
    if(unlock&&!(await s.get('locked')))fail('授权已经移除，请重新连接。');
@@ -345,16 +372,30 @@ async function link({target,token,password,unlock},oauth=null){
    if(session)await s.put({k:vaultKey,value:session});else await s.del(vaultKey);
    if(!unlock){if(secret)await s.put({k:'locked',value:secret});else await s.del('locked')}
   },true);
-  serial++;active={...info,token,oauth:!!oauth};state.github=!!oauth;state.destination=info.slug;state.locked=false;
+  try{await commitSession()}catch(e){
+   if(!session||!['DataCloneError','NotSupportedError'].includes(e.name))throw e;
+   session=null;await commitSession()
+  }
+  if(start!==serial)authFail('restart');
+  state.temporary=!!oauth&&!session;
+  serial++;active={...info,token,oauth:!!oauth,temporary:state.temporary,until:oauth?.until};state.github=!!oauth;state.destination=info.slug;state.locked=false;
+  if(session)channel?.postMessage('connected');
+  if(oauth)listener({type:'signedIn',temporary:state.temporary});
   report('已连接 · 等待同步');scheduleSync(50);return {...state}
  }finally{linking=false}
 }
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('zhitu-web-control-v1'):null;
 function off(){
- active=null;state.github=false;serial++;needsRetry=false;clearTimeout(later);later=null;state.locked=false;
+ active=null;state.github=false;state.temporary=false;serial++;needsRetry=false;clearTimeout(later);later=null;state.locked=false;
  report('本机保存 · 连接私库')
 }
-if(channel)channel.onmessage=event=>{if(event.data==='disconnect')off()};
+function reloadAccount(){
+ if(restoredOnce&&!active&&!linking&&!restoringAccount)restoreAccount().catch(()=>report('登录已失效，请重新连接',true))
+}
+if(channel)channel.onmessage=event=>{
+ if(event.data==='disconnect')off();
+ if(event.data==='connected')reloadAccount()
+};
 async function disconnect(){
  off();sessionStorage.removeItem(flowKey);await transaction(async s=>{await s.del('locked');await s.del(vaultKey)},true);channel?.postMessage('disconnect');return {...state}
 }
@@ -389,7 +430,7 @@ async function dispatch(op,x){
 }
 window.zhituWeb=Object.freeze({listen(fn){listener=fn},async call(op,payload){try{return {ok:true,value:await dispatch(op,payload)}}catch(e){return {ok:false,code:e.code,error:e.message||'未完成操作'}}}});
 window.addEventListener('online',()=>scheduleSync(350));
-window.addEventListener('pageshow',ev=>{if(ev.persisted&&active?.oauth)scheduleSync(100)});
-window.addEventListener('focus',()=>{if(active&&!working&&!later)scheduleSync(1100)});
+window.addEventListener('pageshow',ev=>{if(ev.persisted){if(active?.oauth)scheduleSync(100);else reloadAccount()}});
+window.addEventListener('focus',()=>{if(!active)reloadAccount();else if(!working&&!later)scheduleSync(1100)});
 setInterval(()=>{if(active&&!working&&!later&&!document.hidden)sync().catch(()=>{})},180000)
 })();
