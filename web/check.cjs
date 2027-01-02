@@ -73,9 +73,11 @@ async function check(){
   await again.locator('.paper svg.layer > *').first().waitFor({state:'attached'})
   assert.deepEqual(await disk(again),post)
   assert.equal(await again.locator('#rootName12').innerText(),'数学讲义')
+  await require('./inputs.cjs')(again)
   assert.deepEqual(errors,[])
   assert.deepEqual(external,[])
   console.log('PASS reopened the local PDF with editable marks, no data or auth requests')
  }finally{await browser.close()}
 }
 check().catch(e=>{console.error(e);process.exitCode=1})
+

@@ -2644,7 +2644,7 @@ async function load({id=crypto.randomUUID(),name,bytes,raw,model,inputKey25,demo
  if(scrollFrame){cancelAnimationFrame(scrollFrame);scrollFrame=null}
  clearTimeout(zoomTimer);clearTimeout(positionTimer25)
  savePlace25()
- clearLaser();tip18=null;previousHover=null;hideCursor()
+ clearLaser();tip18=null;previousHover=null;canvasInput=null;hideCursor()
  D={name,id,session29:crypto.randomUUID(),placeKey25,doc,bytes:clean.raw,demo,dirty:!!model?.dirty,saved:!!model?.saved&&!!model?.handle,cached:!!model,pendingSnapshot:!!model,restored:!!model,untitled:model?.untitled??untitled,downloadName:model?.downloadName,
  handle:managed?source:model?.handle,path:managed?sourcePath:model?.path,time:managed?sourceTime:model?.time,size:managed?sourceSize:model?.size,
  source:managed?null:source,sourcePath:managed?'':sourcePath,sourceTime,sourceSize}
@@ -3136,7 +3136,7 @@ function positionChoice(){
  h.onpointerdown=e=>{
  if(!selection||gesture||busy||e.button!==0)return
  e.preventDefault();e.stopPropagation();hideTip()
- let g={id:e.pointerId,stylus:e.pointerType==='pen',pg,before:pg.ink,fromHandle:true,x:e.clientX,y:e.clientY,start:[0,0]}
+ let g={id:e.pointerId,stylus:e.pointerType==='pen',touch11:e.pointerType==='touch',pg,before:pg.ink,fromHandle:true,x:e.clientX,y:e.clientY,start:[0,0]}
  gesture=g;capturePointer(g);startMove(g)
  }
  if(!s.fresh21){
@@ -3592,10 +3592,18 @@ function stopHold(g){
 // One stream drives the tip and the path. A normal move can replay an entire raw batch.
 function writeEvents11(g,e){
  const list=e.getCoalescedEvents?.(),raw=e.type==='pointerrawupdate',n17=g.item.p.length
+ let accepted
  function sample(ev){
  if(zero18(ev)||ev.timeStamp<g.lastT12)return
  if(!raw&&g.raw11!=null&&ev.timeStamp<=g.raw11)return
+ // Some tablet drivers clear pressure before releasing the button. Keep
+ // pressureless devices usable, but never append a hover to a pressure stroke.
+ if(g.stylus){
+  if(ev.pressure>0)g.sawPressure=true
+  else if(g.sawPressure&&ev.pressure===0)return
+ }
  if(g.lastX12===ev.clientX&&g.lastY12===ev.clientY)return
+ accepted=ev
  g.lastT12=ev.timeStamp;g.lastX12=ev.clientX;g.lastY12=ev.clientY
  drawMove(ev,g)
  }
@@ -3604,7 +3612,8 @@ function writeEvents11(g,e){
  const last=list.at(-1)
  if(Math.hypot(last.clientX-e.clientX,last.clientY-e.clientY)>1.5&&e.timeStamp>last.timeStamp)sample(e)
  }else sample(e)
- ring(e)
+ if(!accepted)return
+ ring(accepted===e?e:{clientX:accepted.clientX,clientY:accepted.clientY,pointerType:e.pointerType,type:e.type,target:e.target})
  if(!g.snap&&n17===g.item.p.length&&!e.shiftKey&&!e.altKey)return
  waitForHold(g,e);queuePreview(g)
 }
@@ -3928,6 +3937,54 @@ window.addEventListener('keyup',e=>{
  if(e.key==='Shift'||e.key==='Alt')modifier22(gesture,e)
  if(e.key==='Shift'&&gesture?.type==='pen'&&!gesture.snap)waitForHold(gesture,e)
 })
+// The pen and the mouse can both be primary on Windows. A capture belongs
+// to one device AND pointer id. A hover never ends another device's stroke.
+let canvasInput=null
+function deviceOf(g){return g.device||(g.stylus?'pen':g.touch11?'touch':'mouse')}
+function ownsPointer(g,e){
+ return g.id===e.pointerId&&(!e.pointerType||deviceOf(g)===e.pointerType)
+}
+function claimCanvas(device,contact=true){
+ canvasInput={device,contact,at:performance.now(),candidate:null,firstHover:contact}
+}
+function hoverCanvas(e){
+ if(e.buttons||zero18(e)||e.pointerType==='touch')return
+ const kind=e.pointerType||'mouse',s=canvasInput,x=e.clientX,y=e.clientY,now=performance.now()
+ // Capture release generates pointerover at the first out-of-range point.
+ // Only movement or a new press may move an already visible tip.
+ if(e.type==='pointerover'&&s)return
+ if(!s||s.device==='touch')claimCanvas(kind,false)
+ else if(s.device!==kind){
+  if(kind==='pen'){
+   // Keep a mouse in control even if a pen is resting above the tablet.
+   // The first incidental mouse-over on page load must not lock out the pen.
+   if(s.contact||now-s.at<180)return
+   claimCanvas(kind,false)
+  }else{
+   // After lift, Windows can report the old mouse position, or mirror
+   // the last pen sample. Require actual travel, never a timer or a click.
+   const a=s.candidate
+   if(previousHover&&Math.hypot(x-previousHover.clientX,y-previousHover.clientY)<7&&now-s.at<180)return
+   const gap=a?Math.hypot(x-a.x,y-a.y):Infinity
+   if(!a||a.id!==e.pointerId||now-a.at>240||gap>160){
+    s.candidate={x,y,at:now,id:e.pointerId};return
+   }
+   if(gap<(now-s.at<120?9:4))return
+   claimCanvas(kind)
+  }
+ }else if(kind==='pen'&&previousHover?.pointerType==='pen'){
+  // A tablet moving out of range may emit one spurious hover coordinate.
+  // Confirm large jumps before painting, without filtering contact samples.
+  const gap=Math.hypot(x-previousHover.clientX,y-previousHover.clientY)
+  if(s.firstHover&&gap<3&&now-s.at<100)return
+  if(gap>70&&(!s.jump||now-s.jump.at>160||Math.hypot(x-s.jump.x,y-s.jump.y)>Math.max(45,gap*.4))){
+   s.jump={x,y,at:now};return
+  }
+  s.jump=null
+ }
+ canvasInput.at=now;canvasInput.firstHover=false
+ ring(e)
+}
 let previousHover=null,tip18=null
 function keepTip18(){
  if(tool!=='pen'||!tip18||tip18.doc!==D||space||dialog.open||pref.cursor==='system'||!tip18.page?.isConnected)return false
@@ -4062,13 +4119,15 @@ function endQuick27(g,e){
 // after pointercancel. Only rebind an interrupted right-button contact.
 function bridge28(g,e){
  if(!g?.quick||!g.break27||!rightHeld27(g,e)||e.pointerType==='touch')return false
- if(e.pointerId!==g.id){
-  const q=g.sample28||g
-  if(Math.hypot(e.clientX-q.x,e.clientY-q.y)>Math.min(180,innerWidth*.25))return false
-  g.id=e.pointerId;g.mouseFallback=false
- }
+ // Keep the interrupted Windows barrel-button fallback one-way and local.
+ if(e.pointerType==='pen'&&deviceOf(g)!=='pen'||!nearErase(g,e))return false
+ g.id=e.pointerId;g.mouseFallback=false;g.device=e.pointerType||'mouse'
  eraseSample27(g,e)
  return true
+}
+function nearErase(g,e){
+ const q=g.sample28||g
+ return Math.hypot(e.clientX-q.x,e.clientY-q.y)<=Math.min(100,innerWidth*.2)
 }
 function startQuick27(e,pg,mouseFallback=false){
  if(!pg||!D||busy||gesture||zero18(e))return
@@ -4078,7 +4137,8 @@ function startQuick27(e,pg,mouseFallback=false){
   id:mouseFallback?-1:e.pointerId,x:e.clientX,y:e.clientY,before:pg.ink,
   mouseFallback,barrel27:e.button===5||!!(e.buttons&32),ctrl27:e.ctrlKey&&e.button===0}
  gesture=g;g.start=point(e,g)
- if(!mouseFallback)capturePointer(g)
+ if(mouseFallback)claimCanvas('mouse')
+ else capturePointer(g)
  eraseAt(g,g.start);ring(e)
 }
 function rightHeld27(g,e){
@@ -4095,11 +4155,12 @@ window.addEventListener('mousedown',e=>{
 window.addEventListener('mousemove',e=>{
  const g=gesture
  if(!g?.quick||!g.mouseFallback&&!g.break27)return
- if(rightHeld27(g,e))eraseSample27(g,e)
+ if(rightHeld27(g,e)&&(g.mouseFallback||nearErase(g,e)))eraseSample27(g,e)
 },true)
 window.addEventListener('mouseup',e=>{
  const g=gesture
  if(!g?.quick||e.button!==2&&!g.ctrl27||g.ctrl27&&e.button!==0)return
+ if(deviceOf(g)==='pen'&&!(g.break27&&nearErase(g,e)))return
  if(g.mouseFallback){
   endGesture({clientX:e.clientX,clientY:e.clientY,pointerType:'mouse',pointerId:g.id,button:e.button,
    type:'pointerup',target:e.target});hoverAgain()
@@ -4109,21 +4170,21 @@ window.addEventListener('pointermove',e=>{
  const g=gesture
  if(!g||stack.contains(e.target))return
  if(g.quick){
-  if(g.id===e.pointerId&&rightHeld27(g,e))eraseSample27(g,e)
+  if(ownsPointer(g,e)&&rightHeld27(g,e))eraseSample27(g,e)
   else bridge28(g,e)
- }else if(g.id===e.pointerId&&editing28(g)&&(e.buttons&1)){
+ }else if(ownsPointer(g,e)&&editing28(g)&&(e.buttons&1)){
   drawMove(e,g);queuePreview(g)
  }
 },true)
 window.addEventListener('pointerup',e=>{
  const g=gesture
- if(!g||g.id!==e.pointerId||stack.contains(e.target))return
+ if(!g||!ownsPointer(g,e)||stack.contains(e.target))return
  if(g.quick)endQuick27(g,e)
  else if(editing28(g))endGesture(e)
 },true)
 
 function finishInterrupted(e){
- if(!gesture||e&&e.pointerId!==gesture.id)return
+ if(!gesture||e&&!ownsPointer(gesture,e))return
  if(editing28(gesture)&&e?.type==='lostpointercapture'&&(e.buttons&1)){
   waitLost28(gesture);return
  }
@@ -4200,17 +4261,18 @@ function endLaser(g,cancel){
  if(trails.size){laserUntil=Date.now()+laserLifetime;expireLaser()}
 }
 function capturePointer(g){
+ claimCanvas(deviceOf(g))
  try{stack.setPointerCapture(g.id)}catch{}
 }
 
-let lastStylus=-Infinity,hoverRaw19=-Infinity
+let lastStylus=-Infinity
 stack.oncontextmenu=contextErase
 stack.addEventListener('pointerdown',e=>{
  if(e.target.id==='editor'||busy||!D||zero18(e))return
- if(gesture?.quick&&e.pointerType!=='touch')finishInterrupted(null)
+ if(gesture?.quick&&e.pointerType!=='touch'&&(gesture.break27||deviceOf(gesture)===e.pointerType))finishInterrupted(null)
  if(gesture){
  // A new contact is a definite boundary even if the driver skipped the previous up.
- if(gesture.id===e.pointerId||e.pointerType==='pen'&&(gesture.stylus||gesture.touch11)){
+ if(ownsPointer(gesture,e)||e.pointerType==='pen'&&(gesture.stylus||gesture.touch11)){
  finishInterrupted(null)
  }else return
  }
@@ -4268,7 +4330,7 @@ stack.addEventListener('pointerdown',e=>{
  if(selection||crop10)deselect();let typ=t==='shape'?pref.form:t
  if(t==='shape'&&isLine10(typ)){g.rawStart10=p;g.start=p=magnet10(g,p,e,null)}
  let first=t==='pen'?pressure(p.slice(),e):p
- if(t==='pen')g.down20=performance.now()
+ if(t==='pen'){g.down20=performance.now();g.sawPressure=e.pressure>0}
  g.item={t:typ,c:t==='marker'?pref.marker:t==='mask'?'#ffffff':pref.ink,w:t==='marker'?pref.high:t==='shape'?pref.shape:pref.pen,p:t==='shape'||t==='mask'?[p,p]:[first]}
  if(typ==='pen'&&['dash','dot'].includes(pref.pattern))g.item.pattern=pref.pattern
  if(typ==='triangle')g.item.p=[p,p,p,p]
@@ -4445,22 +4507,16 @@ function updatePreview(g){
 }
 stack.addEventListener('pointerrawupdate',e=>{
  let g=gesture
- if(!g&&tool==='pen'&&e.pointerType==='pen'&&!e.buttons){
-  if(!zero18(e)&&e.target.closest('.paper')){hoverRaw19=e.timeStamp;ring(e)}
-  return
- }
- if(!g||g.type!=='pen'||g.id!==e.pointerId||!(e.buttons&1)||(e.buttons&34)||g.snap)return
+ // Raw input is for ink. Hover is handled once, by the frame's pointermove.
+ if(!g||g.type!=='pen'||!ownsPointer(g,e)||!(e.buttons&1)||(e.buttons&34)||g.snap)return
  if(e.timeStamp<g.lastT12)return
  g.raw11=e.timeStamp
  writeEvents11(g,e)
  },{passive:true})
 stack.addEventListener('pointermove',e=>{
  let g=gesture
- if(!g){
-  if(tool==='pen'&&e.pointerType==='pen'&&e.timeStamp<=hoverRaw19)return
-  ring(e);return
- }
- if(g.id!==e.pointerId){bridge28(g,e);return}
+ if(!g){hoverCanvas(e);return}
+ if(!ownsPointer(g,e)){bridge28(g,e);return}
  if(zero18(e)){if(g.quick)g.gap28=true;return}
  if(g.quick){
   if(rightHeld27(g,e))eraseSample27(g,e)
@@ -4468,8 +4524,8 @@ stack.addEventListener('pointermove',e=>{
   return
  }
  if(g.stylus&&!e.buttons&&!e.pressure&&['shape','drag','size9','adjust10','lasso'].includes(g.type))return
- if(g.type==='pen'&&e.buttons===0&&e.pressure===0&&e.isTrusted){
- finishInterrupted(e);if(!zero18(e)&&e.target.closest('.paper'))ring(e);return
+ if(g.type==='pen'&&e.buttons===0&&e.pressure===0){
+ finishInterrupted(e);return
  }
  if((e.buttons&34)&&g.type!=='erase'&&g.pg&&g.item){
  // Some tablet drivers signal the barrel switch mid-contact, with no second pointerdown.
@@ -4491,13 +4547,15 @@ stack.addEventListener('pointermove',e=>{
  waitForHold(g,e);queuePreview(g)
 })
 stack.onpointerleave=e=>{
- if(gesture?.id===e.pointerId&&gesture.type==='pen'&&!e.buttons&&!e.pressure)finishInterrupted(e)
- if(!gesture)leaveSurface18()
+ if(gesture&&ownsPointer(gesture,e)&&gesture.type==='pen'&&!e.buttons&&!e.pressure)finishInterrupted(e)
+ if(!gesture&&(!canvasInput||canvasInput.device===e.pointerType))leaveSurface18()
 }
-stack.onpointerover=e=>{if(!gesture&&!zero18(e))ring(e)}
+stack.onpointerover=e=>{if(!gesture)hoverCanvas(e)}
 function releaseIsHover16(g,e){
  if(!g||!e||g.id!==e.pointerId)return false
  if(zero18(e))return true
+ // A tap may have no move at all. Its lift coordinate is not a second point.
+ if(g.stylus&&g.type==='pen'&&!g.snap)return true
  if(e.type==='pointerup'&&confirmed28(g,e)&&!g.break27)return false
  if(g.quick&&(g.stylus||g.break27))return true
  if(g.stylus&&g.moved22&&['drag','adjust10','size9'].includes(g.type))return true
@@ -4507,7 +4565,8 @@ function releaseIsHover16(g,e){
  return false
 }
 function endGesture(e,cancel=false){
- let g=gesture;if(!g||e&&e.pointerId!==g.id)return
+ let g=gesture;if(!g||e&&!ownsPointer(g,e))return
+ claimCanvas(deviceOf(g))
  disarm28(g)
  if(!cancel&&e&&!zero18(e)&&!releaseIsHover16(g,e)&&g.type!=='hand'&&!(e.pointerType==='pen'&&e.clientX===0&&e.clientY===0)&&!releaseJump11(g,e))drawMove(e,g)
  if(!cancel&&g.item&&g.type==='pen'&&!g.snap&&!g.ignoreHold&&!g.alt22&&e?.type==='pointerup'&&!e.altKey){
@@ -4581,7 +4640,7 @@ function endGesture(e,cancel=false){
 }
 stack.onpointerup=e=>{
  const g=gesture
- if(g&&g.id!==e.pointerId)return
+ if(!g||!ownsPointer(g,e))return
  const freeze=g?.type==='pen'&&(g.received16||g.stylus||g.touch11)
  endGesture(e)
  if(gesture)return
