@@ -7,7 +7,7 @@ const CONFIG={prepare(sql){
  const s=db.prepare(sql);
  return {first:()=>s.get(),run:()=>({meta:s.run()}),bind:(...args)=>({run:()=>({meta:s.run(...args)})})}
 }};
-const root='https://suiji-login.example.workers.dev',client='https://haleyjen.github.io';
+const root='https://suiji-login.haley22048.workers.dev',client='https://haleyjen.github.io';
 const send=(route,params={},headers={})=>worker.fetch(new Request(root+'/auth/'+route+'?'+new URLSearchParams(params),{headers}),{CONFIG});
 const post=(route,data,origin=client)=>worker.fetch(new Request(root+'/auth/'+route,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(data)}),{CONFIG});
 const user={login:'haleyjen',id:365438169,type:'User'};
@@ -40,6 +40,7 @@ globalThis.fetch=async(url,options)=>{
  throw Error('unexpected request')
 };
 test('private registration, installation, PKCE, grant rotation, owner and repository restrictions',async()=>{
+ assert.equal((await worker.fetch(new Request('https://preview.example.workers.dev/auth/status'),{CONFIG})).status,404);
  assert.equal((await (await send('status')).json()).configured,false);
  const start=await send('start',{state,challenge}),form=await start.text();
  assert.equal(start.status,200);assert(form.includes('Only select repositories'));

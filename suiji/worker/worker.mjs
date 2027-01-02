@@ -1,6 +1,7 @@
 // GitHub App handshake for the personal Suiji page. No data proxy.
 // D1 holds a single private app configuration. No user tokens or memo files are persisted here.
 const CLIENT='https://haleyjen.github.io',HOME=CLIENT+'/suiji/',OWNER=365438169;
+const PRODUCTION='https://suiji-login.haley22048.workers.dev';
 const HUB='https://github.com',API='https://api.github.com';
 const safe={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','X-Robots-Tag':'noindex',
  'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action https://github.com; base-uri 'none'; frame-ancestors 'none'"};
@@ -104,6 +105,7 @@ async function grant(app,params,renew,origin){
 }
 async function handle(req,env){
  const {origin,pathname,searchParams:p}=new URL(req.url),method=req.method;
+ if(origin!==PRODUCTION)return new Response('Not found',{status:404,headers:safe});
  const route=pathname.replace(/^\/auth\//,'');
  const post=['exchange','refresh'].includes(route);
  let f=readFlow(req);
