@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 env:
   JINGYE_REF: 270ba918244adbe574d36b905e4b029cdc51350f
-  ZHITU_REF: eba7e08accd2036d8065dc5edf254b0aeb4a19cd
+  ZHITU_REF: 959923793ce70e6766b73bf6b0e14e166f8246a2
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -33,13 +33,13 @@ jobs:
           set -euo pipefail
           mkdir dist/zhitu
           git show "$ZHITU_REF:web/app/index.html" > dist/zhitu/index.html
-          git show "$ZHITU_REF:web/app/editor.7b9bc5b23209.js" > dist/zhitu/editor.7b9bc5b23209.js
-          git show "$ZHITU_REF:web/app/storage.86c2c85e798c.js" > dist/zhitu/storage.86c2c85e798c.js
+          git show "$ZHITU_REF:web/app/editor.115733511b19.js" > dist/zhitu/editor.115733511b19.js
+          git show "$ZHITU_REF:web/app/storage.315c6983e042.js" > dist/zhitu/storage.315c6983e042.js
           cd dist/zhitu
           sha256sum -c <<'CHECKSUMS'
-          e538e677217b38ce2ef2c8cafc8fd7756752419cad083b1cb844bc16d3a3d68b  index.html
-          7b9bc5b23209358139ce5fd165123170a146aaab9a515aefc967e0cad4f940ba  editor.7b9bc5b23209.js
-          86c2c85e798cd780444f9217d270164b551a4731997de8b4c2a21353a80a85f6  storage.86c2c85e798c.js
+          bd70987d8ffc303ac26a8649be1996f0e8790f4725f6e41a24d09f9e0a49031c  index.html
+          115733511b19c9527268f4e2d9076c694300bf34dcc233a5c94140e0b6a909c2  editor.115733511b19.js
+          315c6983e042d305a1017a3db271cfa2df5d6917ec80f9d4c5e27c9cdbd9087d  storage.315c6983e042.js
           CHECKSUMS
       - name: Publish the verified Jingye PDF tool at /jingye/
         run: |
@@ -73,7 +73,7 @@ jobs:
       - name: Check public HTML and script contents
         run: |
           set -euo pipefail
-          for name in index.html editor.7b9bc5b23209.js storage.86c2c85e798c.js; do
+          for name in index.html editor.115733511b19.js storage.315c6983e042.js; do
             for i in {1..12}; do
               if curl -fsS --max-time 12 "${LIVE_URL}${name#index.html}" -o "$RUNNER_TEMP/page" && cmp -s "$RUNNER_TEMP/page" "web/app/$name"; then break; fi
               sleep 5
