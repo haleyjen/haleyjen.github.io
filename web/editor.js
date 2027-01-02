@@ -215,7 +215,7 @@ function closeMenu(){
  pop.replaceChildren();delete pop.anchor
 }
 function action(fn){return (...args)=>{try{let p=fn(...args);if(p?.catch)p.catch(fail)}catch(e){fail(e)}}}
-function fail(e){if(e?.cloud)return say(e.message==='conflict'?'云端已有更新，请刷新私库。':e.message,4400);if(e?.name==='AbortError')return;console.error(e);say('操作未完成，请重试。原文件未改动。',4200)}
+function fail(e){if(e?.name==='AbortError')return;console.error(e);say('操作未完成，请重试。原文件未改动。',4200)}
 function menu(anchor,items){
  if(pop.anchor===anchor&&!pop.hidden){closeMenu();return}
  closeMenu();pop.anchor=anchor
@@ -263,7 +263,7 @@ function more12(b){
  a.setAttribute('role','button');a.tabIndex=0;tip(a,'重命名当前讲义')
  a.onclick=action(()=>{closeMenu();return renameActive14()})
  a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.click()}}
- menu(b,[a,['SaveAll','另存为…',()=>saveFile('as'),'⇧⌘S'],null,['Settings2','设置',()=>options12(b)],['Folder12','GitHub 私库',()=>cloud30.manage(b)],['CircleHelp','帮助',help,'?']])
+ menu(b,[a,['SaveAll','另存为…',()=>saveFile('as'),'⇧⌘S'],null,['Settings2','设置',()=>options12(b)],['CircleHelp','帮助',help,'?']])
 }
 function options12(b){
  menu(b,[['ArrowLeft','返回',()=>more12(b)],null,'触控板滚动速度',segmented([[1,'原速'],[1.4,'1.4×'],[1.8,'1.8×'],[2.5,'2.5×']],'speed10','滚动速度'),['Keyboard','快捷键',shortcuts],['FolderClock','本机草稿',openRecent]])
@@ -297,13 +297,13 @@ function presets12(key,show){
 }
 function help(){
  let a=el('div','scroll help12')
- a.innerHTML='<p>个人 PDF 批注工具，非官方版本。私库可同步讲义、批注和阅读位置。</p><p><b>另页讲解</b>　用套索圈住 PDF 原题，点「另页讲解」或按 Shift + Enter。原题截图会固定在新页上方，不含手写批注。点下方「回原题」往返。讲解页随当前 PDF 一起保存。</p><p><b>辅助线</b>　画好三角形或线段后点「辅助线」。小图里选顶点再点作图方式，蓝线会按当前图形生成。之后各条线可以独立移动，整次作图能一次撤销。</p><p>左侧选择文件夹，点开 PDF 即可书写。已授权的 PDF 会在原位置自动保存。要保留原文件，先用「⋯ → 另存为」。导入按钮会把外部文件复制到当前文件夹。</p><p>套索圈住手写内容或文字，拖右下角蓝色斜箭头，或点「缩放」选比例。圈住 PDF 印刷内容时，「缩放副本」会生成可移动的图片，原文保留。按住鼠标右键或笔侧键划过笔迹即可擦除。</p><p>右击纸张空白处或缩略图可添加空白页、选择模板。复制页面后，在同一份讲义的目标页右击「粘贴页面」，副本会排在它后面。右击选「恢复原样」去掉本页模板，保留批注。左侧文件夹栏可以新建笔记。点左上角文件名或右击文件、子文件夹可以改名。</p><p>点文件夹展开或折叠。新文件夹、空白 PDF 和导入都会放在当前目录。按 Shift 连选，按 ⌘ 或 Ctrl 逐项选择。右击可批量导出、重命名或删除。文件和子文件夹可从左下角回收站还原。</p><p>左上角切换文件栏。点「最近打开」可继续上次的讲义，再点一次返回文件夹。</p><p><b>换电脑接着讲</b>　两台电脑都在左侧选择百度网盘双向同步的同一个讲义文件夹，允许读写。翻页或缩放后，页码、页内位置和缩放会自动记在该目录的「Notability阅读进度」中。按 ⌘S 可立即写入。等网盘同步完成再打开讲义。若提前打开了，在左侧再点一次文件名即可。单独下载的 PDF 仍在本机记进度。</p><p>小红点表示保存异常。右上角页面按钮内可切换到目录。单击当前笔可展开或收起第二行，双击修改属性。长按后拖动可调整工具、颜色、笔宽和右上角按钮的顺序。智能图形开启时，较长的直线、轮廓清晰的大三角形和四边形松笔就能调。用直线工具可随笔转动，轻按直线快捷键（默认 L）可切换直线工具。写字时按住该键，能从已有顶点连续画辅助线，松键回到原工具。书写中途按下也能立即拉直。其他图形在终点稍停即可规整。抬笔前按 Esc 可保留原笔迹，识别后点浮动栏「手绘」也可恢复。用书写笔轻点图形边线可再次编辑。选中时点工具栏色点或线宽，只改变当前图形。手绘识别或用插入工具画好图形后，松笔即可拖动顶点、端点和图形内部。点空白处退出编辑，也可以在空白处直接起笔。三角形可一笔画完或分几笔连画，最后一边停笔即可。双击书写笔可调停笔时间或关闭。按住 Shift 可临时识别小图形。单击颜色或笔宽即可选用，双击可修改。右击工具可隐藏或固定，更多工具里仍可选用。直线工具可吸附到已有批注图形的端点、中点和垂足。绿色提示只在作图时出现，按住 Option 临时关闭吸附。</p><p>选中后点空白处或按空格即可取消，未选中时按住空格拖动页面。右击页面缩略图可清空该页批注。激光在最后一次抬笔后 1 秒清除。</p><p>选择工具可点选或自由圈选。没有圈到批注时可复制该处原页图像。复制后再圈出目标位置，点「粘贴」，也可以在纸上右击「粘贴到这里」。贴好的内容仍可拖动。画三角形时，按 Option 画等腰，按 Shift 画等边。拖动任一顶点只改变该点，按住 Shift 等比缩放，松开恢复自由调整。拖动线段任一端可绕另一端转动，Shift 按 45° 取向。选中图片可拖边缩放、转动和收藏，点「插入 → 收藏夹」可重复用。图片、截图和坐标系都能点「固定」，固定后可直接在上面书写。用套索轻点图上无笔迹处，或右击图片选「取消固定」。清空本页批注会保留固定内容。</p>'
+ a.innerHTML='<p>个人本地 PDF 批注工具，非官方版本。选择电脑上的讲义文件夹，批注自动写回 PDF，阅读进度存入同一文件夹。</p><p><b>另页讲解</b>　用套索圈住 PDF 原题，点「另页讲解」或按 Shift + Enter。原题截图会固定在新页上方，不含手写批注。点下方「回原题」往返。讲解页随当前 PDF 一起保存。</p><p><b>辅助线</b>　画好三角形或线段后点「辅助线」。小图里选顶点再点作图方式，蓝线会按当前图形生成。之后各条线可以独立移动，整次作图能一次撤销。</p><p>左侧选择文件夹，点开 PDF 即可书写。已授权的 PDF 会在原位置自动保存。要保留原文件，先用「⋯ → 另存为」。导入按钮会把外部文件复制到当前文件夹。</p><p>套索圈住手写内容或文字，拖右下角蓝色斜箭头，或点「缩放」选比例。圈住 PDF 印刷内容时，「缩放副本」会生成可移动的图片，原文保留。按住鼠标右键或笔侧键划过笔迹即可擦除。</p><p>右击纸张空白处或缩略图可添加空白页、选择模板。复制页面后，在同一份讲义的目标页右击「粘贴页面」，副本会排在它后面。右击选「恢复原样」去掉本页模板，保留批注。左侧文件夹栏可以新建笔记。点左上角文件名或右击文件、子文件夹可以改名。</p><p>点文件夹展开或折叠。新文件夹、空白 PDF 和导入都会放在当前目录。按 Shift 连选，按 ⌘ 或 Ctrl 逐项选择。右击可批量导出、重命名或删除。文件和子文件夹可从左下角回收站还原。</p><p>左上角切换文件栏。点「最近打开」可继续上次的讲义，再点一次返回文件夹。</p><p><b>换电脑接着讲</b>　两台电脑都在左侧选择百度网盘双向同步的同一个讲义文件夹，允许读写。翻页或缩放后，页码、页内位置和缩放会自动记在该目录的「Notability阅读进度」中。按 ⌘S 可立即写入。等网盘同步完成再打开讲义。若提前打开了，在左侧再点一次文件名即可。单独下载的 PDF 仍在本机记进度。</p><p>小红点表示保存异常。右上角页面按钮内可切换到目录。单击当前笔可展开或收起第二行，双击修改属性。长按后拖动可调整工具、颜色、笔宽和右上角按钮的顺序。智能图形开启时，较长的直线、轮廓清晰的大三角形和四边形松笔就能调。用直线工具可随笔转动，轻按直线快捷键（默认 L）可切换直线工具。写字时按住该键，能从已有顶点连续画辅助线，松键回到原工具。书写中途按下也能立即拉直。其他图形在终点稍停即可规整。抬笔前按 Esc 可保留原笔迹，识别后点浮动栏「手绘」也可恢复。用书写笔轻点图形边线可再次编辑。选中时点工具栏色点或线宽，只改变当前图形。手绘识别或用插入工具画好图形后，松笔即可拖动顶点、端点和图形内部。点空白处退出编辑，也可以在空白处直接起笔。三角形可一笔画完或分几笔连画，最后一边停笔即可。双击书写笔可调停笔时间或关闭。按住 Shift 可临时识别小图形。单击颜色或笔宽即可选用，双击可修改。右击工具可隐藏或固定，更多工具里仍可选用。直线工具可吸附到已有批注图形的端点、中点和垂足。绿色提示只在作图时出现，按住 Option 临时关闭吸附。</p><p>选中后点空白处或按空格即可取消，未选中时按住空格拖动页面。右击页面缩略图可清空该页批注。激光在最后一次抬笔后 1 秒清除。</p><p>选择工具可点选或自由圈选。没有圈到批注时可复制该处原页图像。复制后再圈出目标位置，点「粘贴」，也可以在纸上右击「粘贴到这里」。贴好的内容仍可拖动。画三角形时，按 Option 画等腰，按 Shift 画等边。拖动任一顶点只改变该点，按住 Shift 等比缩放，松开恢复自由调整。拖动线段任一端可绕另一端转动，Shift 按 45° 取向。选中图片可拖边缩放、转动和收藏，点「插入 → 收藏夹」可重复用。图片、截图和坐标系都能点「固定」，固定后可直接在上面书写。用套索轻点图上无笔迹处，或右击图片选「取消固定」。清空本页批注会保留固定内容。</p>'
  for(let [k,v] of [['选择 PDF','⌘O'],['保存','⌘S'],['另存为','⇧⌘S'],['撤销 / 重做','⌘Z / ⇧⌘Z'],['复制 / 粘贴','⌘C / ⌘V'],['微调选区','方向键']]){
  let row=el('div','keyrow'),kb=el('kbd');kb.textContent=v;row.append(k,kb);a.append(row)
  }
  modal('Notability · 使用帮助',a,[['快捷键设置',true],['关闭',false]]).then(v=>{if(v)shortcuts()})
 }
-bind('refresh12',()=>{renderTree12();scanUpdates(folder,true)})
+bind('refresh12',()=>{renderTree12()})
 
 function toolWidth(){return ({marker:'high',text:'text',erase:'erase',shape:'shape'})[tool]||'pen'}
 // Writing palette and per-tool presets
@@ -1723,7 +1723,7 @@ async function position26(link,count,local){
  if(!link)return local
  let shared
  try{
-  shared=await waitStorage26(latest26(link,count),cloud30.isHandle(link.root)?18000:1800)
+  shared=await waitStorage26(latest26(link,count),1800)
   link.sent=shared?.time||0
  }catch{link.issue=true}
  if(shared&&(!sane26(local)||local.index>=count||shared.time>=local.time))return shared
@@ -1771,13 +1771,6 @@ function queue26(doc,state){
  const link=doc?.book26
  if(!link||doc.deleted12||!sane26(state)||state.index>=pages.length||state.time<=link.sent)return
  if(!link.pending||state.time>link.pending.time)link.pending=state
- if(cloud30.isHandle(link.root)){
-   clearTimeout(link.timer30)
-   const delay=Math.min(4500,Math.max(1000,15000-(Date.now()-(link.queuedAt30||Date.now()))))
-   link.queuedAt30||=Date.now()
-   link.timer30=setTimeout(()=>{link.queuedAt30=0;send26(link)},delay)
-   return
- }
  return send26(link)
 }
 function setPosition26(doc,link,spot){
@@ -1794,9 +1787,8 @@ async function flush26(explicit=false){
  if(explicit===true&&link&&(!D.shown26||link.issue&&!link.pending))D.lastPlace25=null
  savePlace25()
  if(!link||link.slow)return
- clearTimeout(link.timer30);link.queuedAt30=0
  const job=send26(link)
- if(job)try{await waitStorage26(job,cloud30.isHandle(link.root)?30000:explicit===true?2000:850)}
+ if(job)try{await waitStorage26(job,explicit===true?2000:850)}
  catch{link.slow=link.issue=true}
  report26(link)
 }
@@ -2148,7 +2140,7 @@ const db=new Promise(resolve=>{
 })
 async function readDB(store,k){
  let d=await db;if(!d)return null
- return new Promise(resolve=>{try{let s=d.transaction(store).objectStore(store),r=k==null?s.getAll():s.get(k);r.onsuccess=()=>resolve(store==='records'?cloud30.hydrate(r.result):r.result);r.onerror=()=>resolve(null)}catch{resolve(null)}})
+ return new Promise(resolve=>{try{let s=d.transaction(store).objectStore(store),r=k==null?s.getAll():s.get(k);r.onsuccess=()=>resolve(r.result);r.onerror=()=>resolve(null)}catch{resolve(null)}})
 }
 async function writeDB(fn){
  let d=await db;if(!d)throw Error('本机草稿不可用')
@@ -2161,8 +2153,27 @@ function snapshot(){
 }
 let folder=null, autoTimer=0, writingJob=null
 const fileTypes=[{description:'PDF 文档',accept:{'application/pdf':['.pdf']}}]
-const lastKey30=h=>cloud30.isHandle(h)?'lastPath12/github/'+h.repoId:'lastPath12/local'
 const folderKey='zhishang.dualFolder.v1'
+const nativeFolder31=h=>h?.kind==='directory'&&typeof h.getFileHandle==='function'&&typeof h.values==='function'
+const nativeFile31=h=>h?.kind==='file'&&typeof h.getFile==='function'
+const localEntry31=row=>!!row&&(!row.h||nativeFile31(row.h))&&(!row.root||nativeFolder31(row.root))
+// An earlier web build could remember a remote directory. Retain only a real
+// local handle here. Never use a same-named PDF as the target of a draft.
+async function loadFolder31(){
+ const stored=await readDB('records',folderKey)
+ const last=nativeFolder31(stored)?stored:await readDB('records','paper.localFolder')
+ const root=nativeFolder31(last)?last:null
+ try{
+  await writeDB(s=>{
+   const r=s('records')
+   r.delete('paper.private.v1')
+   if(stored&&!nativeFolder31(stored)){
+    if(root)r.put(root,folderKey);else r.delete(folderKey)
+   }
+  })
+ }catch{}
+ return root
+}
 const joinPath=(path,leaf)=>[...path,leaf].join(' / ')
 const codeFail=code=>{throw new Error(code)}
 async function child(dir,name){
@@ -2184,7 +2195,7 @@ async function subdir(base,parts,create=false){
 const requests27=new WeakMap()
 async function hasAccess(h,ask=false){
  if(!h)return false
- if(!h.queryPermission)return true
+ if(!h.queryPermission)return nativeFolder31(h)||nativeFile31(h)
  const opt={mode:'readwrite'}
  try{
   const state=await h.queryPermission(opt)
@@ -2247,8 +2258,6 @@ function route(panel,icon,title,fn,remark=''){
  panel.append(btn);return btn
 }
 function para(panel,text,cls=''){let a=el('p',cls);a.textContent=text;panel.append(a);return a}
-let notice=null,scanID=0,installing=false,scannedAt=0
-function scanUpdates(){}
 async function digest7(text){
  return hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))))
 }
@@ -2267,7 +2276,7 @@ async function persist(){
  }
  return true
  }
- let doc=D,v=rev,save={session29:doc.session29,seq29:rev,pages:snapshot(),current,placeKey25:D.placeKey25,untitled:!!D.untitled,dirty:D.dirty,saved:D.saved,path:D.path,downloadName:D.downloadName,handle:D.skipHandle?null:(D.handle||null),plan:D.skipHandle?null:D.plan,source:D.skipHandle?null:D.source,issue:D.issue,conflict:D.conflict,time:D.time,size:D.size},info={name:D.name,id:D.id,time:Date.now(),count:pages.length,dirty:D.dirty,repoId:D.handle?.repoId},id=D.id
+ let doc=D,v=rev,save={session29:doc.session29,seq29:rev,pages:snapshot(),current,placeKey25:D.placeKey25,untitled:!!D.untitled,dirty:D.dirty,saved:D.saved,path:D.path,downloadName:D.downloadName,handle:D.skipHandle?null:(D.handle||null),plan:D.skipHandle?null:D.plan,source:D.skipHandle?null:D.source,issue:D.issue,conflict:D.conflict,time:D.time,size:D.size},info={name:D.name,id:D.id,time:Date.now(),count:pages.length,dirty:D.dirty},id=D.id
  doc.pendingSnapshot=true;doc.writing=true;doc.drafts29=(doc.drafts29||0)+1;status()
  try{
  const storeSnapshot=()=>writeDB(s=>{if(!doc.cached)s('docs').put(new Blob([doc.bytes],{type:'application/pdf'}),id)
@@ -2359,11 +2368,11 @@ function download(bytes,name){
 }
 function filename(){return D.untitled?D.name:D.name.replace(/\.pdf$/i,'')+'（副本）.pdf'}
 const autoDelay=1100
-function scheduleAuto(delay=cloud30.isHandle(D?.handle)?6500:autoDelay){
+function scheduleAuto(delay=autoDelay){
  clearTimeout(autoTimer)
  if(!D?.plan||!D.dirty||D.issue)return
  autoTimer=setTimeout(()=>{
- if(gesture||editing||busy||saving||writingJob||installing){scheduleAuto(400);return}
+ if(gesture||editing||busy||saving||writingJob){scheduleAuto(400);return}
  flushAuto()
  },delay)
 }
@@ -2432,8 +2441,7 @@ async function autoWrite(doc,v,data,manual){
  return !doc.dirty
  }catch(e){
  doc.conflict=['verify','conflict'].includes(e.message)||e.name==='NotFoundError'
- doc.cloudError=cloud30.isHandle(doc.handle)&&e.cloud&&e.message!=='conflict'?e.message:null
- doc.issue=doc.conflict?'文件已在别处更改':doc.cloudError?'未写入 GitHub 私库':e.message==='denied'||e.name==='NotAllowedError'?'需要写入权限':'未能自动保存'
+ doc.issue=doc.conflict?'文件已在别处更改':e.message==='denied'||e.name==='NotAllowedError'?'需要写入权限':'未能自动保存'
  if(doc===D){
  if(!gesture)await persist()
  say(doc.issue+'。'+(doc.failed?'请立即另存 PDF。':'已保留浏览器草稿。')+' 点右上角的保存按钮处理。',5000)
@@ -2444,9 +2452,8 @@ async function autoWrite(doc,v,data,manual){
 async function fixSave(){
  if(!D?.issue||saving||writingJob||busy)return
  const doc=D
- const ans=await modal(doc.issue,doc.cloudError||(doc.conflict?'文件已移动或被其他应用修改，自动保存已暂停。另存为可以保留当前笔记。':'需要文件写入权限。你也可以另存一份 PDF。'),[['取消',false],...(!doc.conflict?[[cloud30.isHandle(doc.handle)?'重试':'重新授权','retry']]:[]),...(cloud30.isHandle(doc.handle)?[['下载副本','download']]:[]),['另存为','as']])
+ const ans=await modal(doc.issue,doc.conflict?'文件已移动或被其他应用修改，自动保存已暂停。另存为可以保留当前笔记。':'需要文件写入权限。你也可以另存一份 PDF。',[['取消',false],...(!doc.conflict?[['重新授权','retry']]:[]),['另存为','as']])
  if(doc!==D||!ans)return
- if(ans==='download')return download(await buildPdf(doc,snapshot()),filename())
  if(ans==='retry')return flushAuto(true)
  return saveFile('as')
 }
@@ -2483,7 +2490,7 @@ async function saveFile(how='normal'){
   if(D===active&&D.book26){
    const link=D.book26
    if(link.issue)say('阅读进度未能写入同步文件夹，已保留本机记录。',4000)
-   else if(cloud30.isHandle(link.root)&&!D.dirty)say('已保存到 GitHub 私库');else if(link.sent)say('阅读进度已写入「Notability阅读进度」')
+   else if(link.sent)say('阅读进度已写入「Notability阅读进度」')
   }
  }
  else if(D.issue)await fixSave()
@@ -2493,14 +2500,8 @@ async function saveFile(how='normal'){
  saving=true;status()
  try{
  let h,base,time,size
- if(how==='github'||(cloud30.onCloud()&&(how==='normal'||how==='as'))){
- if(!cloud30.onCloud())return say('请先连接 GitHub 私库')
- const title=how==='as'?filename():doc.name
- const name=await name12('另存为',title.replace(/\.pdf$/i,''));if(!name)return
- const dir=await subdir(folder,currentDir12)
- h=(await outputFile(dir,asPDF12(name))).h
- }else if(window.showSaveFilePicker){
- let startIn=[doc.handle,folder].find(x=>x&&!cloud30.isHandle(x))
+ if(window.showSaveFilePicker){
+ let startIn=doc.handle||folder
  h=await window.showSaveFilePicker({suggestedName:filename(),types:fileTypes,...(startIn?{startIn}:{})})
  }else if(folder&&await hasAccess(folder,true)){
  const name=await name12('另存为',filename().replace(/\.pdf$/i,''));if(!name)return
@@ -2536,12 +2537,15 @@ async function saveFile(how='normal'){
 async function recent(id){
  let [raw,model,info]=await Promise.all([readDB('docs',id),readDB('records',id),readDB('index',id)])
  if(!raw||!model||!info){say('未找到此文档的本机草稿');return}
+ if((model.handle&&!nativeFile31(model.handle))||(model.plan?.root&&!nativeFolder31(model.plan.root))||(model.source&&!nativeFile31(model.source))){
+  Object.assign(model,{handle:null,source:null,plan:null,issue:null,conflict:false,saved:false,dirty:true})
+ }
  const key29=readTail29(model)
  await load({id,name:info.name,raw:new Uint8Array(await raw.arrayBuffer()),model})
  if(key29&&D?.id===id&&D.restored&&await persist()){try{localStorage.removeItem(key29)}catch{}}
 }
 async function openRecent(){
- let a=el('div','scroll'),list=((await readDB('index'))||[]).filter(r=>!r.repoId||cloud30.ready(r));list.sort((u,v)=>v.time-u.time)
+ let a=el('div','scroll'),list=(await readDB('index'))||[];list.sort((u,v)=>v.time-u.time)
  function display(){
  a.replaceChildren()
  if(!list.length){let p=el('p');p.textContent='还没有本机记录。打开 PDF 或试写后，草稿会保存在这里。';a.append(p)}
@@ -2786,10 +2790,9 @@ function demo(){return load({name:'勾股定理的应用.pdf',bytes:from64(L.sam
 function localPick(){$('pick').value='';$('pick').click()}
 async function pick(origin){
  if(busy||saving||gesture)return
- if(cloud30.onCloud()&&await hasAccess(folder))return import12()
  if(!window.showOpenFilePicker)return localPick()
  try{
- let [h]=await window.showOpenFilePicker({types:fileTypes,multiple:false,startIn:[origin,folder,D?.handle].find(h=>h?.kind&&!cloud30.isHandle(h))})
+ let [h]=await window.showOpenFilePicker({types:fileTypes,multiple:false,startIn:origin?.kind?origin:folder||D?.handle||undefined})
  if(h)await openFile12(h)
  }catch(e){if(e.name!=='AbortError')localPick()}
 }
@@ -2800,7 +2803,7 @@ document.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('drop').hidden=true})
 document.addEventListener('drop',action(async e=>{e.preventDefault();$('drop').hidden=true;if(dialog.open||gesture||busy)return
  let file=e.dataTransfer.files[0],h;if(!file)return
- if((e.target.closest('#library12')||cloud30.onCloud())&&folder&&/\.pdf$/i.test(file.name))return importFiles12(Array.from(e.dataTransfer.files).filter(f=>/\.pdf$/i.test(f.name)))
+ if(e.target.closest('#library12')&&folder&&/\.pdf$/i.test(file.name))return importFiles12(Array.from(e.dataTransfer.files).filter(f=>/\.pdf$/i.test(f.name)))
  if(isPhoto9(file)){
  let pg=document.elementFromPoint(e.clientX,e.clientY)?.closest('.paper')?.pg
  return insertPhoto9(file,pg||pages[current],pg?point(e,{pg}):null)
@@ -4647,7 +4650,7 @@ window.addEventListener('keydown',e=>{
  if(handled)e.preventDefault()
 })
 window.addEventListener('keyup',e=>{if(ruler23?.code===(e.code||e.key.toLowerCase()))releaseLine23();if(eraseHotkey?.code===(e.code||e.key.toLowerCase()))releaseErase();if(e.key===' '){space=false;view.classList.remove('move');hoverAgain()}})
-window.addEventListener('beforeunload',e=>{if(D?.dirty||saving||writingJob||installing||editing||gesture||renaming14||cloud30.busy()){e.preventDefault();e.returnValue=''}})
+window.addEventListener('beforeunload',e=>{if(D?.dirty||saving||writingJob||editing||gesture||renaming14){e.preventDefault();e.returnValue=''}})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&D){if(gesture)finishInterrupted(null);finishText();if(D.dirty){persist();if(D.plan)flushAuto()}}})
 const isLine10=t=>['line','dash','arrow'].includes(t)
 const lineOf10=s=>s?.list.length===1&&isLine10(s.list[0].t)&&s.list[0].p.length===2?s.list[0]:null
@@ -5390,7 +5393,7 @@ async function recentRows16(frag){
  await historyQueue16
  const rows=await readDB('records',historyKey16)
  if(Array.isArray(rows))historyList16=rows
- historyList16=historyList16.filter(x=>(!cloud30.isHandle(x.h)||cloud30.ready(x.h))&&!x.rel?.slice(0,-1).some(internal27))
+ historyList16=historyList16.filter(x=>localEntry31(x)&&!x.rel?.slice(0,-1).some(internal27))
  if(!historyList16.length){para(frag,'打开过的讲义会显示在这里。','emptyTree12');return}
  for(const item of historyList16){
  const here=item.h?await same16(item.h,D?.handle):D?.id===item.id&&!D.handle
@@ -5456,9 +5459,9 @@ async function makeFolder12(){
 }
 async function chooseFolder(){
  if(busy||gesture||fileBusy12||saving)return
- if(!window.showDirectoryPicker){say('请用桌面版 Chrome 或 Edge 连接本地文件夹');return}
+ if(!window.showDirectoryPicker){say('请用桌面版 Chrome 或 Edge 连接本地文件夹。也可先打开单份 PDF。',4500);return localPick()}
  try{
- const next=await window.showDirectoryPicker({id:'zhishang7',mode:'readwrite',...(folder&&!cloud30.isHandle(folder)?{startIn:folder}:{})})
+ const next=await window.showDirectoryPicker({id:'zhishang7',mode:'readwrite',...(folder?{startIn:folder}:{})})
  if(internal27(next.name))return say('请选择存放 PDF 的上级文件夹。')
  if(!await hasAccess(next,true))return say('没有取得文件夹的读写权限')
  if(!await flushForSwitch())return
@@ -5466,10 +5469,10 @@ async function chooseFolder(){
  clearPicked19();expanded12.clear();pinned12.clear();currentDir12=[];historyView16=false;showStars12=false
  await pageDB12('pins12',[]);await pageDB12('lastPath12/local',[])
  }
- folder=next;cloud30.paint();scanID++;notice=null;scannedAt=0
+ folder=next
  await pageDB12(folderKey,folder)
  await refreshPosition26(D)
- await syncFile12(D);await renderTree12();scanUpdates(folder,true)
+ await syncFile12(D);await renderTree12()
  }catch(e){if(e.name!=='AbortError')say('无法连接文件夹，请检查读写权限。')}
 }
 async function openFile12(h,authorizedRoot=null,ask=true){
@@ -5507,7 +5510,7 @@ async function syncFile12(doc,track=false){
  if(rel){
  expand12(rel.slice(0,-1))
  if(!pinned12.has(activePath12))showStars12=false
- if(ready12)await pageDB12(lastKey30(folder),rel)
+ if(ready12)await pageDB12('lastPath12/local',rel)
  }
  if(ready12){
  await renderTree12()
@@ -5516,7 +5519,6 @@ async function syncFile12(doc,track=false){
 }
 async function importFiles12(files,handles=[]){
  if(busy||gesture||fileBusy12||saving||!files.length)return
- if(cloud30.isHandle(folder)&&!cloud30.onCloud())return cloud30.connect()
  if(!folder)return handles[0]?openFile12(handles[0]):sourceFile(files[0])
  const dst=await subdir(folder,currentDir12)
  let first,failed=0
@@ -5538,22 +5540,21 @@ async function importFiles12(files,handles=[]){
  }finally{fileBusy12=false}
  showStars12=false;await renderTree12()
  if(first)await openFile12(first)
- if(failed)say(failed+' 份文件未能导入。'+(cloud30.onCloud()&&cloud30.warning()||'请检查格式或权限。'),4800)
+ if(failed)say(failed+' 份文件未能导入，请检查格式或权限')
 }
 async function import12(){
  if(busy||gesture||saving||fileBusy12)return
- if(cloud30.isHandle(folder)&&!cloud30.onCloud())return cloud30.connect()
  if(!folder||!await hasAccess(folder))return pick()
- if(cloud30.onCloud()||!window.showOpenFilePicker){$('addLocal12').value='';$('addLocal12').click();return}
+ if(!window.showOpenFilePicker){$('addLocal12').value='';$('addLocal12').click();return}
  try{
  const dir=await subdir(folder,currentDir12)
- let handles=await window.showOpenFilePicker({types:fileTypes,multiple:true,...(cloud30.isHandle(dir)?{}:{startIn:dir})})
+ let handles=await window.showOpenFilePicker({types:fileTypes,multiple:true,startIn:dir})
  await importFiles12(await Promise.all(handles.map(h=>h.getFile())),handles)
  }catch(e){if(e.name!=='AbortError')say('无法导入文件，请检查是否已下载到本机。')}
 }
 function pin12(path){
  if(pinned12.has(path))pinned12.delete(path);else pinned12.add(path)
- pageDB12(cloud30.onCloud()?'pins12/github/'+folder.repoId:'pins12',[...pinned12]);renderTree12()
+ pageDB12('pins12',[...pinned12]);renderTree12()
 }
 function addPDFRow12(container,entry,depth=0){
  const {h,parts}=entry,path=[...parts,h.name].join('/'),chosen=activePath12===path
@@ -5593,12 +5594,13 @@ async function drawDir12(dir,parts,target,token){
  if(opened)try{await drawDir12(h,sub,target,token)}catch{para(target,'未能读取此目录','emptyTree12')}
  }
  if(!entries.length){
- if(cloud30.onCloud()){
- const intro=el('div','treeIntro12')
- btn12(intro,'FileInput','导入 PDF',import12,'connect12').textContent='导入 PDF'
- para(intro,'也可以把 PDF 拖到这里。批注和阅读进度会自动保存到私库。')
- target.append(intro)
- }else para(target,parts.length?'空文件夹':'拖入 PDF 或点击上方导入','emptyTree12')
+ if(parts.length)para(target,'空文件夹','emptyTree12')
+ else{
+  const intro=el('div','treeIntro12')
+  btn12(intro,'FileInput','导入 PDF',import12,'connect12').textContent='导入 PDF'
+  para(intro,'也可以把 PDF 拖到这里。')
+  target.append(intro)
+ }
  }
 }
 async function renderTree12(){
@@ -5606,7 +5608,7 @@ async function renderTree12(){
  let token=++treeId12,root=folder,frag=document.createDocumentFragment()
  let ok=root&&await hasAccess(root)
  if(token!==treeId12)return
- $('rootName12').textContent=cloud30.isHandle(root)?'我的讲义':root?.name||'我的讲义'
+ $('rootName12').textContent=root?.name||'我的讲义'
  $('root12').title=root?.name||'选择讲义文件夹'
  $('recentFilter16').setAttribute('aria-pressed',String(historyView16))
  $('filesPath12').textContent=historyView16||showStars12?'‹ 全部文件':currentDir12.length?'‹ 根目录':'文件夹'
@@ -5620,21 +5622,20 @@ async function renderTree12(){
  else if(!ok){
  let intro=el('div','treeIntro12')
  intro.innerHTML=ic('FolderOpen')
- let b=btn12(intro,'Plus',root?'重新连接':'选择文件夹',async()=>{
+ let b=btn12(intro,'Plus',root?'重新连接':'选择本地文件夹',async()=>{
  if(root){
- if(cloud30.isHandle(root))return cloud30.connect()
  if(!await hasAccess(root,true))return say('文件夹权限未开启，可在浏览器里允许访问，或点上方文件夹更换目录。',4200)
  if(D?.demo&&!D.dirty)await reopenLast12(root)
  else await refreshPosition26(D)
- if(root===folder){await renderTree12();scanUpdates()}
+ if(root===folder){await renderTree12()}
  return
  }
  return chooseFolder()
  },'connect12')
- b.textContent=root?'重新连接':'选择文件夹'
- para(intro,cloud30.isHandle(root)?'连接 GitHub 后打开私库讲义。':root?'若浏览器提供「始终允许」，选它可减少重复授权。':'选择本地文件夹，或点上方「GitHub 私库」跨设备接着写。')
+ b.textContent=root?'重新连接':'选择本地文件夹'
+ para(intro,root?'若浏览器提供「始终允许」，选它可减少重复授权。':'选择存放 PDF 的文件夹。批注和阅读进度自动保存在本地。')
  frag.append(intro)
- if(D){let row=el('div','fileLine12 selected12'),btn=btn12(row,'FileText',D.name,()=>{},'fileItem12'),lab=el('span');lab.textContent=D.name.replace(/\.pdf$/i,'');btn.append(lab);btn.onclick=action(renameActive14);frag.append(row)}
+ if(D&&!D.demo){let row=el('div','fileLine12 selected12'),btn=btn12(row,'FileText',D.name,()=>{},'fileItem12'),lab=el('span');lab.textContent=D.name.replace(/\.pdf$/i,'');btn.append(lab);btn.onclick=action(renameActive14);frag.append(row)}
  }else if(showStars12){
  for(const path of pinned12){
  const parts=path.split('/'),name=parts.pop()
@@ -5647,7 +5648,7 @@ async function renderTree12(){
  if(token===treeId12){let y=tree12.scrollTop;tree12.replaceChildren(frag);paintPicked19();tree12.scrollTop=y}
 }
 async function reopenLast12(root){
- const doc=D,rel=await readDB('records',lastKey30(root))
+ const doc=D,rel=await readDB('records','lastPath12/local')||await readDB('records','lastPath12')
  if(!rel?.length||rel.slice(0,-1).some(internal27))return
  try{
  const dir=await subdir(root,rel.slice(0,-1)),h=await fileAt(dir,rel.at(-1))
@@ -5655,14 +5656,12 @@ async function reopenLast12(root){
  }catch{}
 }
 async function initTree12(){
- pinned12=new Set(await readDB('records',cloud30.onCloud()?'pins12/github/'+folder.repoId:'pins12')||[])
+ pinned12=new Set(await readDB('records','pins12')||[])
  ready12=true
  await syncFile12(D)
- if(folder)scanUpdates(folder,true)
 }
 function rootMenu12(anchor){
  if(!folder)return chooseFolder()
- if(cloud30.isHandle(folder))return menu(anchor,[['Folder12','管理 GitHub 私库',()=>cloud30.manage(anchor)],['FolderOpen','切换到本地文件夹',chooseFolder],['RefreshCw','刷新私库',cloud30.reload],['FolderClock','找回草稿',openRecent]])
  menu(anchor,[['FolderOpen','更换文件夹',chooseFolder],['FileInput','选择其他 PDF',()=>pick(),'⌘O'],['RefreshCw','刷新',()=>renderTree12()],['FolderClock','找回草稿',openRecent]])
 }
 // Rebind only verified handles. Never write a draft to a new path just because its name matches.
@@ -6015,7 +6014,6 @@ async function renameActive14(){
  }
  const rel=await relative(h)
  if(rel?.length)return rename14({h,dir:await subdir(folder,rel.slice(0,-1)),parts:rel.slice(0,-1)})
- if(cloud30.isHandle(h))return say('请先在左侧进入 GitHub 私库。')
  if(!window.showDirectoryPicker)return say('请先在左侧连接这份文件所在的文件夹。')
  const ok=await modal('重命名 PDF','请先选择「'+h.name+'」所在的文件夹，以便修改文件名。',[['取消',false],['选择所在文件夹',true]])
  if(!ok||doc!==D)return
@@ -6113,10 +6111,10 @@ async function rename14({h,dir,parts,outside=false},preset19=null){
  await persist()
  }
  if(!outside){
- const last=await readDB('records',lastKey30(folder))
- if(affected)await pageDB12(lastKey30(folder),newRel)
- else if(last?.length&&applies14(last.join('/'),from))await pageDB12(lastKey30(folder),map(last.join('/')).split('/'))
- pinned12=new Set([...pinned12].map(map));await pageDB12(cloud30.onCloud()?'pins12/github/'+folder.repoId:'pins12',[...pinned12])
+ const last=await readDB('records','lastPath12/local')
+ if(affected)await pageDB12('lastPath12/local',newRel)
+ else if(last?.length&&applies14(last.join('/'),from))await pageDB12('lastPath12/local',map(last.join('/')).split('/'))
+ pinned12=new Set([...pinned12].map(map));await pageDB12('pins12',[...pinned12])
  if(isDir){
  expanded12=new Set([...expanded12].map(map))
  if(currentDir12.length)currentDir12=map(currentDir12.join('/')).split('/')
@@ -6211,8 +6209,8 @@ async function trashOne19({h,dir,parts},root,doc){
   if(applies14(currentDir12.join('/'),path))currentDir12=parts.slice()
   expanded12=new Set([...expanded12].filter(p=>!applies14(p,path)))
  }
- const last=await readDB('records',lastKey30(folder))
- if(open||last?.length&&applies14(last.join('/'),path))await pageDB12(lastKey30(folder),[])
+ const last=await readDB('records','lastPath12/local')
+ if(open||last?.length&&applies14(last.join('/'),path))await pageDB12('lastPath12/local',[])
  await changeHistoryPath16(root,path,null)
  return item
 }
@@ -6271,7 +6269,7 @@ async function restoreOne19(item){
   const f=await handle.getFile()
   Object.assign(D,{plan:{direct12:true,root,parts:dirParts},handle,deleted12:false,name:f.name,saved:true,path:joinPath(dirParts,f.name),time:f.lastModified,size:f.size})
   await retarget26(D)
-  activePath12=rel.join('/');await pageDB12(lastKey30(folder),rel);await remember16(D,root,rel);status()
+  activePath12=rel.join('/');await pageDB12('lastPath12/local',rel);await remember16(D,root,rel);status()
  }
  showStars12=false;historyView16=false;expand12(parts)
  if(partial)codeFail('partial')
@@ -6321,18 +6319,16 @@ bind('restore12',()=>restore12(lastTrash12))
 if(innerWidth<=760||!pref.sidebar)document.body.classList.add('noside')
 setEdge(pref.edge||'top',false)
 all('[data-tip]').forEach(b=>tip(b,b.dataset.tip));updateKeys();syncToolbar()
-cloud30.start()
-folder=await readDB('records',folderKey)
-await cloud30.restore()
-const recentIndex16=((await readDB('index'))||[]).filter(r=>!r.repoId||cloud30.ready(r)).sort((a,b)=>b.time-a.time)
-const opening16=(await readDB('records',historyKey16))?.[0]
+const recentIndex16=((await readDB('index'))||[]).sort((a,b)=>b.time-a.time)
+folder=await loadFolder31()
+const opening16=(await readDB('records',historyKey16))?.find(localEntry31)
 const resume16=opening16&&recentIndex16.find(v=>v.id===opening16.id)
 if(resume16&&(resume16.dirty||!opening16.h))await recent(resume16.id)
-if(!D&&opening16?.h&&(!cloud30.isHandle(opening16.h)||cloud30.ready(opening16.h))){
+if(!D&&opening16?.h){
  try{await recentFile27(opening16,false)}catch{}
 }
 if(!D){
- const last=recentIndex16[0]
+ const last=recentIndex16.find(r=>!r.repoId)
  if(last?.dirty||(!folder&&last&&!last.id.startsWith('folder/')))await recent(last.id)
 }
 if(!D&&folder&&await hasAccess(folder))await reopenLast12(folder)
