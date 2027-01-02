@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="jingye-app" content="JingyePDF">
-<meta name="jingye-version" content="4.0.1">
+<meta name="jingye-version" content="4.0.2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; connect-src blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -973,7 +973,7 @@ body.m-active #appTabs button{min-height:32px}
 <nav id="appTabs" aria-label="PDF 工具"><button id="mTabClean" aria-pressed="true"><i data-m="clean"></i>去水印</button><button id="mTabJoin" aria-pressed="false"><i data-m="merge"></i>合并 PDF</button><button id="mTabExtract" aria-pressed="false"><i data-m="list"></i>提取 PDF</button></nav>
 
 <!-- /merge:tabs -->
- <div class="hrow"><span class="privacy"><i data-i="shield"></i>离线版 · 仅在本机处理</span><button id="updates" class="link" title="净页 4.0.1">更新</button><button id="help" class="outline"><i data-i="help"></i>使用说明</button></div>
+ <div class="hrow"><span class="privacy"><i data-i="shield"></i>离线版 · 仅在本机处理</span><button id="updates" class="link" title="净页 4.0.2">更新</button><button id="help" class="outline"><i data-i="help"></i>使用说明</button></div>
 </header>
 <!-- merge:panel -->
 <main id="joiner" aria-label="合并 PDF" hidden>
@@ -1056,7 +1056,7 @@ body.m-active #appTabs button{min-height:32px}
  <p id="mAllowName"></p><p>浏览器要求单独授权。全部通过后才会开始写入。</p>
  <div class="m-actions"><button id="mStop" class="outline">取消</button><button id="mProceed" class="primary">继续授权</button></div>
 </dialog>
-<dialog id="mWhy"><div class="dia"><h2>原件只读</h2><p id="mWhyText"></p><div class="actions"><a id="mStandalone" href="https://haleyjen-jingye.netlify.app/#merge" target="_blank" rel="noopener">单独打开</a><button id="mWhyClose" class="primary">知道了</button></div></div></dialog>
+<dialog id="mWhy"><div class="dia"><h2>原件只读</h2><p id="mWhyText"></p><div class="actions"><a id="mStandalone" href="https://haleyjen.github.io/jingye/#merge" target="_blank" rel="noopener">单独打开</a><button id="mWhyClose" class="primary">知道了</button></div></div></dialog>
 
 <dialog id="mEraseConfirm" aria-labelledby="mEraseTitle" aria-describedby="mEraseHint">
  <h2 id="mEraseTitle"></h2>
@@ -1236,7 +1236,7 @@ body.m-active #appTabs button{min-height:32px}
  <div class="actions"><button class="outline" id="locate">查看所在页</button><button class="outline" id="oneImage">保存图片</button><button class="primary" id="togglePic">勾选移除</button></div></div></dialog>
 <input id="newVersion" type="file" accept=".html,.htm,text/html" hidden>
 <dialog id="updateDialog"><div class="dia"><div class="subhead"><h2>本地更新</h2><button class="icon" data-close aria-label="关闭更新"><i data-i="x"></i></button></div>
-<p>当前版本为 <strong>净页 4.0.1</strong>。拿到新版 HTML 后，在这里选择文件就能比对版本。更新无需联网，PDF 文件不受影响。</p>
+<p>当前版本为 <strong>净页 4.0.2</strong>。拿到新版 HTML 后，在这里选择文件就能比对版本。更新无需联网，PDF 文件不受影响。</p>
 <p class="block" id="updateTip">请选择可信来源的新版净页 HTML 文件。</p>
 <div class="actions"><button class="outline" id="newPick">选择新版文件</button><button hidden class="primary" id="replaceApp">更新本机文件</button><button hidden class="primary" id="newCopy">保存新版</button></div>
 <p id="newMsg" style="margin-top:14px;font-size:14px"></p>
@@ -2728,7 +2728,7 @@ $('testEngine').onclick=async()=>{
  }catch(e){txt('statusTest','未通过 · '+e.message+'。请使用最新版 Chrome 或 Edge 在本机打开下载好的文件。')}
  finally{job?.stop();b.disabled=false}
 };
-const VERSION=[4,0,1];
+const VERSION=[4,0,2];
 let candidate=null;
 function appVersion(html){
  if(!html.includes('<meta name="jingye-app" content="JingyePDF">')||!html.trimEnd().endsWith('<!-- JingyePDF:complete -->'))return null;

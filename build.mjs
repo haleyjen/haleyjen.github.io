@@ -19,36 +19,23 @@ function build(html) {
   html = replaceBlock(html,'离线版 · 仅在本机处理','<button id="help"', '仅在本机处理</span><span class="privacy" title="重新打开此网址即可使用已发布的新版">v'+version+'</span>')
   html = replaceBlock(html,'<input id="newVersion"', '<dialog id="saveAgain"', '')
   html = replaceBlock(html,'const VERSION=[', "$('resave').onclick", '')
-  html = html.replace('https://haleyjen-jingye.netlify.app/#merge','/#merge')
+  html = html.replace('https://haleyjen.github.io/jingye/#merge','#merge')
     .replace('请使用最新版 Chrome 或 Edge 在本机打开下载好的文件。','请用最新版 Chrome 或 Edge 重新打开此网址。')
   requireThat(!/chatgpt\.site|id="updateDialog"|id="newVersion"|id="updates"|(?:src|href)=["'](?:\/\/|https?:)/i.test(html), 'Review external links and local updater')
-  requireThat(html.includes('id="mStandalone" href="/#merge"') && html.includes('id="appTabs"') && html.includes('id="help"') && html.includes('id="saveAgain"'), 'Missing controls')
+  requireThat(html.includes('id="mStandalone" href="#merge"') && html.includes('id="appTabs"') && html.includes('id="help"') && html.includes('id="saveAgain"'), 'Missing controls')
   requireThat(html.includes(payload), 'Embedded assets changed')
   const scripts=[...html.matchAll(/<script(?: type="text\/plain" id="(?:merge|extract)-worker")?>([\s\S]*?)<\/script>/g)]
   requireThat(scripts.length===5, 'Unexpected scripts')
   for (const [,js] of scripts) new Function(js)
-  return {html,version,policy}
+  return {html,version}
 }
 
 const source=readFileSync('app.html','utf8')
-const {html,version,policy}=build(source)
+const {html,version}=build(source)
 assert.throws(()=>build(source.slice(0,-50)))
 assert.throws(()=>build(source.replace("connect-src blob: data:", "connect-src *")))
 assert.throws(()=>build(source.replace('<button id="help"', '<button id="changed"')))
-const headers=[
-  '/*',
-  '  Cache-Control: private, no-store, max-age=0, must-revalidate',
-  '  Netlify-CDN-Cache-Control: no-store',
-  '  X-Content-Type-Options: nosniff',
-  '  X-Frame-Options: DENY',
-  '  Referrer-Policy: no-referrer',
-  '  X-Robots-Tag: noindex, nofollow, noarchive',
-  '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
-  "  Content-Security-Policy: "+policy+"; frame-ancestors 'none'",
-  ''
-].join('\n')
 mkdirSync('dist',{recursive:true})
-assert.ok(readdirSync('dist').every(f=>['_headers','index.html'].includes(f)))
+assert.ok(readdirSync('dist').every(f=>f==='index.html'))
 writeFileSync('dist/index.html',html)
-writeFileSync('dist/_headers',headers)
 console.log('Jingye '+version+', '+Buffer.byteLength(html)+' bytes. Local assets and CSP checked.')

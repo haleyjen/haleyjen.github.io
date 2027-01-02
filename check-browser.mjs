@@ -4,14 +4,13 @@ import { strict as assert } from 'node:assert'
 import { createServer } from 'node:http'
 import { execFileSync } from 'node:child_process'
 const site=readFileSync('dist/index.html')
-const headers=Object.fromEntries(readFileSync('dist/_headers','utf8').trimEnd().split('\n').slice(1).map(line=>{const i=line.indexOf(':');return [line.slice(0,i).trim(),line.slice(i+1).trim()]}))
 const server=createServer((req,res)=>{
-  if(req.url!=='/'||req.method!=='GET') return res.writeHead(404).end()
-  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8',...headers}).end(site)
+  if(req.url!=='/jingye/'||req.method!=='GET') return res.writeHead(404).end()
+  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(site)
 })
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 const live=process.env.CHECK_PUBLIC==='1'
-const origin=live?'https://haleyjen-jingye.netlify.app':'http://127.0.0.1:'+server.address().port
+const origin=live?'https://haleyjen.github.io/jingye':'http://127.0.0.1:'+server.address().port+'/jingye'
 const browser=await chromium.launch({channel:'chrome',headless:true})
 const page=await browser.newPage({acceptDownloads:true})
 page.setDefaultTimeout(18000)
@@ -108,8 +107,11 @@ async function checkFrame() {
 }
 
 try {
-  const entry=await page.goto(origin)
+  const entry=await page.goto(origin+'/')
   assert.equal(entry.status(),200)
+  assert.ok(site.equals(await entry.body()),'HTML differs from the verified local build')
+  assert.equal(await page.getAttribute('#mStandalone','href'),'#merge')
+  assert.equal(await page.locator('#mStandalone').evaluate(a=>a.href),origin+'/#merge')
   console.log('Chrome opened',live?'public release anonymously':'local build',entry.status())
   await page.click('#help')
   await page.click('#testEngine')
@@ -138,12 +140,7 @@ try {
   assert.deepEqual(errors,[])
   assert.deepEqual(outbound,[])
   const violations=await page.evaluate(()=>window.violations)
-  if(live){
-    const badge=await page.evaluate(()=>document.querySelector('script[data-nf-variant="public"]')?.src)
-    const blockedBadge=violations.filter(([directive,url])=>badge && directive==='script-src-elem' && (url===badge||url===new URL(badge).origin))
-    console.log('Chrome blocked public badge script',blockedBadge.length,'other CSP violations',violations.length-blockedBadge.length)
-    assert.equal(violations.length,blockedBadge.length)
-  }else assert.deepEqual(violations,[])
+  assert.deepEqual(violations,[])
   console.log('Browser checks passed with zero HTTP requests after the initial document.')
 } finally {
   console.log('Last UI status',await page.evaluate(()=>['mStat','mTitle','mResult','mRunText','xCount'].map(i=>document.getElementById(i)?.textContent?.slice(0,50))))
