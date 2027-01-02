@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4aI43HpCSfy9FqgAgKIIBaXNw7Qu1iKzfzL/SFXK+H4='; style-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FLMvbMX6uuKlRpnmYm3wv4xAmLokmPp/OOwDbV6OJGw='; style-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com https://suiji-login.haley22048.workers.dev/auth/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="description" content="随记，打开就能写的个人备忘。备忘加密后直接保存到 GitHub 私库，想看时再打开记录。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#c9edff">
@@ -210,10 +210,7 @@ html{scrollbar-gutter:auto}
 #gateInfo,.remotePath{overflow-wrap:anywhere}
 #join{width:100%;height:45px;border-radius:13px;margin-top:18px}
 #gateError{margin:14px 0 0}
-#repoChoice{background:#fbfdff;border:1px solid #d5dfeb;border-radius:12px;padding:12px;width:100%;font:inherit;color:var(--ink)}
-#tokenArea p{font-size:14px;color:#526a83;line-height:1.8;margin:6px 0 15px}
-#tokenArea a,#content a{display:inline-flex;align-items:center;gap:5px;color:#1d66c7;font-size:14px;font-weight:550;text-underline-offset:4px}
-#content a{margin-bottom:16px}
+#join{margin:5px 0 0;height:48px;background:#1e2b3c}#join:hover:enabled{background:#273d57}
 #gate .low{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .low button{font-size:14px;margin-top:14px;color:#416da8}
 #oldVersion{display:block;margin:16px auto 0;font-size:14px;color:#426587}
@@ -222,7 +219,7 @@ html{scrollbar-gutter:auto}
 #content .option{overflow-wrap:anywhere}
 .remember input{flex-shrink:0}
 #gate .passWrap{padding-right:14px}
-#tokenArea a:hover,#content a:hover{text-decoration-thickness:2px}
+#content a:hover{text-decoration-thickness:2px}
 @media(max-width:400px){#where{font-size:12px}.remember{font-size:13px}}
 </style>
 </head>
@@ -241,21 +238,15 @@ html{scrollbar-gutter:auto}
     <div class="gateTop"><i data-icon="lock"></i><h2 id="gateTitle">正在打开随记</h2></div>
     <p id="gateInfo" role="status"></p>
     <div id="connectUI" hidden>
-      <div id="tokenArea">
-        <a id="createToken" href="https://github.com/settings/personal-access-tokens/new?name=Suiji-Private&amp;contents=write" target="_blank" rel="noreferrer noopener">在 GitHub 创建细粒度令牌 ↗</a>
-        <p>只选存放随记的一个私库，将 Contents 设为 Read and write。该权限可读写整个所选仓库。令牌仅发给 GitHub。</p>
-        <div class="passWrap"><input id="token" type="password" aria-label="GitHub 细粒度令牌" placeholder="粘贴 GitHub 细粒度令牌" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
-      </div>
-      <select id="repoChoice" aria-label="选择私有仓库" hidden></select>
-      <button id="join" class="primary">连接私库</button>
+      <button id="join" class="primary">使用 GitHub 登录</button>
     </div>
     <div id="passUI" hidden>
       <div class="passWrap"><input id="secret" type="password" aria-label="随记密码" placeholder="输入原来的随记密码" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="reveal" class="icon" data-icon="eye" title="显示密码"></button></div>
-      <label class="remember"><input type="checkbox" id="remember" checked>在此设备记住授权和密钥，下次直接打开</label>
+      <label class="remember"><input type="checkbox" id="remember" checked>记住这台设备，下次直接打开</label>
       <button id="unlock" class="primary">打开随记</button>
     </div>
     <div id="gateError" hidden role="alert"></div>
-    <div class="low"><button id="goBack" hidden>重新选择私库</button><button id="retrySession" hidden>重试已记住的授权</button><button id="forgetSession" hidden>忘记此设备</button></div>
+    <div class="low"><button id="goBack" hidden>返回登录</button><button id="retrySession" hidden>重试已记住的授权</button><button id="forgetSession" hidden>忘记此设备</button></div>
   </section>
   <div id="desk" hidden>
   <div class="panel" id="writer">
@@ -402,17 +393,25 @@ function applyEdits(current,changes){
 // Data goes directly to the repository the current GitHub account owns.
 // No notes, drafts, or sync queues in browser storage.
 const filePath='data/suiji/notes.sjdata',maxSize=32*1024*1024;
-const join=$('join'),tokenInput=$('token'),choose=$('repoChoice'),openBtn=$('unlock'),secret=$('secret');
+const join=$('join'),openBtn=$('unlock'),secret=$('secret');
 const expanded=new Set(),where=$('locationStatus');
 const empty=()=>({notes:[],gone:[]});
 let ready=false,busy=false,checking=false,historyOpen=false,limit=40,menuAnchor=null,noticeTimer,rendered=0;
-let doc=empty(),notes=[],active=null,candidate=null,pendingGrant=null,device=null,lastRefresh=0,lastAttempt=null;
+let doc=empty(),notes=[],active=null,candidate=null,device=null,lastRefresh=0,lastAttempt=null;
 let writeIssue='',channel,session=0;
 const fail=code=>{throw Error(code)};
 function explain(e){
  const errors={
   owner:'此页面只允许站点所有者的 GitHub 账号连接。',
-  token:'令牌无效或已过期，请使用 GitHub 细粒度令牌。',
+  token:'GitHub 登录已失效，请重新登录。',
+  setup:'GitHub 应用没有配置完成，请用原账号重新登录。',
+  install:'尚未授权随记，请选择存放随记的私库。',
+  selection:'请为随记选择一个私库，不要勾选全部仓库。',
+  proof:'未能确认本次登录。请在原浏览器中重试，并允许会话存储和 Cookie。',
+  cancel:'已取消 GitHub 授权，你可以重新登录。',
+  frame:'请在浏览器中直接打开随记网页，再点击登录。',
+  network:'暂时无法连接登录服务，请检查网络后重试。',
+  client:'GitHub 应用需要重新配置。',
   access:'无法访问私库。请核对所选仓库和 Contents 读写权限。',
   none:'未找到已授权的个人私库。请在 GitHub 授权时只选一个自己的私有仓库。',
   notPrivate:'仓库未通过私有状态或所有者检查，已停止读写。',
@@ -432,7 +431,8 @@ function explain(e){
  return errors[e?.message]||'暂时无法完成操作，请稍后再试。'
 }
 function gateError(msg){$('gateError').textContent=msg;$('gateError').hidden=!msg}
-const validToken=t=>typeof t==='string'&&/^github_pat_[A-Za-z0-9_-]{30,300}$/.test(t);
+const validToken=t=>typeof t==='string'&&/^ghu_[A-Za-z0-9_.-]{16,1024}$/.test(t);
+const validRefresh=t=>typeof t==='string'&&/^ghr_[A-Za-z0-9_.-]{16,2048}$/.test(t);
 const validSha=s=>typeof s==='string'&&/^[a-f0-9]{40}$/.test(s);
 async function github(token,path,opt={}){
  if(!validToken(token))fail('token');
@@ -464,17 +464,8 @@ function owned(r,user){
   r.owner?.id===user.id&&r.owner.login===user.login&&r.full_name===user.login+'/'+r.name&&
   r.private===true&&r.visibility==='private'&&!r.fork&&!r.archived&&!r.disabled
 }
-async function discover(token){
- const user=await github(token,'/user');
- if(!user||user.type!=='User'||!Number.isSafeInteger(user.id)||!/^[a-zA-Z0-9-]{1,39}$/.test(user.login))fail('access');
- if(!siteOwner(user.login))fail('owner');
- const list=await github(token,'/user/repos?visibility=private&affiliation=owner&per_page=100');
- if(!Array.isArray(list))fail('access');
- const repos=list.filter(r=>owned(r,user)).map(r=>({id:r.id,name:r.name,full:r.full_name,userId:user.id,login:user.login}));
- if(!repos.length)fail('none');
- return repos
-}
 async function verify(g){
+ await ensureSession(g);
  const t=g.repo;
  if(!t||!/^[a-zA-Z0-9-]{1,39}$/.test(t.login)||!/^[a-zA-Z0-9_.-]{1,100}$/.test(t.name)||['.','..'].includes(t.name)||t.full!==t.login+'/'+t.name)fail('notPrivate');
  if(!siteOwner(t.login))fail('owner');
@@ -541,7 +532,7 @@ async function remember(g){
  const wrapping=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
  const iv=randomBytes(12);
  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:utf.encode('suiji/device/v1')},wrapping,
-   utf.encode(JSON.stringify({token:g.token,repo:g.repo,salt:g.salt})));
+   utf.encode(JSON.stringify({token:g.token,repo:g.repo,salt:g.salt,rotate:g.rotate,until:g.until})));
  await deviceStore('save',{wrapping,iv,data,key:g.key});
  device=true
 }
@@ -550,8 +541,8 @@ async function recall(){
  if(!entry)return null;
  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:entry.iv,additionalData:utf.encode('suiji/device/v1')},entry.wrapping,entry.data);
  const g=JSON.parse(decode.decode(raw));
- if(!validToken(g.token)||!entry.key||entry.key.extractable||!g.salt)fail('storage');
- return {...g,key:entry.key}
+ if(!entry.key||entry.key.extractable||!g.salt)fail('storage');
+ return {...g,token:validToken(g.token)?g.token:null,key:entry.key}
 }
 function fit(){draft.style.height='auto';draft.style.height=draft.scrollHeight+'px';state()}
 function state(){$('send').disabled=busy||!ready||!draft.value.trim()}
@@ -726,59 +717,157 @@ function showHistory(on){
  render()
 }
 $('historyBtn').onclick=()=>showHistory(!historyOpen);
+// This literal must be set by the site owner when publishing, never via a URL or local storage.
+const AUTH='https://suiji-login.haley22048.workers.dev/auth',proofKey='suiji.login.v2';
+const query=new URLSearchParams(location.hash.slice(1));
+const returning=query.has('suiji_code')||query.has('suiji_error');
+const retryLogin=location.hash==='#signin';
+if(returning||retryLogin)history.replaceState(null,'',location.pathname);
+const proofString=a=>b64(a).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+const validProof=s=>typeof s==='string'&&/^[\w-]{43}$/.test(s);
 function gate(title,info,step){
  $('gateTitle').textContent=title;$('gateInfo').textContent=info;
- $('connectUI').hidden=step!=='token'&&step!=='pick';
- $('tokenArea').hidden=step!=='token';choose.hidden=step!=='pick';
- $('passUI').hidden=step!=='pass';$('goBack').hidden=!['pick','pass'].includes(step);
- $('bird').hidden=step==='token';gateError('')
+ $('connectUI').hidden=step!=='login';$('passUI').hidden=step!=='pass';
+ $('goBack').hidden=step!=='pass';$('retrySession').hidden=$('forgetSession').hidden=true;
+ $('bird').hidden=false;gateError('')
 }
-function start(message=''){
- pendingGrant=null;candidate=null;tokenInput.value=secret.value='';reveal(false);
- choose.replaceChildren();join.textContent='连接私库';
- gate('连接 GitHub 私库','随记只读写你的 GitHub 私库，备忘和草稿都不会保存在本机。','token');
+function start(message='',reason=''){
+ candidate=null;secret.value='';reveal(false);
+ gate('登录随记','使用你的 GitHub 账号打开私库里的加密备忘。','login');
+ join.disabled=false;
+ const install=['install','selection','notPrivate','missing'].includes(reason);
+ join.textContent=install?'在 GitHub 核对私库授权':'使用 GitHub 登录';
+ join.onclick=()=>signIn(install);
+ if(device){
+  $('forgetSession').hidden=false;$('forgetSession').onclick=logout;
+  if(['offline','network'].includes(reason)){
+   $('retrySession').hidden=false;$('retrySession').onclick=()=>location.reload()
+  }
+ }
  gateError(message)
 }
 function working(on){
- for(const el of [openBtn,secret,tokenInput,join,choose,$('goBack'),$('remember')])el.disabled=on
+ for(const el of [openBtn,secret,join,$('goBack'),$('remember')])el.disabled=on
 }
 $('goBack').onclick=()=>start();
-tokenInput.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!e.repeat)join.click()};
-join.onclick=async()=>{
- if(join.disabled)return;
- working(true);gateError('');join.textContent='正在核对私库…';
+async function signIn(install=false){
+ join.disabled=true;gateError('');
  try{
-  if(!pendingGrant){
-   const token=tokenInput.value.trim();
-   const repos=await discover(token);
-   pendingGrant={token,repos};tokenInput.value='';
-   choose.replaceChildren(...repos.map(r=>new Option(r.full,String(r.id))));
-   if(repos.length>1){
-    gate('选择私库','选择存放原有随记的私有仓库。','pick');return
-   }
+  if(window.self!==window.top)fail('frame');
+  const verifier=proofString(randomBytes(32)),state=proofString(randomBytes(32));
+  const challenge=proofString(new Uint8Array(await crypto.subtle.digest('SHA-256',utf.encode(verifier))));
+  const proof=JSON.stringify({verifier,state,time:Date.now()});
+  sessionStorage.setItem(proofKey,proof);
+  if(sessionStorage.getItem(proofKey)!==proof)fail('proof');
+  const qs=new URLSearchParams({state,challenge});
+  if(install)qs.set('install','1');
+  join.textContent='正在前往 GitHub…';location.assign(AUTH+'/start?'+qs)
+ }catch(e){start(explain(e.message==='frame'?e:Error('proof')))}
+}
+addEventListener('pageshow',e=>{if(e.persisted&&!ready&&join.disabled&&!candidate)start('登录尚未完成，请重试。')});
+async function requestGrant(path,body){
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),35000);
+ let res,x;
+ try{
+  res=await fetch(AUTH+'/'+path,{method:'POST',headers:{'Content-Type':'application/json'},redirect:'error',signal:ac.signal,referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store',body:JSON.stringify(body)});
+  x=await res.json()
+ }catch{fail('network')}finally{clearTimeout(timer)}
+ if(!res.ok||x?.error)fail(x?.error||'network');
+ if(!validToken(x?.access)||!Number.isSafeInteger(x.ownerId)||!Number.isSafeInteger(x.id)||x.ownerId<1||x.id<1||
+    !/^[\w-]{1,39}$/.test(x.login)||!siteOwner(x.login)||!/^[\w.-]{1,100}$/.test(x.name)||['.','..'].includes(x.name))fail('owner');
+ if(x.expiresIn!=null&&(!Number.isSafeInteger(x.expiresIn)||x.expiresIn<=0||!validRefresh(x.refresh)))fail('token');
+ return {token:x.access,rotate:x.refresh||null,until:x.expiresIn?Date.now()+1000*x.expiresIn:0,
+  repo:{login:x.login,userId:x.ownerId,id:x.id,name:x.name,full:x.login+'/'+x.name}}
+}
+function sameTarget(a,b){return a&&b&&a.repo?.id===b.repo?.id&&a.repo.userId===b.repo.userId&&a.repo.full===b.repo.full}
+async function callback(){
+ let proof;
+ try{proof=JSON.parse(sessionStorage.getItem(proofKey));sessionStorage.removeItem(proofKey)}catch{fail('proof')}
+ if(!validProof(proof?.state)||!validProof(proof?.verifier)||!Number.isSafeInteger(proof.time)||Date.now()-proof.time>1800000||
+   Date.now()<proof.time||query.get('state')!==proof.state)fail('proof');
+ if(query.has('suiji_error'))fail(query.get('suiji_error'));
+ const code=query.get('suiji_code');
+ if(typeof code!=='string'||!/^[\w.-]{10,512}$/.test(code))fail('proof');
+ const g=await requestGrant('exchange',{code,verifier:proof.verifier});
+ const u=await github(g.token,'/user');
+ if(u.id!==g.repo.userId||u.type!=='User'||!siteOwner(u.login)||u.login!==g.repo.login)fail('owner');
+ return g
+}
+async function ensureSession(g){
+ if(!g.until||g.until>Date.now()+120000)return;
+ const update=async()=>{
+  let saved;
+  if(device&&g.key){
+   saved=await recall();
+   if(!sameTarget(saved,g)||saved.salt!==g.salt)fail('refresh');
+   if(saved.token!==g.token)Object.assign(g,{token:saved.token,rotate:saved.rotate,until:saved.until});
+   if(!g.until||g.until>Date.now()+120000)return
   }
-  const {token,repos}=pendingGrant;
-  const repo=repos.find(r=>String(r.id)===choose.value);
-  if(!repo)fail('none');
-  const vault=await fetchVault({token,repo});
-  candidate={token,repo,vault};pendingGrant=null;
-  gate('解锁随记',repo.full+' · 已找到加密记录，请输入原来的随记密码。','pass')
- }catch(e){
-  if(!pendingGrant||pendingGrant.repos.length===1)start(explain(e));else gateError(explain(e))
- }finally{
-  working(false);join.textContent='连接私库';
-  if(candidate&&matchMedia('(pointer:fine)').matches)secret.focus()
+  if(!validRefresh(g.rotate))fail('token');
+  const grant=await requestGrant('refresh',{refresh:g.rotate});
+  if(!sameTarget(grant,g))fail('notPrivate');
+  Object.assign(g,grant);
+  if(saved){
+   const latest=await recall();
+   if(!sameTarget(latest,saved)||latest.token!==saved.token)fail('refresh');
+   await remember(g)
+  }
+ };
+ if(navigator.locks)await navigator.locks.request('suiji.rotate.v2',update);else await update()
+}
+async function connect(){
+ let saved;
+ try{saved=await recall()}catch{}
+ device=!!saved;
+ if(!returning&&retryLogin){await signIn();return}
+ if(!returning&&(!saved||!validToken(saved.token))){start();return}
+ gate(returning?'正在确认 GitHub 账号':'正在打开随记','正在读取 GitHub 私库…','opening');
+ try{
+  const g=returning?await callback():saved;
+  const v=await fetchVault(g);
+  if(sameTarget(saved,g)&&saved.salt===v.box.salt){
+   try{
+    const data=await unlockData(v,saved.key,saved.salt);
+    await launch({...g,key:saved.key,salt:saved.salt},v,data,returning?'save':'same');return
+   }catch(e){if(e.message!=='secret')throw e}
+  }
+  candidate={grant:g,vault:v};
+  gate('解锁随记','已登录 '+g.repo.login+'。输入原来的随记密码，解锁私库里的记录。','pass');
+  if(matchMedia('(pointer:fine)').matches)secret.focus()
+ }catch(e){start(explain(e),e.message)}
+}
+function renew(){
+ if(!ready||busy)return;
+ if(draft.value.trim()){
+  openDialog('保留未发送的文字');
+  content.append(el('p','','在新标签页登录并勾选记住此设备，再回到本页重新发送。'));
+  const link=el('a','textBtn','在新标签页登录 GitHub');
+  link.href=location.pathname+'#signin';link.target='_blank';link.rel='noopener noreferrer';
+  content.append(link);return
  }
-};
+ closeDialog();signIn()
+}
+async function resume(){
+ if(!ready||busy)return;
+ try{
+  const saved=await recall(),seq=session;
+  if(!sameTarget(saved,active)||saved.salt!==active.salt||!validToken(saved.token))return;
+  const v=await fetchVault(saved),data=await unlockData(v,active.key,active.salt);
+  if(seq!==session||busy||!ready)return;
+  device=true;active=saved;setCurrent(v,data);render();
+  if($('dialogTitle').textContent==='保留未发送的文字'&&dlg.open)closeDialog();
+  warn(writeIssue?'已重新登录，请再次发送。':'');toast('已重新登录')
+ }catch{warn('登录没有完成，请重试。')}
+}
 openBtn.onclick=async()=>{
  if(openBtn.disabled||!candidate)return;
  if(!secret.value){gateError('请输入原来的随记密码。');secret.focus();return}
  working(true);openBtn.textContent='正在解锁…';gateError('');
  try{
-  const {repo,token,vault}=candidate,salt=vault.box.salt;
+  const {grant,vault}=candidate,salt=vault.box.salt;
   const key=await getKey(secret.value,salt);
   const data=await unlockData(vault,key,salt);
-  await launch({repo,token,key,salt},vault,data,$('remember').checked?'save':'forget')
+  await launch({...grant,key,salt},vault,data,$('remember').checked?'save':'forget')
  }catch(e){gateError(explain(e));secret.select()}
  finally{working(false);openBtn.textContent='打开随记'}
 };
@@ -788,12 +877,12 @@ function setCurrent(v,data){
 async function launch(g,v,data,mode){
  let msg='';
  if(mode==='save'){
-  try{await remember(g)}catch{msg=explain(Error('storage'))}
+  try{await remember(g);channel?.postMessage('signedIn')}catch{msg=explain(Error('storage'))}
  }else if(mode==='forget'){
   try{await deviceStore('forget');device=false}catch{msg='无法清除旧的设备授权，请检查浏览器设置。'}
  }
- session++;active=g;setCurrent(v,data);ready=true;candidate=null;pendingGrant=null;
- secret.value=tokenInput.value='';reveal(false);choose.replaceChildren();
+ session++;active=g;setCurrent(v,data);ready=true;candidate=null;
+ secret.value='';reveal(false);
  $('gate').hidden=true;$('gateInfo').textContent='';$('desk').hidden=$('topActions').hidden=false;
  draft.disabled=false;draft.value='';showHistory(false);fit();updateScroll();statusText();
  if(matchMedia('(pointer:fine)').matches)draft.focus({preventScroll:true});
@@ -807,20 +896,11 @@ async function init(){
   channel=new BroadcastChannel('suiji-private-session-v1');
   channel.onmessage=e=>{
    if(e.data==='signedOut'&&ready){session++;ready=false;active=null;draft.value='';location.reload()}
+   if(e.data==='signedIn'&&ready)resume();
    if(e.data==='updated'&&ready)refresh()
   }
  }catch{}
- let g;
- try{g=await recall()}catch{start();return}
- if(!g){start();return}
- device=true;gate('正在打开随记','正在读取 GitHub 私库…','opening');
- try{
-  const v=await fetchVault(g);
-  await launch(g,v,await unlockData(v,g.key,g.salt),'same')
- }catch(e){
-  start(explain(e));$('retrySession').hidden=false;$('retrySession').onclick=()=>location.reload();
-  $('forgetSession').hidden=false;$('forgetSession').onclick=logout
- }
+ await connect()
 }
 function statusText(){
  where.textContent=busy?'正在写入私库…':writeIssue?'未确认保存':checking?'正在同步…':'GitHub 私库';
@@ -837,7 +917,7 @@ function writeFailed(e){
  writeIssue=explain(e);
  const msg='未确认写入私库。'+writeIssue;
  problem(msg);warn(msg);
- if(['token','access'].includes(e.message))$('warning').append(button('更新令牌','',renew))
+ if(['token','access','refresh','selection','install'].includes(e.message))$('warning').append(button('重新登录','',renew))
 }
 function sentAlready(data,{old,next}){
  if(next)return data.notes.some(n=>n.id===next.id&&same(n,next));
@@ -903,7 +983,7 @@ async function refresh(manual=false){
  }catch(e){
   if(seq===session){
    warn('未能刷新记录。'+explain(e));
-   if(['token','access'].includes(e.message))$('warning').append(button('更新令牌','',renew))
+   if(['token','access','refresh','selection','install'].includes(e.message))$('warning').append(button('重新登录','',renew))
   }
  }finally{if(seq===session){checking=false;statusText()}}
 }
@@ -926,36 +1006,15 @@ function settings(){
  option('刷新私库记录','restore',()=>{closeDialog();refresh(true)});
  option('最近删除','trash',trashView);
  if(hasPrevious)option('导入旧版记录','up',previous);
- option('更新 GitHub 令牌','lock',renew);
+ option('重新登录 GitHub','lock',renew);
  option(device?'退出并忘记此设备':'退出随记','x',logout)
 }
 $('settings').onclick=$('where').onclick=settings;
-function renew(){
- if(!ready||busy)return;
- openDialog('更新 GitHub 令牌');
- const wrap=el('div','passWrap'),input=tokenInput.cloneNode();input.id='replacement';input.value='';
- wrap.append(input);content.append(el('p','',active.repo.full+' · 授权原来的私库，给 Contents 读写权限。'),$('createToken').cloneNode(true),wrap);
- content.querySelector('a').removeAttribute('id');
- const save=actions('更新',async()=>{
-  if(save.disabled)return;
-  save.disabled=true;input.disabled=true;
-  try{
-   const token=input.value.trim(),repos=await discover(token);
-   if(!repos.some(r=>r.id===active.repo.id&&r.full===active.repo.full&&r.userId===active.repo.userId))fail('notPrivate');
-   const g={...active,token},v=await fetchVault(g),data=await unlockData(v,g.key,g.salt);
-   if(device)await remember(g);
-   session++;checking=false;active=g;setCurrent(v,data);render();closeDialog();statusText();
-   warn(writeIssue?'已更新授权，请重新提交刚才未确认的操作。':'');toast('授权已更新')
-  }catch(e){problem(explain(e))}
-  finally{save.disabled=false;input.disabled=false}
- });
- input.focus()
-}
 async function logout(){
  if(busy)return;
  if(ready&&draft.value.trim()&&!confirm('尚有未发送的文字，退出后会丢失。继续退出？'))return;
  try{await deviceStore('forget')}catch{if(device){problem('无法清除已记住的授权，请检查浏览器的存储权限。');return}}
- session++;ready=false;active=null;notes=[];doc=empty();draft.value='';secret.value=tokenInput.value='';
+ session++;ready=false;active=null;notes=[];doc=empty();draft.value='';secret.value='';
  try{channel?.postMessage('signedOut')}catch{}
  location.reload()
 }

@@ -48,7 +48,7 @@ function authorize(app,f,origin){
  return jump(HUB+'/login/oauth/authorize?'+qs,flowCookie('oauth',f,nonce))
 }
 function stop(reason){throw Object.assign(new Error('GitHub authorization failed'),{reason})}
-async function gh(path,{body,token,oauth=false}={}){
+async function gh(path,{body=null,token=null,oauth=false}={}){
  const headers={'User-Agent':'Suiji-GitHub-Login',Accept:'application/json'};
  if(token)headers.Authorization='Bearer '+token;
  if(body)headers['Content-Type']=oauth?'application/x-www-form-urlencoded':'application/json';
@@ -124,7 +124,7 @@ async function handle(req,env){
   }
   if(method!=='GET'||!['start','register','installed','callback','status'].includes(route))return new Response('Not found',{status:404,headers:safe});
   if(route==='start'){
-   f={state:p.get('state'),challenge:p.get('challenge')};
+   f={step:'start',nonce:'',state:p.get('state'),challenge:p.get('challenge')};
    if(!valid(f.state)||!valid(f.challenge))return jump(HOME)
   }else if(route!=='status'){
    const step={callback:'oauth',installed:'install',register:'register'}[route];
