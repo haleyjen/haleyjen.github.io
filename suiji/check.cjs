@@ -4,14 +4,19 @@ const {randomUUID}=require('node:crypto');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright-core');
 const url='https://haleyjen.github.io/suiji/';
-const payload=fs.readFileSync(__dirname+'/index.html');
+const published=fs.readFileSync(__dirname+'/index.html');
+const staging=!published.includes('suiji.github.account')&&!published.includes("const AUTH='https://");
+const payload=staging?require('./account/prepare.cjs')('https://login.example.workers.dev/auth'):published;
+const auth=new URL(payload.toString('utf8').match(/const AUTH='([^']+)'/)[1]);
+assert(!payload.includes('github_pat_')&&!payload.includes('id="token"'));
+require('node:child_process').execFileSync(process.execPath,['--test',__dirname+'/worker/test.mjs'],{stdio:'inherit'});
 const pause=n=>new Promise(resolve=>setTimeout(resolve,n));
 async function verify(){
  let live=false;
  for(let attempt=0;attempt<32;attempt++){
   try{
    const res=await fetch(url+'?release='+process.env.GITHUB_SHA,{redirect:'error',signal:AbortSignal.timeout(10000)});
-   if(res.ok&&Buffer.from(await res.arrayBuffer()).equals(payload)){live=true;break}
+   if(res.ok&&Buffer.from(await res.arrayBuffer()).equals(published)){live=true;break}
   }catch{}
   await pause(5000)
  }
@@ -22,7 +27,7 @@ async function verify(){
    // The browser sees a simulated GitHub account and an isolated encrypted fixture.
    // Never issue any real API requests, even if a check fails.
    const {pbkdf2Sync,randomBytes,createCipheriv,createDecipheriv}=require('node:crypto');
-   const pass=randomUUID(),token='github_pat_'+randomUUID().replaceAll('-','');
+   const pass=randomUUID(),token='ghu_'+randomUUID().replaceAll('-','');
    const owner={login:new URL(url).hostname.split('.')[0],type:'User',id:5};
    const repo={id:25,name:'fixture',full_name:owner.login+'/fixture',owner,private:true,visibility:'private',permissions:{push:true}};
    const path='data/suiji/notes.sjdata',base='/repos/'+repo.full_name,target=base+'/contents/'+path;
@@ -42,6 +47,7 @@ async function verify(){
     return JSON.parse(Buffer.concat([d.update(data.subarray(0,-16)),d.final()]).toString('utf8'))
    }
    const initial=note('已有记录 '+randomUUID()),other=note('另一台设备 '+randomUUID()),msg='新备忘 '+randomUUID();
+   let challenge='',flowState='',rotations=0;
    let bytes=seal({notes:[initial],gone:[]}),sha=randomBytes(20).toString('hex'),puts=0,mode='',privateReads=0;
    const ctx=await browser.newContext({viewport:{width,height:830},acceptDownloads:false,serviceWorkers:'block'});
    const p=await ctx.newPage(),errors=[],unexpected=[];
@@ -49,9 +55,28 @@ async function verify(){
    p.setDefaultTimeout(11000);
    await ctx.route('**/*',async r=>{
     const req=r.request(),u=new URL(req.url()),endpoint=u.pathname;
-    if(req.resourceType()==='document'&&u.origin===new URL(url).origin&&u.pathname==='/suiji/')return r.continue();
+    if(req.resourceType()==='document'&&u.origin===new URL(url).origin&&u.pathname==='/suiji/')return staging?r.fulfill({body:payload,contentType:'text/html; charset=utf-8'}):r.continue();
     if(!['https:','http:'].includes(u.protocol))return r.continue();
     const send=(json={},status=200)=>r.fulfill({status,json,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Authorization,Content-Type,Accept','Access-Control-Allow-Methods':'GET,PUT,OPTIONS'}});
+    if(u.origin===auth.origin&&endpoint===auth.pathname+'/start'){
+     challenge=u.searchParams.get('challenge');flowState=u.searchParams.get('state');
+     const query=new URLSearchParams({state:mode==='mismatch'?'wrong':flowState,suiji_code:randomUUID()});
+     return r.fulfill({contentType:'text/html',body:'<!doctype html><script>location.replace('+JSON.stringify(url+'?release='+process.env.GITHUB_SHA+'#'+query)+')</script>'})
+    }
+    if(u.origin===auth.origin&&['/exchange','/refresh'].includes(endpoint.slice(auth.pathname.length))){
+     if(req.method()==='OPTIONS')return send();
+     const {createHash}=require('node:crypto');
+     const grant=req.postDataJSON();
+     if(endpoint.endsWith('/exchange')){
+      if(req.method()!=='POST'||!grant.verifier||createHash('sha256').update(grant.verifier).digest('base64url')!==challenge||Object.keys(grant).length!==2){
+       unexpected.push('missing proof');return send({error:'proof'},401)
+      }
+     }else{
+      if(!grant.refresh||Object.keys(grant).length!==1)unexpected.push('refresh');
+      rotations++
+     }
+     return send({access:token,ownerId:owner.id,id:repo.id,login:owner.login,name:repo.name,refresh:'ghr_'+randomUUID(),expiresIn:mode==='rotate'&&endpoint.endsWith('/exchange')?30:28800})
+    }
     if(u.origin!=='https://api.github.com'){unexpected.push(endpoint);return r.abort()}
     if(req.method()==='OPTIONS')return send();
     if(req.headers().authorization!=='Bearer '+token){unexpected.push('auth');return send({},401)}
@@ -85,12 +110,18 @@ async function verify(){
    await p.locator('#join').waitFor({state:'visible'});
    const checkWidth=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await checkWidth();
-   const login=async()=>{await p.fill('#token',token);await p.click('#join')};
+   const login=async()=>{
+    const back=p.waitForRequest(req=>req.resourceType()==='document'&&req.url().startsWith(auth.origin+'/auth/start?'));
+    await p.click('#join');await back;
+    await p.waitForFunction(()=>document.querySelector('#gateError')&&(!document.querySelector('#gateError').hidden||!document.querySelector('#passUI').hidden))
+   };
+   assert.equal(await p.locator('#join').textContent(),'使用 GitHub 登录');
+   mode='mismatch';await login();assert((await p.locator('#gateError').innerText()).includes('确认'));
    mode='wrongOwner';await login();await p.locator('#gateError').waitFor({state:'visible'});
    assert(!privateReads&&!puts);
    mode='missing';await login();await p.waitForFunction(()=>document.querySelector('#gateError').textContent.includes('未找到'));
    assert(!puts);
-   mode='';await login();await p.fill('#secret',pass);await p.click('#unlock');
+   mode='rotate';await login();assert.equal(rotations,1);mode='';await p.fill('#secret',pass);await p.click('#unlock');
    const draft=p.locator('#draft');
    await draft.waitFor({state:'visible'});await checkWidth();
    assert(!await p.locator('#historyPanel').isVisible());
@@ -160,7 +191,7 @@ async function verify(){
    mode='expired';await p.reload();await p.locator('#join').waitFor({state:'visible'});
    assert(!await draft.isVisible());assert.equal(await p.locator('.memo').count(),0);
    assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
-   await ctx.close();console.log('PASS',width,'private-only, encryption, failure recovery, cross-device, conflicts, search, edit, legacy import, opt-out and no memo persistence (simulated GitHub API)')
+   await ctx.close();console.log('PASS',staging?'staged':'published',width,'account login, owner binding, renewals, private-only, encryption, failure recovery, cross-device, conflicts, search, edit, legacy import, opt-out and no memo persistence (simulated GitHub API)')
   }
  }finally{await browser.close()}
 }
