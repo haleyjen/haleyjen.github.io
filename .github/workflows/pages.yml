@@ -11,7 +11,7 @@ concurrency:
   group: pages
   cancel-in-progress: true
 env:
-  NOTABILITY_REF: 9ae8545d3b73e06d81d4635b419746fcd8d2da3b
+  NOTABILITY_REF: 32ad7c5deff65f93148ca7ecfd77239135839f58
   JINGYE_REF: 270ba918244adbe574d36b905e4b029cdc51350f
   ZHITU_REF: 959923793ce70e6766b73bf6b0e14e166f8246a2
 jobs:
