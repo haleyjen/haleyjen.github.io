@@ -1,24 +1,46 @@
-import { randomBytes } from "node:crypto";
-import { getStore } from "@netlify/blobs";
-export const config = { path: "/zhitu-auth/:action" };
-
- const SERVICE="{{ORIGIN}}",SITE="{{SITEID}}";
+// GitHub authorization for the public Zhitu editor. No map data is accepted here.
+const encoder = new TextEncoder();
+const b64 = buffer => btoa(String.fromCharCode(...new Uint8Array(buffer)));
+const bytes = encoded => Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+const random = () => b64(crypto.getRandomValues(new Uint8Array(32))).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");
+function configuration(env){
+ const keyName="zhitu/github/application-v1", additionalData=encoder.encode(keyName);
+ async function cipher(){
+  return crypto.subtle.importKey("raw",bytes(env.ZHITU_SEAL),"AES-GCM",false,["encrypt","decrypt"])
+ }
+ return {
+  async get(name){
+   if(name!=="application")throw Error('unexpected configuration key');
+   const obj=await env.BUCKET.get(keyName);
+   if(!obj)return null;
+   const {iv,data}=await obj.json();
+   const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(iv),additionalData},await cipher(),bytes(data));
+   return JSON.parse(new TextDecoder().decode(plain))
+  },
+  async setJSON(name,record,options){
+   if(name!=="application"||!options.onlyIfNew)throw Error('registration is create-only');
+   const iv=crypto.getRandomValues(new Uint8Array(12));
+   const data=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData},await cipher(),encoder.encode(JSON.stringify(record)));
+   const saved=await env.BUCKET.put(keyName,JSON.stringify({iv:b64(iv),data:b64(data)}),{onlyIf:{etagDoesNotMatch:"*"}});
+   return {modified:!!saved}
+  }
+ }
+}
+ const SERVICE="https://zhitu-github-connect.fulldate64.chatgpt.site";
  const CLIENT="https://haleyjen.github.io",HOME=CLIENT+"/zhitu/",ENDPOINT=SERVICE+"/zhitu-auth/",CALLBACK=ENDPOINT+"callback";
  const USER=365438169,API="https://api.github.com",GITHUB="https://github.com";
  const safe={"Cache-Control":"no-store","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https://github.com; frame-ancestors 'none'; base-uri 'none'","X-Robots-Tag":"noindex"};
  const cors={...safe,"Access-Control-Allow-Origin":CLIENT,"Access-Control-Allow-Methods":"POST, OPTIONS, GET","Access-Control-Allow-Headers":"Content-Type","Access-Control-Max-Age":"600","Vary":"Origin"};
- const random=()=>randomBytes(32).toString("base64url");
  const valid=v=>typeof v==="string"&&/^[a-zA-Z0-9_-]{43}$/.test(v);
  const credential=v=>typeof v==="string"&&/^[a-zA-Z0-9_.-]{12,1024}$/.test(v);
  const html=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
- const blob=()=>getStore({name:"zhitu-oauth-prod-v1",consistency:"strong"});
  const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{...cors,"Content-Type":"application/json; charset=utf-8"}});
  const cookie=(s="")=>"__Host-zhitu_auth="+s+"; Path=/; Max-Age="+(s?1800:0)+"; Secure; HttpOnly; SameSite=Lax";
  const jump=(url,s="")=>new Response(null,{status:303,headers:{...safe,Location:url,"Set-Cookie":cookie(s)}});
  const fail=code=>jump(HOME+"#zhitu_error="+code);
- function page(title,content,flow="",status=200){
+ function page(title,content,flow=null,status=200){
    const body=`<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>枝图 · ${html(title)}</title><style>*{box-sizing:border-box}body{display:grid;place-items:center;margin:0;padding:22px;background:#f3f6fc;min-height:100dvh;color:#202b44;font:16px/1.65 -apple-system,system-ui,sans-serif}article{width:min(450px,100%);background:white;padding:32px;border-radius:20px;box-shadow:0 12px 36px #253e6811}header{color:#365fc2;font-weight:650;letter-spacing:2px}h1{margin:16px 0;font-size:23px}p{color:#586680}button,a{cursor:pointer;font:inherit;font-weight:550;display:block;text-align:center;text-decoration:none;border:0;border-radius:12px;background:#6149d9;color:white;width:100%;padding:11px 15px}form{margin:16px 0 0}footer a{margin-top:12px;color:#526581;background:white;font-size:14px}</style><article><header>枝图</header><h1>${html(title)}</h1>${content}<footer><a href="${HOME}">返回枝图</a></footer></article></html>`;
-   return new Response(body,{status,headers:{...safe,"Content-Type":"text/html; charset=utf-8","Set-Cookie":cookie(flow)}})
+   return new Response(body,{status,headers:{...safe,"Content-Type":"text/html; charset=utf-8",...(flow===null?{}:{"Set-Cookie":cookie(flow)})}})
  }
  function flowOf(req){
    const raw=(req.headers.get("cookie")||"").match(/(?:^|;\s*)__Host-zhitu_auth=([\w.-]+)(?:;|$)/)?.[1]||"";
@@ -61,7 +83,7 @@ function setup(challenge){
  }
  function authorize(app,challenge){
    const state=random();
-   const qs=new URLSearchParams({client_id:app.client_id,redirect_uri:CALLBACK,state,allow_signup:"false",code_challenge_method:"S256",code_challenge:challenge});
+   const qs=new URLSearchParams({client_id:app.client_id,redirect_uri:CALLBACK,state,allow_signup:"false",scope:"offline_access",code_challenge_method:"S256",code_challenge:challenge});
    return jump(GITHUB+"/login/oauth/authorize?"+qs,`oauth.${state}.${challenge}`)
  }
  async function exchange(app,params,mode){
@@ -87,7 +109,7 @@ function setup(challenge){
    const mine=installs.installations?.filter(i=>i.app_id===app.id&&!i.suspended_at)||[];
    const found=mine.find(i=>i.account?.id===user.id&&i.account?.type==="User");
    if(!found)return authProblem("install",403);
-   if(mine.length>1||!Number.isSafeInteger(found.id)||found.repository_selection!=="selected"||!minimal(found.permissions))return authProblem("selection",403);
+   if(installs.total_count>100||mine.length>1||!Number.isSafeInteger(found.id)||found.repository_selection!=="selected"||!minimal(found.permissions))return authProblem("selection",403);
    const selected=await github("/user/installations/"+found.id+"/repositories?per_page=2",{token});
    if(selected.total_count!==1||selected.repositories?.length!==1)return authProblem("selection",403);
    const only=selected.repositories[0];
@@ -97,12 +119,15 @@ function setup(challenge){
    if(repo?.id!==only.id||repo.owner?.id!==user.id||repo.full_name?.toLowerCase()!==slug||repo.private!==true||repo.visibility!=="private"||repo.disabled||repo.archived||repo.permissions?.push===false)return authProblem("private",403);
    return json({access:token,refresh:rotating?result.refresh_token:null,expiresIn:rotating?Number(result.expires_in):null,slug,ownerId:user.id,id:repo.id})
  }
- async function handle(req,context){
+ async function handle(req,env){
+   const blob=()=>configuration(env);
    const url=new URL(req.url),p=url.searchParams,route=url.pathname.replace(/\/$/,"").split("/").pop();
-   if(url.origin!==SERVICE||context.site?.id!==SITE||context.deploy?.context!=="production")return new Response("Not found",{status:404,headers:safe});
+   if(url.origin!==SERVICE)return new Response("Not found",{status:404,headers:safe});
+   if(url.pathname==="/"&&req.method==="GET")return page("登录枝图",'<p>授权完成后，你会自动回到枝图。你的思维导图和 PDF 由浏览器直接同步到选中的 GitHub 私库。</p><a href="'+HOME+'#github">使用 GitHub 登录</a>');
+   if(!/^\/zhitu-auth\/[a-z]+$/.test(url.pathname))return new Response("Not found",{status:404,headers:safe});
    const external=["exchange","refresh"].includes(route);
    try{
-     if(route==="status"&&req.method==="GET")return json({name:"zhitu-login",version:1});
+     if(route==="status"&&req.method==="GET")return json({name:"zhitu-login",version:1,configured:!!(await blob().get("application",{type:"json"}))});
      if(external){
        if(req.headers.get("origin")!==CLIENT)return new Response(null,{status:403,headers:safe});
        if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
@@ -157,4 +182,4 @@ function setup(challenge){
    }
  }
 
-export default handle;
+export default {fetch: handle};

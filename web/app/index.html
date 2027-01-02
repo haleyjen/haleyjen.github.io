@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src data: blob:; font-src data:; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src data: blob:; font-src data:; connect-src https://api.github.com https://zhitu-github-connect.fulldate64.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="zhitu-release" content="18">
 <meta name="referrer" content="no-referrer">
 <title>枝图 · 思维导图</title>
@@ -889,7 +889,7 @@ body.reading16 #stage,body.reading16 #outlineView{top:calc(var(--head) + 45px)!i
 #dialog #tipAuthor svg{color:#d24355}#dialog #tipAuthor span{margin-left:auto;font-weight:400;font-size:13px;color:#647189}
 #dialog #tipAuthor:hover{background:#edf0f6}
 #dialog{max-height:calc(100dvh - 30px);overflow:auto}
-</style></head>
+</style><style>#dialog #startGithub{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:44px;border-radius:11px;background:#202631;color:white;font-weight:600;margin:18px 0 10px}#dialog #startGithub:hover{background:#30384a}#dialog #startGithub svg{height:21px;width:21px}#dialog .ghIntro{font-size:16px;color:#242438;font-weight:600}#dialog .macTitle:has(#manualGithub){display:flex;flex-flow:row wrap;gap:5px}</style></head>
 <body>
 <header>
  <div class="docs10">
@@ -943,7 +943,7 @@ body.reading16 #stage,body.reading16 #outlineView{top:calc(var(--head) + 45px)!i
  <div id="connect10" hidden></div>
  <div id="dirList"></div>
  <div id="shelfError" role="status"></div>
- <button type="button" id="macSync"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 18a4.5 4.5 0 0 1-.4-9A6.6 6.6 0 0 1 18.5 10a4 4 0 0 1-.3 8z"/></svg><span id="macSyncText">仅本机 · 连接私库</span></button><div class="sideFoot10">
+ <button type="button" id="macSync"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 18a4.5 4.5 0 0 1-.4-9A6.6 6.6 0 0 1 18.5 10a4 4 0 0 1-.3 8z"/></svg><span id="macSyncText">GitHub 登录</span></button><div class="sideFoot10">
   <button id="upgrade" title="网页版与刷新" aria-label="网页版与刷新"><i data-icon="update11"></i><span>网页版</span><small></small></button>
   <button id="reload10" class="square" title="刷新列表"><i data-icon="refresh"></i></button>
   <button id="recentBin9" class="square" title="最近删除"><i data-icon="trash"></i></button>
@@ -968,7 +968,7 @@ body.reading16 #stage,body.reading16 #outlineView{top:calc(var(--head) + 45px)!i
 <input type="file" id="packageInput" hidden accept=".html">
 <input type="file" id="load" multiple hidden accept=".zhitu,.json,.xmind,.md,.markdown,.txt,.mm">
 <div id="forPrint"></div>
-<script src="./storage.7a0272e991f9.js"></script>
-<script src="./editor.ca2fa0a0c5f1.js"></script>
+<script src="./storage.86c2c85e798c.js"></script>
+<script src="./editor.7b9bc5b23209.js"></script>
 </body>
 </html>
