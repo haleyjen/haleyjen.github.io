@@ -1,0 +1,15 @@
+#library12 #privateShelf{display:flex;align-items:center;justify-content:flex-start;gap:9px;flex:none;min-height:33px;width:100%;margin:7px 0 0;padding:0 10px;font-size:13px;letter-spacing:.01em;font-weight:520;border-radius:9px}
+#privateShelf .ico{width:17px;height:17px;color:#3873b7}
+#privateShelf small{font-size:11px;margin-left:auto;color:#3771b1;font-weight:450}
+#privateShelf[data-connected="1"] small{color:#627b99}
+#privateShelf.needsAttention small,.cloudMessage{color:#ae3731}
+#dialog:has(.githubConnect){max-width:min(432px,94vw);padding:23px 25px 19px}
+#dialog .githubConnect p{font-size:13px;line-height:1.65;margin:7px 0 16px;color:#53647c}
+#dialog .githubConnect label{display:block;font-size:13px;font-weight:550;color:#213853;margin-top:12px}
+#dialog .githubConnect a{float:right;color:#2469c9;font-weight:480;text-decoration:none}
+#dialog .githubConnect input:not([type=checkbox]){margin-top:6px;height:38px;padding:0 11px;border:1px solid #ccd7e4;border-radius:9px;width:100%;font-size:14px;color:#183451;background:white;user-select:text}
+#dialog .githubConnect input:focus{outline:2px solid #3384f243;border-color:#4588df}
+#dialog .githubConnect .trust{display:flex;align-items:center;gap:7px;font-weight:450}
+#dialog .trust input{margin:0;accent-color:#347bd7;width:15px;height:15px}
+#dialog .githubConnect p.note{font-size:12px;margin:9px 0;color:#64758a}
+.cloudMessage:not(:empty){font-size:13px;line-height:1.55;margin:10px 0 0}

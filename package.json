@@ -1,1 +1,0 @@
-{"private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"markdown-it":"^14.1.0","gray-matter":"^4.0.3","katex":"^0.16.11","markdown-it-texmath":"^1.0.0"}}
